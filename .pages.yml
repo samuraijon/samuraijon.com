@@ -153,6 +153,20 @@ content:
               - { name: label, label: Label, type: string }
               - { name: url, label: Link, type: string }
           - { name: scene, type: string, hidden: true }
+  - name: tools
+    label: Tools I use
+    type: file
+    path: _data/tools.yml
+    list: true
+    fields:
+      - { name: group, label: Group, type: string }
+      - name: logos
+        label: Logos
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Logo, type: image }
+          - { name: name, label: Name (shown on hover), type: string }
   - name: services
     label: Services & consulting
     type: file

@@ -47,3 +47,8 @@ html body .top>ul>li>ul.sub>li>a,html body .top>ul>li .sub a.x{--pc:#fff;border-
    Rest: 2px Frame. Hover/focus: 2px glow frame (same width), soft purple shadow. Open/expanded: glow frame stays. */
 html body div.p:hover,html body .hsgrid span:hover{border-color:transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow-d,var(--glow)) border-box!important;box-shadow:0 10px 30px -12px rgb(142 92 240/.45)!important}
 html body .hsgrid span:hover{border-style:solid!important;background:linear-gradient(var(--pbg,var(--bg)),var(--pbg,var(--bg))) padding-box,var(--glow) border-box!important}
+/* whole-pixel pill heights so the ring renders evenly on every screen */
+html body .top>ul>li>a.nl{box-sizing:border-box;height:46px;display:inline-flex;align-items:center}
+html body .top>ul>li>ul.sub>li>a{box-sizing:border-box;height:42px;display:inline-flex;align-items:center;line-height:1}
+/* dropdown corner concentric with its pills: item radius 21 + padding 8 = 29 */
+html body .top .sub{border-radius:29px!important}
