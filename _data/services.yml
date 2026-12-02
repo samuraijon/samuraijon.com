@@ -1,0 +1,48 @@
+# The four services. Put each live site address in site_url and the Visit site button appears.
+- id: consulting
+  title: Scientific & engineering consulting
+  summary: Data, statistics, medical device R&D and regulatory, from a biomedical engineer and former notified body auditor.
+  image: images/old/consulting-04.jpg
+  bullets:
+  - Statistical analysis and data intelligence
+  - Biomedical engineering and medical device R&D
+  - Regulatory strategy and quality systems
+  - 'Engineering analysis: CAD, FEA and prototyping'
+  - Technical writing and proofreading
+  site_url: ''
+  images: []
+- id: studio
+  title: Cycling design studio
+  summary: Cycling kits, team identities, photo days, websites and bike name stickers.
+  image: images/old/graphic-design-01.jpg
+  bullets:
+  - Cycling kit and apparel design
+  - Team identities, house styles and visual systems
+  - Team photo days, rider cards and printed media
+  - Production files and supplier management
+  - Websites for clubs, teams and small businesses
+  - Custom bike name stickers in the shop
+  site_url: ''
+  images: []
+- id: film
+  title: Special effects engineering
+  summary: Custom-engineered practical effects for film, practical first and enhanced digitally.
+  image: images/old/special-effects-02.jpg
+  bullets:
+  - Practical effects R&D and rigs
+  - Pneumatic and electronic systems
+  - Stunt device and costume integration
+  - Digital, CGI and AI enhancement
+  site_url: ''
+  images: []
+- id: experiences
+  title: Boutique cycling experiences
+  summary: Curated cycling trips through Europe and Australia, with routes, stays and guided riding.
+  image: images/old/consulting-03.jpg
+  bullets:
+  - Custom itineraries and routes
+  - Accommodation and logistics
+  - Guided riding for small groups
+  - Europe and Australia
+  site_url: ''
+  images: []
