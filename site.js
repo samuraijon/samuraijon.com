@@ -115,7 +115,7 @@ if(gal){
  const lb=document.getElementById('lb'),stage=document.getElementById('lbstage'),cap=document.getElementById('lbcap'),fEl=document.getElementById('gfilters');
  const ratio={portrait:'4/5',landscape:'3/2',video:'16/9'};
  let col,list=[],cur='All',idx=0,sub=0;
- const ar=it=>col.id==='videos'?(it.ratio||(it.vertical?'9/16':ratio[col.shape]||'3/2')):(ratio[col.shape]||'3/2');
+ const ar=it=>col.id==='graphic-design'?'10/16':col.id==='videos'?(it.ratio||(it.vertical?'9/16':ratio[col.shape]||'3/2')):(ratio[col.shape]||'3/2');
  const isVid=it=>!!it.video||col.id==='videos';
  const yt=u=>{const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
  const render=()=>{
@@ -273,13 +273,13 @@ if(comp&&D.model){
  comp.querySelectorAll('[data-scene]').forEach(el=>{const [v,sd,rd]=el.dataset.scene.split(',');el.innerHTML=rd==='bp'?blueprint(sd):scene(v,+sd,rd!=='0')});
 }
 }
-/* publications: live from ORCID (public API, no key); static list stays if it fails */
+/* publications: CV list stays; newer works on ORCID (DOIs not already listed) are added on top */
 (()=>{const ol=document.getElementById('publist');if(!ol)return;
+ const have=new Set([...ol.querySelectorAll('a[href*="doi.org/"]')].map(a=>a.href.split('doi.org/')[1].toLowerCase()));
  fetch('https://pub.orcid.org/v3.0/0000-0003-0222-5425/works',{headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
   const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const w=(j.group||[]).map(g=>{const s=g['work-summary'][0];const doi=(g['external-ids']?.['external-id']||[]).find(x=>x['external-id-type']==='doi');
-   return{t:s.title?.title?.value,j:s['journal-title']?.value,y:+(s['publication-date']?.year?.value||0),type:s.type,u:doi?(doi['external-id-url']?.value||'https://doi.org/'+doi['external-id-value']):(s.url?.value||'')}}).filter(x=>x.t);
-  if(w.length<5)return;w.sort((a,b)=>b.y-a.y);
-  ol.innerHTML=w.map(x=>`<li>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}.${x.j?` <i>${esc(x.j)}</i>,`:''} ${x.y||''}</li>`).join('');
-  const n=document.getElementById('pubsrc');if(n)n.innerHTML=`${w.length} works, live from <a href="https://orcid.org/0000-0003-0222-5425">ORCID</a>. Citations on <a href="https://scholar.google.com/citations?user=X6t1rS8AAAAJ">Google Scholar</a>.`;
+   return{t:s.title?.title?.value,j:s['journal-title']?.value,y:+(s['publication-date']?.year?.value||0),d:doi?doi['external-id-value'].toLowerCase():''}}).filter(x=>x.t&&x.d&&!have.has(x.d)&&x.y>=2025);
+  w.sort((a,b)=>b.y-a.y);
+  ol.insertAdjacentHTML('afterbegin',w.map(x=>`<li class="new">${esc(x.t)}.${x.j?` <i>${esc(x.j)}</i>,`:''} ${x.y}. DOI: <a href="https://doi.org/${esc(x.d)}" target="_blank" rel="noopener">${esc(x.d)}</a></li>`).join(''));
  }).catch(()=>{})})();
