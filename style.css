@@ -739,3 +739,5 @@ details[open]::details-content{height:auto}
 .minis{display:grid;gap:14px!important}.mwrap.open>.minis{padding-top:14px}
 .minis li{margin:0!important}
 .top .slot{display:inline-block;overflow:hidden;white-space:nowrap;transition:width .6s cubic-bezier(.2,.8,.2,1)}.top .reel>span{width:max-content}@media (prefers-reduced-motion:reduce){.top .slot{transition:none}}
+.p,.tile,.bento .tile,.mini,.teasecard,.gimg,.dgal button,.photo,.cvbox,.lg,.tools .logos img,.aboutp .photo,.top .sub{border-width:1.5px!important}
+.mini .mthumb,.teasecard .mthumb,.tthumbs .mthumb{border-radius:calc(var(--r) - var(--pad) - 1.5px)!important}
