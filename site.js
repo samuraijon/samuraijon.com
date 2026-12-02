@@ -85,22 +85,26 @@ const iCard=p=>`<a class="p" href="project.html#${esc(p.id)}"><div class="art">$
 const langsHtml=()=>(D.languages||[]).map(l=>`<div class="lang"><span>${esc(l.language)}</span><div class="bar"><i style="width:${+l.percent||0}%"></i></div><span class="lvl">${esc(l.level)}</span></div>`).join('');
 const crossHtml=()=>(D.crossings||[]).map(c=>`<li>${esc(c.place)}<small>${esc(c.note)}</small></li>`).join('');
 
-/* homepage: six highlights per section, then every other item as a small one-line card */
-const more=(el,rest,href,meta)=>{
+/* homepage: six highlights, then one teaser card that opens small cards for everything else */
+const more=(el,rest,href,meta,thumb)=>{
  if(!el||!rest.length)return;
- el.innerHTML=`<ul class="minis">${rest.map(p=>{const h=href(p),m=meta(p),inner=`<b>${esc(p.title)}</b>${m?`<span class="tag${statusCls(m)}">${esc(m)}</span>`:''}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5l3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;return `<li>${h?`<a class="mini" href="${h}" title="${esc(p.summary)}">${inner}</a>`:`<div class="mini">${inner}</div>`}</li>`}).join('')}</ul>`;
+ const lid=el.id+'-list',shown=rest.slice(0,3),extra=rest.length-shown.length;
+ el.innerHTML=`<button type="button" class="teasecard" aria-expanded="false" aria-controls="${lid}"><span class="tthumbs">${shown.map(p=>`<span class="mthumb">${thumb(p)}</span>`).join('')}</span><span class="ttext">Also: ${shown.map(p=>`<b>${esc(p.title)}</b>`).join(', ')}${extra>0?` and ${extra} more`:''}</span><span class="tmore"><span class="tl">Show all ${rest.length}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>
+ <ul class="minis" id="${lid}" hidden>${rest.map(p=>{const h=href(p),m=meta(p),inner=`<span class="mthumb">${thumb(p)}</span><span class="mtxt"><b>${esc(p.title)}</b><small>${esc(p.summary)}</small></span>${m?`<span class="tag${statusCls(m)}">${esc(m)}</span>`:''}`;return `<li>${h?`<a class="mini" href="${h}">${inner}</a>`:`<div class="mini">${inner}</div>`}</li>`}).join('')}</ul>`;
+ const b=el.querySelector('.teasecard'),ul=el.querySelector('.minis'),tl=b.querySelector('.tl');
+ b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);ul.hidden=!o;tl.textContent=o?'Show fewer':`Show all ${rest.length}`});
 };
 const pf=document.getElementById('pfeat');
 if(pf){
  const feat=projects.filter(p=>p.featured).slice(0,6),rest=projects.filter(p=>!feat.includes(p));
  pf.innerHTML=feat.map(pCard).join('');
- more(document.getElementById('pmore'),rest,p=>`project.html#${esc(p.id)}`,p=>p.status);
+ more(document.getElementById('pmore'),rest,p=>`project.html#${esc(p.id)}`,p=>p.status,p=>pic(bpOf(p),p.image,''));
 }
 const ifeat=document.getElementById('ifeat');
 if(ifeat){
  const feat=interests.filter(p=>p.featured).slice(0,6),rest=interests.filter(p=>!feat.includes(p));
  ifeat.innerHTML=feat.map((p,i)=>`<a class="tile${i===0?' big':''}" href="project.html#${esc(p.id)}"><div class="scene">${pic(p.illustration,p.image,p.title)}</div><div class="cap">${(p.stats||[]).length?`<span class="count">${esc(p.stats[0])}</span>`:''}<h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div></a>`).join('');
- more(document.getElementById('imore'),rest,p=>p.body?`project.html#${esc(p.id)}`:'',()=>'');
+ more(document.getElementById('imore'),rest,p=>p.body?`project.html#${esc(p.id)}`:'',()=>'',p=>pic(p.illustration,p.image,''));
 }
 const cb=document.getElementById('cbento');
 if(cb){cb.innerHTML=cols.map((c,i)=>{const n=c.unit?(c.items||[]).length:0;return `<a class="tile${i===0?' big':''}" href="${esc(c.link||'collection.html#'+c.id)}"><div class="scene">${pic(c.illustration,c.image,c.title)}</div><div class="cap">${n?`<span class="count">${n} ${esc(c.unit)}</span>`:''}<h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`}).join('');}
