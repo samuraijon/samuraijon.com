@@ -25,7 +25,7 @@ dynamic_heading: false
 <section class="band soft"><div class="wrap"><div class="sec-head"><h2>Type</h2><p id="hsfam"></p></div><div id="hstype"></div></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>Grid and layout</h2><p id="hsgrid"></p></div>
   <div class="hsgrid"><span style="grid-column:1/-1">Full</span><span style="grid-column:span 2">2/3</span><span>1/3</span><span>1/3</span><span>1/3</span><span>1/3</span></div><ul class="ticks" id="hsrules"></ul></div></section>
-<section class="band soft"><div class="wrap"><div class="sec-head"><h2>Frames</h2><p>Every card, tile, photo and dropdown uses the same frame. Hover one of these.</p></div>
+<section class="band soft"><div class="wrap"><div class="sec-head"><h2>Frames</h2><p>Every card, tile and photo uses the same frame. Hover any card on this page.</p></div>
   <div class="grid"><a class="mini hsmini" href="#"><span class="mthumb"></span><span><b>Small card</b><br>Concentric thumbnail</span></a><a class="mini hsmini" href="#"><span class="mthumb"></span><span><b>Small card</b><br>Same 2px frame</span></a><a class="mini hsmini" href="#"><span class="mthumb"></span><span><b>Small card</b><br>Glow on hover</span></a></div>
   <table class="cstats hstab" id="hsframes"></table></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>Pill buttons</h2><p>One pill style for the menu, buttons, filters, Show all, social icons and viewer arrows. Hover and press these.</p></div>
@@ -56,8 +56,8 @@ fetch('shared/brand/tokens.json').then(r=>r.json()).then(T=>{
  $('hsfam').textContent=T.type.family+'. Weights: '+T.type.weights+'.';
  $('hstype').innerHTML=T.type.scale.map(([n,s,w])=>`<div class="hsrow"><span><b>${e(n)}</b><br><small>${e(s)}, weight ${e(w)}</small></span><span style="font-weight:${w.split('–')[0]};font-size:${n==='Hero'?'56px':n==='Section title'?'40px':n==='Card title'?'21px':n==='Small'?'14px':'18px'};line-height:1.15">${n==='Body'?'Engineer, maker, cyclist, creator, explorer.':e(n)}</span></div>`).join('');
  $('hsgrid').textContent=`Content width ${T.grid.content_width}. Columns: ${T.grid.columns}. Gap: ${T.grid.gap}.`;$('hsrules').innerHTML=T.grid.rules.map(r=>`<li>${e(r)}</li>`).join('');
- const F=T.frames;$('hsframes').innerHTML=rows([['Width',F.width],['Colour',F.colour],['Hover',F.hover],['Corner radius',F.radius],['Inner corners',F.inner],['Used on',F.applies_to]]);
- const P=T.pills;$('hspills').innerHTML=rows([['Height',P.height],['Padding',P.padding],['Corners',P.radius],['Outline',P.outline],...P.states,['Used on',P.applies_to],['How it is drawn',P.build]]);
+ const F=T.frames;$('hsframes').innerHTML=rows([['Width',F.width],['Colour',F.colour],['Hover',F.hover],['Corner radius',F.radius],['Inner corners',F.inner],['Thumbnails',F.thumbnails],...F.states,['Used on',F.applies_to]]);
+ const P=T.pills;$('hspills').innerHTML=rows([['Height',P.height],['Padding',P.padding],['Corners',P.radius],['Outline',P.outline],...P.states,['On dark grounds',P.on_dark],['Used on',P.applies_to],['How it is drawn',P.build]]);
  $('hsmotion').innerHTML=rows([['Menu dropdown',T.dropdown||''],...Object.entries(T.motion),...Object.entries(T.photos)].map(([k,v])=>[k[0].toUpperCase()+k.slice(1),v]));
  $('hsver').textContent=`Version ${T.version}, ${T.updated}. Shared from ${T.shared_url}`;
 }).catch(()=>{});
