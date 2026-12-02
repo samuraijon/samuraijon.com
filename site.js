@@ -89,10 +89,10 @@ const crossHtml=()=>(D.crossings||[]).map(c=>`<li>${esc(c.place)}<small>${esc(c.
 const more=(el,rest,href,meta,thumb)=>{
  if(!el||!rest.length)return;
  const lid=el.id+'-list',shown=rest.slice(0,3),extra=rest.length-shown.length;
- el.innerHTML=`<button type="button" class="teasecard" aria-expanded="false" aria-controls="${lid}"><span class="tthumbs">${shown.map(p=>`<span class="mthumb">${thumb(p)}</span>`).join('')}</span><span class="ttext">Also: ${shown.map(p=>`<b>${esc(p.title)}</b>`).join(', ')}${extra>0?` and ${extra} more`:''}</span><span class="tmore"><span class="tl">Show ${rest.length} more</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>
+ el.innerHTML=`<button type="button" class="teasecard" aria-expanded="false" aria-controls="${lid}"><span class="tthumbs">${shown.map(p=>`<span class="mthumb">${thumb(p)}</span>`).join('')}</span><span class="ttext">Also: ${shown.map(p=>`<b>${esc(p.title)}</b>`).join(', ')}${extra>0?` and ${extra} more`:''}</span><span class="tmore"><span class="tl">Show all ${rest.length}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>
  <div class="mwrap" id="${lid}" inert><ul class="minis">${rest.map((p,ix)=>{const h=href(p),m=meta(p),inner=`<span class="mthumb">${thumb(p)}</span><span class="mtxt"><b>${esc(p.title)}</b><small>${esc(p.summary)}</small></span>${m?`<span class="tag${statusCls(m)}">${esc(m)}</span>`:''}`;return `<li style="--i:${ix}">${h?`<a class="mini" href="${h}">${inner}</a>`:`<div class="mini">${inner}</div>`}</li>`}).join('')}</ul></div>`;
  const b=el.querySelector('.teasecard'),ul=el.querySelector('.mwrap'),tl=b.querySelector('.tl');
- b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);ul.classList.toggle('open',o);ul.inert=!o;tl.textContent=o?'Show fewer':`Show ${rest.length} more`});
+ b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);ul.classList.toggle('open',o);ul.inert=!o;tl.textContent=o?'Show fewer':`Show all ${rest.length}`});
 };
 const pf=document.getElementById('pfeat');
 if(pf){
