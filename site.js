@@ -152,7 +152,7 @@ if(gal){
   cap.innerHTML=`<div><h3>${esc(it.title)}</h3>${it.caption?`<p>${esc(it.caption)}</p>`:''}${imgs.length>1?`<div class="lbthumbs">${imgs.map((s,j)=>`<button type="button" data-j="${j}" aria-label="Photo ${j+1}"${j===sub?' aria-current="true"':''}>${img(s)}</button>`).join('')}</div>`:''}${(it.links||[]).map(l=>`<a class="btn alt" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' ')}${(it.story_url||(it.body&&it.id))?`<a class="btn main" href="${esc(it.story_url||'project.html#'+it.id)}">Read the full story</a>`:''}</div><span class="lbn">${idx+1} / ${list.length}</span>`;
  };
  const go=d=>{idx=(idx+d+list.length)%list.length;sub=0;show()};
- gal.addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;const it0=list[+b.dataset.i];if(it0.body&&it0.id){location.href='project.html#'+it0.id;return}idx=+b.dataset.i;sub=0;show();lb.showModal()});
+ gal.addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;const it0=list[+b.dataset.i];if(it0.link){location.href=it0.link;return}if(it0.body&&it0.id){location.href='project.html#'+it0.id;return}idx=+b.dataset.i;sub=0;show();lb.showModal()});
  document.getElementById('lbprev').onclick=()=>go(-1);
  document.getElementById('lbnext').onclick=()=>go(1);
  document.getElementById('lbclose').onclick=()=>lb.close();

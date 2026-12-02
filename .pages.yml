@@ -139,6 +139,7 @@ content:
           - { name: category, label: "Filter it belongs to", type: string }
           - { name: images, label: Photos, type: image, list: true }
           - { name: video, label: "Video link (YouTube or an uploaded file)", type: string }
+          - { name: link, label: "Open this page instead (e.g. house-style.html)", type: string }
           - { name: vertical, label: Vertical video, type: boolean }
           - { name: ratio, label: "Tile shape override (e.g. 5/2 for panoramas)", type: string }
           - { name: id, label: "Web address name, if it has a full story", type: string }

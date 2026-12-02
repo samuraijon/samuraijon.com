@@ -185,6 +185,16 @@
     links:
     - label: Submitted slides (PDF)
       url: https://drive.google.com/file/d/1Bs7ADdHICOUEywOEBRUCGo4xAiGBvnGb/view
+  - id: house-style
+    title: My own house style
+    caption: 'The house style behind Ronin Design and all my websites: colours, glow, type, grid, frames and buttons.'
+    category: Identities
+    images:
+    - images/house-style.jpg
+    video: ''
+    vertical: false
+    scene: dawn,29
+    link: house-style.html
   - id: wtos-house-style
     title: WTOS Delft house style guide
     caption: 'A draft house style for the club: logos, colours, typography, tone of voice and templates.'
