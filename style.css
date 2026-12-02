@@ -837,3 +837,4 @@ main>section.band+section.band::before,.pf>section.band+section.band::before{dis
 .p .art img[src*="images/services/"]{object-position:top center}
 /* 50% black layer on bright or busy photos behind text (added by site.js) */
 .scene{position:relative}.scene.dim::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/.5);pointer-events:none}
+.edulogo{border-radius:10px}
