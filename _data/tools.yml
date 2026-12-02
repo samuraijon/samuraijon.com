@@ -1,0 +1,40 @@
+- group: Research and data
+  logos:
+  - images/old/research-25.png
+  - images/old/research-26.png
+  - images/old/research-27.png
+  - images/old/research-28.png
+  - images/old/research-29.png
+- group: Photo and video
+  logos:
+  - images/old/behind-the-lens-30.png
+  - images/old/behind-the-lens-31.png
+  - images/old/behind-the-lens-32.png
+  - images/old/behind-the-lens-33.png
+  - images/old/behind-the-lens-34.png
+  - images/old/behind-the-lens-35.jpg
+  - images/old/behind-the-lens-36.png
+- group: Graphic design
+  logos:
+  - images/old/graphic-design-10.png
+  - images/old/graphic-design-11.png
+- group: 3D modelling, FEA and printing
+  logos:
+  - images/old/3d-modelling-33.png
+  - images/old/3d-modelling-34.png
+- group: Content and web
+  logos:
+  - images/old/content-creation-01.png
+  - images/old/content-creation-02.png
+  - images/old/content-creation-03.png
+  - images/old/content-creation-04.png
+  - images/old/content-creation-05.png
+  - images/old/content-creation-07.png
+  - images/old/content-creation-08.png
+  - images/old/content-creation-09.png
+  - images/old/content-creation-10.png
+  - images/old/content-creation-11.png
+- group: Effects post-processing
+  logos:
+  - images/old/special-effects-05.png
+  - images/old/special-effects-06.png

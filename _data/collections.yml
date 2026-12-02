@@ -1,22 +1,22 @@
 # Creative media collections. Each one is a card on the homepage and a gallery page.
-- id: cycling-kits
-  title: Cycling kits & design
-  summary: Team kits, house styles, stickers and posters I’ve designed.
+- id: graphic-design
+  title: Graphic design
+  summary: Cycling team kits, house styles, bike name stickers and scientific posters.
   unit: designs
   shape: portrait
   illustration: x,Creative,bp
   image: images/old/kit-design-05.jpg
   link: ''
   filters:
-  - Kits
+  - Cycling kits
   - Identities
   - Posters
-  intro: 'I''ve designed kits for teams from Australia to the Netherlands, from the brief through to production: concepts, iterations, colour specifications and placement guides. Suppliers I''ve worked with include Vermarc, 36 Cycling, Champion System and Scody.'
+  intro: 'I love baby blue, and big, clean sans-serif type. I design cycling kits from the brief through to production (concepts, iterations, colour specifications and placement guides), plus house styles, stickers and conference posters. Kit suppliers I''ve worked with:'
   items:
   - id: wtos-hvo-jersey
     title: WTOS Delft Hans van Os Trophy leader's jersey
     caption: A modern take on the club's vintage black and yellow kits, with Delft Blue patterns. Made with Vermarc.
-    category: Kits
+    category: Cycling kits
     images:
     - images/old/kit-design-05.jpg
     - images/old/wtos-hvo-jersey-00.jpg
@@ -54,7 +54,7 @@
   - id: wtos-concept
     title: WTOS Delft team kit concept
     caption: How the leader’s jersey design language could carry over to the full team kit in sky blue.
-    category: Kits
+    category: Cycling kits
     images:
     - images/old/kit-design-06.jpg
     - images/old/wtos-concept-00.jpg
@@ -71,7 +71,7 @@
   - id: tno-kit
     title: TNO cycling kit
     caption: An updated kit for the TNO cycling group, in line with the new TNO house style. Made with 36 Cycling.
-    category: Kits
+    category: Cycling kits
     images:
     - images/old/kit-design-07.jpg
     - images/old/tno-00.jpg
@@ -94,7 +94,7 @@
   - id: uqcc-kit
     title: UQ Cycling Club kit
     caption: 'A design competition entry: Queensland maroon, sky blue and navy, with a women’s kit in rose pink.'
-    category: Kits
+    category: Cycling kits
     images:
     - images/old/kit-design-08.jpg
     - images/old/uqcc-kit-00.jpg
@@ -120,7 +120,7 @@
   - id: uq-corporate-kit
     title: UQ corporate team kit
     caption: Jacaranda purple and a V-shaped chevron for UQ’s team in the Mt Coot-tha Burn.
-    category: Kits
+    category: Cycling kits
     images:
     - images/old/kit-design-09.jpg
     - images/old/uq-corporate-kit-00.jpg
@@ -155,7 +155,7 @@
   - id: bcc-kit
     title: Brisbane City Council Riders Wrap kit
     caption: Blue and yellow, with patterns from Brisbane City Hall. A competition entry promoting active transport.
-    category: Kits
+    category: Cycling kits
     images:
     - images/old/kit-design-10.jpg
     - images/old/bcc-kit-00.jpg
@@ -234,6 +234,11 @@
       url: https://drive.google.com/file/d/12vk5ocH_ZIA9EAcLrqh2SA7LI8n7y93F/view
     - label: Poster 2017
       url: https://drive.google.com/file/d/1URt5oLvY_F1L0ke5PwcGk3GhvafjFPpl/view
+  logos:
+  - images/old/kit-design-01.png
+  - images/old/kit-design-02.png
+  - images/old/kit-design-03.png
+  - images/old/kit-design-04.jpg
 - id: photography
   title: Photography
   summary: Mountain passes and places my bike takes me, and studio photoshoots.
@@ -603,7 +608,7 @@
     scene: dawn,61
 - id: film-effects
   title: Film effects & stunts
-  summary: Practical blood squibs, arrow hits and dead character costumes.
+  summary: Practical blood squibs, arrow hits and dead character costumes, engineered and performed.
   unit: effects
   shape: portrait
   illustration: x,Effects,bp
@@ -661,6 +666,51 @@
     video: ''
     vertical: false
     scene: x,Effects,bp
+- id: social-media
+  title: Social media & community
+  summary: Brand ambassador, subreddit moderator, Wikipedia editor and content creator.
+  unit: ''
+  shape: landscape
+  illustration: day,47
+  image: images/old/cycling-01.jpg
+  link: ''
+  filters: []
+  intro: 'What happens to all the photos and videos: curated, edited and published, from Instagram reels to YouTube. I also give back to the communities I learn from.'
+  items:
+  - title: Canyon and Specialized brand ambassador
+    caption: Representing two of the bike brands I ride, on the road and online.
+    category: ''
+    images:
+    - images/old/cycling-01.jpg
+    video: ''
+    vertical: false
+    scene: day,47
+  - title: Reddit moderator
+    caption: I help moderate the Canyon and Specialized subreddits and r/Delft, and answer questions on cycling, life abroad, research and pets.
+    category: ''
+    images: []
+    video: ''
+    vertical: false
+    scene: day,31
+    links:
+    - label: u/samuraijon
+      url: https://www.reddit.com/user/samuraijon
+  - title: Wikipedia editor
+    caption: I wrote the articles on cycling kit, cycling jersey, bullet hit squibs and dead character costumes, and modelled and shot open-source photos for them.
+    category: ''
+    images:
+    - images/old/in-front-of-the-lens-03.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Instagram
+    caption: Holiday spam highlights, mostly bikes, travel and cats.
+    category: ''
+    images:
+    - images/old/wanderlust-19.jpg
+    video: https://instagram.com/mecharoo
+    vertical: false
+    scene: dawn,61
 - id: comp-card
   title: Model comp card
   summary: 'Sports and cycling modelling: measurements and bookings.'

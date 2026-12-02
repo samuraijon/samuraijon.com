@@ -10,6 +10,8 @@ hero_image: 'images/old/home-00.jpg'
 hero_short: false
 dynamic_heading: false
 placeholder_note: false
+hello_video: images/hello.mp4
+hello_poster: images/hello-poster.jpg
 permalink: /
 photos:
 - image: images/old/home-01.jpg
@@ -18,9 +20,6 @@ photos:
 - image: images/old/home-02.jpg
   alt: 'Jon riding'
   scene: dawn,61
-- image: images/old/home-03.jpg
-  alt: 'Jon riding'
-  scene: day,47
 ---
 <section class="band" id="explore">
   <div class="wrap">
@@ -28,16 +27,13 @@ photos:
       <h2>G'day, and thanks for visiting</h2>
       <p>I'm a biomedical engineer. I grew up in Taiwan, South Africa and Australia, and now I live in Delft. I love racing and riding my bike in beautiful places, learning languages and experiencing new cultures. I build things because I want to know how they work. <a href="about.html">More about me</a></p>
     </div>
-    <div class="shots">{% for ph in page.photos %}{% if ph.image != "" %}<div class="photo"><img src="{{ ph.image | remove_first: "/" }}" alt="{{ ph.alt }}" loading="lazy"></div>{% else %}<div class="photo" data-scene="{{ ph.scene }}"></div>{% endif %}{% endfor %}</div>
+    <div class="hshots">
+      <div class="hcol">{% for ph in page.photos limit:2 %}<div class="photo"><img src="{{ ph.image | remove_first: "/" }}" alt="{{ ph.alt }}" loading="lazy"></div>{% endfor %}</div>
+      <div class="hvid"><video src="{{ page.hello_video | remove_first: "/" }}" poster="{{ page.hello_poster | remove_first: "/" }}" autoplay muted loop playsinline aria-label="Riding clip"></video></div>
+    </div>
       </div>
 </section>
 <div class="pf" id="portfolio">
-<nav class="jump" id="jump" aria-label="Portfolio sections">
-  <div class="jwrap">
-    <b>Portfolio</b>
-    <a href="#projects">Projects</a><a href="#creative">Creative</a><a href="#interests">Interests</a><a href="#startup">Startup</a><a href="#services">Services</a>
-  </div>
-</nav>
 <section class="band" id="projects">
   <div class="wrap">
     <div class="sec-head"><h2>Projects &amp; experiments</h2><p>What I'm building and testing in my spare time: 3D printing, hardware, code and AI-built apps.</p></div>
@@ -54,7 +50,7 @@ photos:
 <section class="band" id="interests">
   <div class="wrap">
     <div class="sec-head"><h2>Personal interests &amp; adventures</h2><p>Rides, places I've been, languages and the rest of life off the bike.</p></div>
-    <div class="cards" id="ifeat"></div>
+    <div class="bento" id="ifeat"></div>
     <div class="more" id="imore"></div>
   </div>
 </section>
