@@ -42,3 +42,8 @@ html body .chips span{border:var(--frame-w) solid var(--frame)!important;backgro
 html body .top .sub{border:0!important;background:rgb(22 63 117/.86)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   box-shadow:0 12px 32px rgb(8 30 70/.3)!important;align-items:flex-start;width:max-content;padding:8px!important;border-radius:30px!important;gap:2px}
 html body .top>ul>li>ul.sub>li>a,html body .top>ul>li .sub a.x{--pc:#fff;border-color:transparent!important;color:#fff!important;width:auto;display:inline-block;padding:9px 16px!important;white-space:nowrap}
+
+/* ================= CARDS & TILES =================
+   Rest: 2px Frame. Hover/focus: 2px glow frame (same width), soft purple shadow. Open/expanded: glow frame stays. */
+html body div.p:hover,html body .hsgrid span:hover{border-color:transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow-d,var(--glow)) border-box!important;box-shadow:0 10px 30px -12px rgb(142 92 240/.45)!important}
+html body .hsgrid span:hover{border-style:solid!important;background:linear-gradient(var(--pbg,var(--bg)),var(--pbg,var(--bg))) padding-box,var(--glow) border-box!important}
