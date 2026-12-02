@@ -738,3 +738,4 @@ details[open]::details-content{height:auto}
 .tthumbs{display:flex;gap:6px}.tthumbs .mthumb{margin:0!important}
 .minis{display:grid;gap:14px!important}.mwrap.open>.minis{padding-top:14px}
 .minis li{margin:0!important}
+.top .slot{display:inline-block;overflow:hidden;white-space:nowrap;transition:width .6s cubic-bezier(.2,.8,.2,1)}.top .reel>span{width:max-content}@media (prefers-reduced-motion:reduce){.top .slot{transition:none}}
