@@ -38,24 +38,6 @@ content:
     path: about.html
     format: yaml-frontmatter
     fields: *page_fields
-  - name: professional
-    label: "Page: Professional"
-    type: file
-    path: professional.html
-    format: yaml-frontmatter
-    fields: *page_fields
-  - name: adventures
-    label: "Page: Interests & adventures"
-    type: file
-    path: adventures.html
-    format: yaml-frontmatter
-    fields: *page_fields
-  - name: portfolio
-    label: "Page: Portfolio"
-    type: file
-    path: portfolio.html
-    format: yaml-frontmatter
-    fields: *page_fields
   - name: services
     label: "Page: Services"
     type: file
@@ -74,18 +56,6 @@ content:
     path: contact.html
     format: yaml-frontmatter
     fields: *page_fields
-  - name: projects-page
-    label: "Page: Projects (intro)"
-    type: file
-    path: projects.html
-    format: yaml-frontmatter
-    fields: *page_fields
-  - name: creative-page
-    label: "Page: Creative media (intro)"
-    type: file
-    path: creative.html
-    format: yaml-frontmatter
-    fields: *page_fields
 
   # ---------- Lists ----------
   - name: projects
@@ -96,11 +66,19 @@ content:
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: id, label: "Web address name (lowercase, dashes, unique)", type: string, required: true }
+      - { name: featured, label: "Highlight (one of the six cards on the homepage)", type: boolean }
       - { name: category, label: Category, type: select, options: { values: [Hardware, "Software & AI"] } }
       - { name: status, label: Status, type: select, options: { values: [Planned, Experiment, Ongoing, In development, Active, Done] } }
       - { name: summary, label: One-line summary, type: text }
-      - { name: image, label: Photo, type: image }
+      - { name: image, label: Cover photo, type: image }
+      - { name: images, label: More photos, type: image, list: true }
       - { name: body, label: Full write-up, type: rich-text }
+  - name: collection-page
+    label: "Page: Creative media gallery (template)"
+    type: file
+    path: collection.html
+    format: yaml-frontmatter
+    fields: *page_fields
   - name: modelling-page
     label: "Page: Model comp card"
     type: file
@@ -135,18 +113,59 @@ content:
           - { name: image, label: Photo, type: image }
           - { name: scene, label: Illustration if no photo, type: string, hidden: true }
       - { name: comp_card_pdf, label: Comp card PDF, type: file }
-  - name: creative
-    label: Creative media
+  - name: collections
+    label: Creative media galleries
     type: file
-    path: _data/creative.yml
+    path: _data/collections.yml
     list: true
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: id, label: "Web address name (lowercase, dashes, unique)", type: string, required: true }
       - { name: summary, label: One-line summary, type: text }
-      - { name: image, label: Photo, type: image }
+      - { name: intro, label: Intro on the gallery page, type: text }
+      - { name: image, label: Cover photo, type: image }
+      - { name: unit, label: "What to count (e.g. photos)", type: string }
+      - { name: shape, label: Tile shape, type: select, options: { values: [portrait, landscape, video] } }
+      - { name: filters, label: Filter buttons, type: string, list: true }
+      - { name: link, label: "Link instead of a gallery (e.g. modelling.html)", type: string }
       - { name: illustration, type: string, hidden: true }
-      - { name: body, label: Full write-up, type: rich-text }
+      - name: items
+        label: Items
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: caption, label: Caption, type: text }
+          - { name: category, label: "Filter it belongs to", type: string }
+          - { name: images, label: Photos, type: image, list: true }
+          - { name: video, label: "Video link (YouTube or an uploaded file)", type: string }
+          - { name: vertical, label: Vertical video, type: boolean }
+          - { name: ratio, label: "Tile shape override (e.g. 5/2 for panoramas)", type: string }
+          - { name: id, label: "Web address name, if it has a full story", type: string }
+          - { name: body, label: Full story, type: rich-text }
+          - name: links
+            label: Links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Label, type: string }
+              - { name: url, label: Link, type: string }
+          - { name: scene, type: string, hidden: true }
+  - name: interests
+    label: Interests & adventures
+    type: file
+    path: _data/interests.yml
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: id, label: "Web address name (lowercase, dashes, unique)", type: string, required: true }
+      - { name: featured, label: "Highlight (one of the six cards on the homepage)", type: boolean }
+      - { name: summary, label: One-line summary, type: text }
+      - { name: stats, label: Facts shown as tags, type: string, list: true }
+      - { name: image, label: Cover photo, type: image }
+      - { name: images, label: More photos, type: image, list: true }
+      - { name: body, label: Full story, type: rich-text }
+      - { name: illustration, type: string, hidden: true }
   - name: timeline
     label: Experience & education
     type: file
@@ -204,3 +223,4 @@ content:
     path: _data/settings.yml
     fields:
       - { name: contact_form_endpoint, label: "Contact form endpoint (e.g. Formspree URL)", type: string }
+      - { name: cv_pdf, label: CV (PDF), type: file }

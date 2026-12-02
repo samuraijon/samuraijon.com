@@ -1,0 +1,280 @@
+- id: racing
+  title: I like to ride my bicycle
+  featured: true
+  summary: From an old blue Giant to A grade crits with UQCC, and now WTOS Delft and RWC Ahoy.
+  stats:
+  - A grade with UQCC
+  - WTOS Delft
+  - RWC Ahoy
+  illustration: day,47
+  image: images/old/cycling-03.jpg
+  body: '<p>Cycling lets me chase perfection in every detail, from a spotless, dialled-in bike to a colour-coordinated kit. All my bikes are white or baby blue.</p>
+
+    <p>I started riding to get to uni after seeing a friend''s road bike. My first was an old blue Giant TCR, which I hid at uni for a few days before explaining it at home. It was stolen from a broken carport gate a few months later, but by then I''d caught the bug: a Specialized Allez, then UQCC, racing from C grade up to A grade, and a Venge and an Izalco along the way.</p>
+
+    '
+  images:
+  - images/old/cycling-00.jpg
+  - images/old/cycling-01.jpg
+  - images/old/cycling-02.jpg
+  - images/old/cycling-03.jpg
+  - images/old/cycling-04.jpg
+  - images/old/cycling-05.jpg
+  - images/old/cycling-06.jpg
+  - images/old/cycling-07.jpg
+  - images/old/cycling-17.jpg
+  - images/old/cycling-18.jpg
+  - images/old/cycling-19.jpg
+  - images/old/cycling-20.jpg
+  - images/old/cycling-21.jpg
+  - images/old/cycling-22.jpg
+  - images/old/cycling-23.jpg
+  - images/old/cycling-24.jpg
+  - images/old/cycling-25.jpg
+  - images/old/cycling-26.jpg
+  - images/old/cycling-27.jpg
+  - images/old/cycling-28.jpg
+  - images/old/cycling-29.jpg
+  - images/old/cycling-30.jpg
+  - images/old/cycling-31.jpg
+  - images/old/cycling-32.jpg
+  - images/old/cycling-33.jpg
+  - images/old/cycling-34.jpg
+  - images/old/cycling-35.jpg
+- id: alpe-dhuez
+  title: Alpe d'Huez, eight years apart
+  featured: true
+  summary: My first trip to Europe ended at the foot of the Alpe. Eight years later I went back to ride it again.
+  stats:
+  - '2016'
+  - '2024'
+  - 21 hairpins
+  illustration: day,31
+  image: images/old/cycling-16.jpg
+  body: '<p>My first trip to Europe in 2016 ended at the foot of the Alpe with a bike I''d flown over from Brisbane. In the third year of my PhD I presented at the European Society of Biomechanics in Lyon and brought my bike along. With tips from friends at UQCC I managed to see the Tour de France, then rode the climbs I''d only watched on TV.</p>
+
+    <p>In 2024 I went back to ride it again. The Strava route and photo gallery go here.</p>
+
+    '
+  images:
+  - images/old/cycling-15.jpg
+  - images/old/cycling-16.jpg
+  - images/old/cycling-09.jpg
+  - images/old/cycling-10.jpg
+  - images/old/cycling-11.jpg
+  - images/old/cycling-12.jpg
+- id: tripoints
+  title: Tripoints and border crossings
+  featured: true
+  summary: Standing in three countries at once still feels like magic. I've been collecting them by bike.
+  stats:
+  - 5 tripoints
+  - 10 border crossings
+  illustration: dawn,61
+  image: images/old/wanderlust-12.jpg
+  body: '<p>Standing in three countries at once still feels like magic to someone who grew up far from Europe. I''ve been collecting them by bike.</p>
+
+    '
+  images:
+  - images/old/wanderlust-12.jpg
+  - images/old/wanderlust-13.jpg
+  - images/old/wanderlust-14.jpg
+  - images/old/wanderlust-15.jpg
+  - images/old/wanderlust-16.jpg
+  - images/old/wanderlust-02.jpg
+  - images/old/wanderlust-03.jpg
+  - images/old/wanderlust-04.jpg
+  - images/old/wanderlust-05.jpg
+  - images/old/wanderlust-06.jpg
+  - images/old/wanderlust-07.jpg
+  - images/old/wanderlust-08.jpg
+  - images/old/wanderlust-09.jpg
+  - images/old/wanderlust-10.jpg
+  - images/old/wanderlust-11.jpg
+- id: wanderlust
+  title: Wanderlust
+  featured: true
+  summary: Every coloured-in country, every ride and every flight path is a memory.
+  stats: []
+  illustration: dawn,23
+  image: images/old/wanderlust-19.jpg
+  body: '<p>Growing up in Taiwan, South Africa and Australia gave me a love for travel that never left. Every coloured-in country, every ride and every flight path is a memory. The interactive maps from my old site come back here, linked to Strava.</p>
+
+    '
+  images:
+  - images/old/wanderlust-17.jpg
+  - images/old/wanderlust-18.jpg
+  - images/old/wanderlust-19.jpg
+  - images/old/wanderlust-20.jpg
+  - images/old/wanderlust-00.jpg
+  - images/old/wanderlust-01.jpg
+- id: cats
+  title: Cats I've met on the road
+  featured: true
+  summary: European cats are friendly and everywhere, especially on the islands. I always stop to say hi.
+  stats: []
+  illustration: day,11
+  image: images/old/other-interests-01.jpg
+  images:
+  - images/old/other-interests-01.jpg
+  - images/old/other-interests-02.jpg
+  - images/old/other-interests-03.jpg
+  - images/old/other-interests-04.jpg
+  - images/old/other-interests-05.jpg
+  - images/old/other-interests-06.jpg
+  - images/old/other-interests-07.jpg
+  - images/old/other-interests-08.jpg
+  - images/old/other-interests-09.jpg
+  - images/old/other-interests-10.jpg
+  - images/old/other-interests-11.jpg
+  - images/old/other-interests-12.jpg
+  - images/old/other-interests-13.jpg
+  - images/old/other-interests-14.jpg
+  - images/old/other-interests-15.jpg
+  - images/old/other-interests-16.jpg
+  - images/old/other-interests-17.jpg
+  - images/old/other-interests-18.jpg
+  - images/old/other-interests-19.jpg
+  - images/old/other-interests-20.jpg
+  body: <p>When I go on cycling trips, I often stumble upon cats and feel the need to stop to pet them. European cats are so friendly and they’re everywhere, especially on the islands.</p>
+- id: coffee
+  title: Coffee snob
+  featured: true
+  summary: A great coffee stop is a must on any ride.
+  stats: []
+  illustration: day,11
+  image: images/old/other-interests-39.jpg
+  images:
+  - images/old/other-interests-39.jpg
+  - images/old/other-interests-40.jpg
+  - images/old/other-interests-41.jpg
+  - images/old/other-interests-42.jpg
+  - images/old/other-interests-43.jpg
+  - images/old/other-interests-44.jpg
+  - images/old/other-interests-45.jpg
+  - images/old/other-interests-46.jpg
+  - images/old/other-interests-47.jpg
+  - images/old/other-interests-48.jpg
+  - images/old/other-interests-49.jpg
+  - images/old/other-interests-50.jpg
+  - images/old/other-interests-51.jpg
+  - images/old/other-interests-52.jpg
+  - images/old/other-interests-53.jpg
+  - images/old/other-interests-54.jpg
+  - images/old/other-interests-55.jpg
+  - images/old/other-interests-56.jpg
+  - images/old/other-interests-57.jpg
+  - images/old/other-interests-58.jpg
+  - images/old/other-interests-59.jpg
+  - images/old/other-interests-60.jpg
+  - images/old/other-interests-61.jpg
+  - images/old/other-interests-62.jpg
+  - images/old/other-interests-63.jpg
+  body: <p>A great coffee stop is a must on any bike ride, whether that’s a piccolo in Australia, a cortado in Spain, a noisette in France, a pingo in Portugal or an espresso macchiato in Italy.</p>
+- id: languages
+  title: Languages
+  featured: false
+  summary: English, Mandarin, Dutch, French, and Spanish for fun. Languages are how I get to know the places I ride through.
+  stats: []
+  illustration: day,57,0
+  image: images/old/languages-00.jpg
+  body: '<p>Growing up in different places, I had to make myself understood. Now languages are how I get to know the places I ride through. I see them as patterns, which makes them easier to learn.</p>
+
+    <p>Use whatever vocabulary you have and don''t be afraid of mistakes. I immerse myself in pop culture: Spanish music, and Instagram reels in Spanish and French, mostly about cycling and cats. One day I''d like to add Italian and Portuguese, and make videos comparing them.</p>
+
+    '
+  images:
+  - images/old/languages-01.jpg
+  - images/old/languages-02.jpg
+  - images/old/languages-03.jpg
+- id: drone-flying
+  title: Drone flying
+  featured: false
+  summary: Certified EU A1/A3 open category pilot, filming rides and mountain roads from above.
+  stats: []
+  illustration: dawn,44,0
+  image: images/old/behind-the-lens-02.jpg
+  body: '<p>I''m a certified EU A1/A3 open category drone pilot, and I love filming rides and mountain roads from above. The aerial shots live in my <a href="collection.html#photography">photography</a>.</p>
+
+    '
+  images:
+  - images/old/behind-the-lens-02.jpg
+  - images/old/behind-the-lens-03.jpg
+  - images/old/behind-the-lens-04.jpg
+  - images/old/behind-the-lens-05.jpg
+  - images/old/behind-the-lens-06.jpg
+- id: bananas
+  title: I travel for bananas
+  featured: false
+  summary: The Canary Islands grow the best. I collect the stickers too.
+  stats: []
+  illustration: day,11
+  image: images/old/other-interests-21.jpg
+  images:
+  - images/old/other-interests-21.jpg
+  - images/old/other-interests-22.jpg
+  - images/old/other-interests-23.jpg
+  - images/old/other-interests-24.jpg
+  - images/old/other-interests-25.jpg
+  - images/old/other-interests-26.jpg
+  - images/old/other-interests-27.jpg
+  - images/old/other-interests-28.jpg
+  - images/old/other-interests-29.jpg
+  - images/old/other-interests-30.jpg
+  - images/old/other-interests-31.jpg
+  - images/old/other-interests-32.jpg
+  - images/old/other-interests-33.jpg
+  - images/old/other-interests-34.jpg
+  - images/old/other-interests-35.jpg
+  - images/old/other-interests-36.jpg
+  - images/old/other-interests-37.jpg
+  - images/old/other-interests-38.jpg
+  body: <p>The bananas from the Canary Islands are the best I’ve tasted so far, though the boutique ladyfinger bananas in Australia come close. Plus, I collect the stickers that come on bananas.</p>
+- id: parkrun
+  title: Parkrun
+  featured: false
+  summary: Just long enough for a cyclist who hates running, almost every Saturday.
+  stats: []
+  illustration: day,11
+  image: images/old/other-interests-73.jpg
+  images:
+  - images/old/other-interests-73.jpg
+  - images/old/other-interests-74.jpg
+  - images/old/other-interests-75.jpg
+  - images/old/other-interests-76.jpg
+  - images/old/other-interests-77.jpg
+  - images/old/other-interests-78.jpg
+  - images/old/other-interests-79.jpg
+  - images/old/other-interests-80.jpg
+  - images/old/other-interests-81.jpg
+  - images/old/other-interests-82.jpg
+  - images/old/other-interests-83.jpg
+  - images/old/other-interests-84.jpg
+  - images/old/other-interests-85.jpg
+  - images/old/other-interests-86.jpg
+  body: <p>I just love the concept of Parkrun. The formula is so simple and scalable, there’s a real community feeling, and it’s just long (or short) enough for a cyclist who hates running to attend almost every weekend.</p>
+- id: cooking-baking
+  title: Cooking and baking
+  featured: false
+  summary: I cook almost daily, and bake when there’s time.
+  stats: []
+  illustration: day,11
+  image: images/old/other-interests-65.jpg
+  images:
+  - images/old/other-interests-65.jpg
+  - images/old/other-interests-66.jpg
+  - images/old/other-interests-67.jpg
+  - images/old/other-interests-68.jpg
+  - images/old/other-interests-69.jpg
+  - images/old/other-interests-70.jpg
+  body: <p>I cook my own meals almost daily, but if I have the time I’d bake something nice.</p>
+- id: guitar-piano
+  title: Guitar and piano
+  featured: false
+  summary: Piano learnt from YouTube, guitar from uni.
+  stats: []
+  illustration: day,11
+  image: images/old/other-interests-64.jpg
+  images:
+  - images/old/other-interests-64.jpg
+  body: <p>I play the guitar and piano. I learnt the piano from YouTube and the guitar back at uni.</p>

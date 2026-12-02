@@ -1,0 +1,674 @@
+# Creative media collections. Each one is a card on the homepage and a gallery page.
+- id: cycling-kits
+  title: Cycling kits & design
+  summary: Team kits, house styles, stickers and posters I’ve designed.
+  unit: designs
+  shape: portrait
+  illustration: x,Creative,bp
+  image: images/old/kit-design-05.jpg
+  link: ''
+  filters:
+  - Kits
+  - Identities
+  - Posters
+  intro: 'I''ve designed kits for teams from Australia to the Netherlands, from the brief through to production: concepts, iterations, colour specifications and placement guides. Suppliers I''ve worked with include Vermarc, 36 Cycling, Champion System and Scody.'
+  items:
+  - id: wtos-hvo-jersey
+    title: WTOS Delft Hans van Os Trophy leader's jersey
+    caption: A modern take on the club's vintage black and yellow kits, with Delft Blue patterns. Made with Vermarc.
+    category: Kits
+    images:
+    - images/old/kit-design-05.jpg
+    - images/old/wtos-hvo-jersey-00.jpg
+    - images/old/wtos-hvo-jersey-01.jpg
+    - images/old/wtos-hvo-jersey-02.jpg
+    - images/old/wtos-hvo-jersey-03.jpg
+    - images/old/wtos-hvo-jersey-04.jpg
+    - images/old/wtos-hvo-jersey-05.jpg
+    - images/old/wtos-hvo-jersey-06.jpg
+    - images/old/wtos-hvo-jersey-07.jpg
+    - images/old/wtos-hvo-jersey-08.jpg
+    - images/old/wtos-hvo-jersey-09.jpg
+    - images/old/wtos-hvo-jersey-10.jpg
+    - images/old/wtos-hvo-jersey-11.jpg
+    - images/old/wtos-hvo-jersey-12.jpg
+    - images/old/wtos-hvo-jersey-13.jpg
+    - images/old/wtos-hvo-jersey-14.jpg
+    - images/old/wtos-hvo-jersey-15.jpg
+    - images/old/wtos-hvo-jersey-16.jpg
+    - images/old/wtos-hvo-jersey-17.jpg
+    - images/old/wtos-hvo-jersey-18.jpg
+    video: ''
+    vertical: false
+    scene: x,Creative,bp
+    body: '<p>Designing the WTOS Delft kit was an exciting project where I worked with the club''s board and Vermarc to create a unique and beautiful cycling jersey. The goal was a design that met the brief, resonated with the club''s history and looked towards the future.</p>
+
+      <p>Drawing on WTOS'' vintage kits, we embraced a classic black and yellow colour scheme with a clean, straightforward look. To give it a modern twist and connect it to the club''s roots, we subtly integrated Delft Blue floral patterns, a design element unique to WTOS Delft.</p>
+
+      <p>The yellow bands across the chest came from the current design but were made symmetrical, and they''re placed and sized using the Golden Ratio for visual harmony and visibility. Yellow highlights on the cuffs tie it together, with specific PMS codes for consistency. The TU Delft and WTOS logos sit centred above the band, the fox logo is on the shoulders, mirrored to face forward, and the back carries Tim Krabbé''s quote "Mannen, ik train me suf".</p>
+
+      <p>The design was developed not just for one leader but for all WTOS members, and I hope it might one day become the main kit. To ensure accuracy, the colours were sampled with Pantone swatches and the proportions calculated with the Golden Ratio. Some images are renders, processed in Photoshop and/or with AI for presentation.</p>'
+    links:
+    - label: Initial design proposal (slides)
+      url: https://docs.google.com/presentation/d/1C9rRwAhcRVLdeoy1U6NO6ZK125OfSzssH42W3sp2Gfk/present
+  - id: wtos-concept
+    title: WTOS Delft team kit concept
+    caption: How the leader’s jersey design language could carry over to the full team kit in sky blue.
+    category: Kits
+    images:
+    - images/old/kit-design-06.jpg
+    - images/old/wtos-concept-00.jpg
+    - images/old/wtos-concept-01.jpg
+    - images/old/wtos-concept-02.jpg
+    - images/old/wtos-concept-03.jpg
+    video: ''
+    vertical: false
+    scene: x,Creative,bp
+    body: '<p>Following the Hans van Os Trophy leader''s jersey, I developed a concept for a full team kit to unify the club''s visual identity. It combines the sky blue of the current kit with the horizontal stripes and Delft Blue details introduced in the leader''s jersey.</p>
+
+      <p>Created as an independent design study, it imagines one possible evolution of the team''s look while respecting the club''s established colours and character. Some images are renders, processed in Photoshop and/or with AI for presentation.</p>'
+    links: []
+  - id: tno-kit
+    title: TNO cycling kit
+    caption: An updated kit for the TNO cycling group, in line with the new TNO house style. Made with 36 Cycling.
+    category: Kits
+    images:
+    - images/old/kit-design-07.jpg
+    - images/old/tno-00.jpg
+    - images/old/tno-01.jpg
+    - images/old/tno-02.jpg
+    - images/old/tno-03.jpg
+    - images/old/tno-04.jpg
+    - images/old/tno-05.jpg
+    - images/old/tno-06.jpg
+    - images/old/tno-07.jpg
+    video: ''
+    vertical: false
+    scene: x,Creative,bp
+    body: '<p>After TNO''s brand was updated, I proactively reached out to the TNO cycling group''s organisers to propose a new kit, and I was given the opportunity to lead the project. It was a collaboration between the cycling group, the marketing team and the kit manufacturer, 36 Cycling.</p>
+
+      <p>The final design follows the new brand guidelines: TNO reflex blue and orange, with black and white, and a subtle dot pattern from the official branding. I proposed using the TNO logo without the payoff, a variant usually reserved for building signage, for a more balanced, symmetrical look. We chose a clean, simple design over more intricate patterns so it would be both stylish and on brand.</p>'
+    links:
+    - label: Draft presentation (PDF)
+      url: https://drive.google.com/file/d/1naFdZAjUlmn33CRE9FWh6x0MabJx7_8h/view
+  - id: uqcc-kit
+    title: UQ Cycling Club kit
+    caption: 'A design competition entry: Queensland maroon, sky blue and navy, with a women’s kit in rose pink.'
+    category: Kits
+    images:
+    - images/old/kit-design-08.jpg
+    - images/old/uqcc-kit-00.jpg
+    - images/old/uqcc-kit-01.jpg
+    - images/old/uqcc-kit-02.jpg
+    - images/old/uqcc-kit-03.jpg
+    - images/old/uqcc-kit-04.jpg
+    - images/old/uqcc-kit-05.jpg
+    - images/old/uqcc-kit-06.jpg
+    - images/old/uqcc-kit-07.jpg
+    - images/old/uqcc-kit-08.jpg
+    video: ''
+    vertical: false
+    scene: x,Creative,bp
+    body: '<p>I''ve been a member of the University of Queensland Cycling Club since I started cycling as a student, and I''ve met many friends through it. This kit was my entry for the club''s design competition.</p>
+
+      <p>I aimed for an evolution rather than something entirely new, for continuity and acceptance: traditional Queensland maroon as the main colour, with baby blue and navy, consistent with other UQ Sport clubs. For inclusivity there''s also a women''s kit, with rose pink from the brief and the colour scheme reversed.</p>
+
+      <p>The chevrons are proportioned using the Fibonacci sequence, and the design includes traditional Seigaiha waves and cubic motifs, a bold club crest and a modified UQ emblem.</p>'
+    links:
+    - label: Submitted handout and slides (PDF)
+      url: https://drive.google.com/file/d/1Y9UnYPbnSouGChOjUZyqG_XNBQmrrygi/view
+  - id: uq-corporate-kit
+    title: UQ corporate team kit
+    caption: Jacaranda purple and a V-shaped chevron for UQ’s team in the Mt Coot-tha Burn.
+    category: Kits
+    images:
+    - images/old/kit-design-09.jpg
+    - images/old/uq-corporate-kit-00.jpg
+    - images/old/uq-corporate-kit-01.jpg
+    - images/old/uq-corporate-kit-02.jpg
+    - images/old/uq-corporate-kit-03.jpg
+    - images/old/uq-corporate-kit-04.jpg
+    - images/old/uq-corporate-kit-05.jpg
+    - images/old/uq-corporate-kit-06.jpg
+    - images/old/uq-corporate-kit-07.jpg
+    - images/old/uq-corporate-kit-08.jpg
+    - images/old/uq-corporate-kit-09.jpg
+    - images/old/uq-corporate-kit-10.jpg
+    - images/old/uq-corporate-kit-11.png
+    - images/old/uq-corporate-kit-12.png
+    - images/old/uq-corporate-kit-13.png
+    - images/old/uq-corporate-kit-14.jpg
+    - images/old/uq-corporate-kit-15.jpg
+    - images/old/uq-corporate-kit-16.jpg
+    - images/old/uq-corporate-kit-17.jpg
+    - images/old/uq-corporate-kit-18.jpg
+    - images/old/uq-corporate-kit-19.jpg
+    video: ''
+    vertical: false
+    scene: x,Creative,bp
+    body: '<p>This kit was designed for the University of Queensland corporate team racing the Brisbane Mt Coot-tha Burn, after I was invited to join the team and design it.</p>
+
+      <p>It follows UQ''s brand refresh, with a vibrant purple inspired by the jacaranda blossoms on campus each spring, and supporting colours from the university''s house style. The V-shaped chevron on the chest adds a modern, dynamic look and a flattering fit, and randomly generated triangular patterns add a subtle touch. There was also a ''stealth'' version, but the client chose the purple for the final kit.</p>'
+    links:
+    - label: Design proposal (PDF)
+      url: https://drive.google.com/file/d/1SP7oUBmmXjUn7T5gvtOUcfeVbCyrc8Du/view
+  - id: bcc-kit
+    title: Brisbane City Council Riders Wrap kit
+    caption: Blue and yellow, with patterns from Brisbane City Hall. A competition entry promoting active transport.
+    category: Kits
+    images:
+    - images/old/kit-design-10.jpg
+    - images/old/bcc-kit-00.jpg
+    - images/old/bcc-kit-01.jpg
+    - images/old/bcc-kit-02.jpg
+    - images/old/bcc-kit-03.jpg
+    - images/old/bcc-kit-04.jpg
+    - images/old/bcc-kit-05.jpg
+    - images/old/bcc-kit-06.jpg
+    - images/old/bcc-kit-07.jpg
+    - images/old/bcc-kit-08.jpg
+    - images/old/bcc-kit-09.jpg
+    - images/old/bcc-kit-10.jpg
+    - images/old/bcc-kit-11.jpg
+    - images/old/bcc-kit-12.jpg
+    - images/old/bcc-kit-13.jpg
+    - images/old/bcc-kit-14.jpg
+    - images/old/bcc-kit-15.jpg
+    - images/old/bcc-kit-16.jpg
+    - images/old/bcc-kit-17.jpg
+    - images/old/bcc-kit-18.jpg
+    video: ''
+    vertical: false
+    scene: x,Creative,bp
+    body: '<p>My entry for Brisbane City Council''s Riders Wrap competition, a campaign to promote cycling and active transport. It''s a good example of modular design: the overall look was adapted from my UQCC kit, which saved a lot of time.</p>
+
+      <p>The kit draws on Brisbane City Hall: the city''s blue and yellow, Seigaiha waves across the shoulders and lower jersey and shorts, Greek key patterns on the collar, cuffs and hem, and mosaic tiles inspired by City Hall''s floors. I traced the patterns in Illustrator and finished them in Photoshop. The city crest sits proudly on the chest.</p>'
+    links:
+    - label: Submitted slides (PDF)
+      url: https://drive.google.com/file/d/1Bs7ADdHICOUEywOEBRUCGo4xAiGBvnGb/view
+  - id: wtos-house-style
+    title: WTOS Delft house style guide
+    caption: 'A draft house style for the club: logos, colours, typography, tone of voice and templates.'
+    category: Identities
+    images:
+    - images/old/graphic-design-03.jpg
+    - images/old/graphic-design-04.jpg
+    - images/old/house-style-design-00.jpg
+    video: ''
+    vertical: false
+    scene: x,Creative,bp
+    body: '<p>As a member of the WTOS Delft promotions committee, I saw the need for consistent branding and worked with the board on a house style guide that makes club communications uniform, professional and easy for every member.</p>
+
+      <p>It sets out logo usage (the Tailmark logo versus the Fox icon), the colour palette, open-source typography and a friendly, dynamic tone of voice, with downloadable logos and templates. It''s a draft that I update as feedback comes in.</p>'
+    links:
+    - label: View the draft guide
+      url: https://docs.google.com/presentation/d/1FEBVZIcQesNny6DX7dSjYJkfEwsmswXHr_6tOKlTKX8/present
+  - id: bike-name-stickers
+    title: Bike name stickers
+    caption: Simple graphics, clean type and durable materials, for maximum prominence on the frame.
+    category: Identities
+    images:
+    - images/old/graphic-design-05.jpg
+    - images/old/custom-bike-name-stickers-00.jpg
+    video: ''
+    vertical: false
+    scene: x,Creative,bp
+    body: ''
+    links: []
+  - id: posters
+    title: Scientific posters
+    caption: Conference posters in Illustrator and Photoshop, in each institution’s house style.
+    category: Posters
+    images:
+    - images/old/graphic-design-07.jpg
+    - images/old/graphic-design-08.jpg
+    - images/old/graphic-design-09.jpg
+    video: ''
+    vertical: false
+    scene: x,Creative,bp
+    body: ''
+    links:
+    - label: ESB 2022 poster
+      url: https://drive.google.com/file/d/1QEnSHkIlggRnFlPd2LJ76PMuI1oVtdjv/view
+    - label: Poster 2.2
+      url: https://drive.google.com/file/d/12vk5ocH_ZIA9EAcLrqh2SA7LI8n7y93F/view
+    - label: Poster 2017
+      url: https://drive.google.com/file/d/1URt5oLvY_F1L0ke5PwcGk3GhvafjFPpl/view
+- id: photography
+  title: Photography
+  summary: Mountain passes and places my bike takes me, and studio photoshoots.
+  unit: photos
+  shape: landscape
+  illustration: day,31
+  image: images/old/portfolio-06.jpg
+  link: ''
+  filters:
+  - Landscapes
+  - Photoshoots
+  intro: Back in school, Andre and I founded the photography club, and I've been capturing moments ever since. These days it's mostly my phone, plus a Sony ZV-E10, studio lights and an A1/A3 licensed drone.
+  items:
+  - title: Passo Giau, Italy
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-01.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Passo Stelvio, Italy
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-02.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Passo Valparola, Italy
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-03.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Col de la Madeleine, France
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-04.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Col du Soulor, France
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-05.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Col du Galibier, France
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-06.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Col de la Loze, France
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-07.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Roque de los Muchachos, Spain
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-08.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Pico de las Nieves, Spain
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-09.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Lanzarote, Spain
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-10.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Torcal de Antequera, Spain
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-11.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Embalse de Casasola, Spain
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-12.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Coll de Rates, Spain
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-13.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Athens, Greece
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-14.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Santorini, Greece
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-15.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Thingvellir National Park, Iceland
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-16.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Porto, Portugal
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-17.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Cycling kit, full body
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-18.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Spring and autumn kit
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-19.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Winter kit
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-20.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Jersey detail
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-21.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Bib shorts
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-22.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Down vest
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-23.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Down jacket
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-24.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Down parka
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-25.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Triclimate jacket
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-26.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Scrubs
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-27.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Rigging scrubs for squibs
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-28.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Scrubs after the squibs
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photoshoots
+    images:
+    - images/old/behind-the-lens-29.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Panorama
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/behind-the-lens-00.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Panorama
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/research-00.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+  - title: Panorama
+    caption: ''
+    category: Landscapes
+    images:
+    - images/old/special-effects-00.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+    ratio: 5/2
+- id: videos
+  title: Videos & reels
+  summary: Reels, talks and videos I’ve shot, edited and presented.
+  unit: videos
+  shape: video
+  illustration: dawn,44,0
+  image: images/old/portfolio-11.jpg
+  link: ''
+  filters:
+  - Reels
+  - Talks
+  - On camera
+  intro: 'Shot and edited in Premiere Pro and After Effects: short vertical reels, conference talks and a bit of acting.'
+  items:
+  - title: Cycling club reel
+    caption: Short-form reels for my cycling club, with a custom sting at the end.
+    category: Reels
+    images:
+    - https://i.ytimg.com/vi/yK6A9b6sDuM/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=yK6A9b6sDuM
+    vertical: false
+    scene: day,47
+  - title: Reel
+    caption: Experimenting with short vertical formats.
+    category: Reels
+    images:
+    - https://i.ytimg.com/vi/lUVHWe0qYis/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=lUVHWe0qYis
+    vertical: false
+    scene: day,47
+  - title: Reel
+    caption: Experimenting with short vertical formats.
+    category: Reels
+    images:
+    - https://i.ytimg.com/vi/EzbReUuDwkc/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=EzbReUuDwkc
+    vertical: false
+    scene: day,47
+  - title: Reel
+    caption: Experimenting with short vertical formats.
+    category: Reels
+    images:
+    - https://i.ytimg.com/vi/dXLKyJVrb4c/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=dXLKyJVrb4c
+    vertical: false
+    scene: day,47
+  - title: ISMIT 2021 conference talk
+    caption: An online conference presentation from the pandemic years.
+    category: Talks
+    images:
+    - https://i.ytimg.com/vi/_Jjj2pIRZag/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=_Jjj2pIRZag
+    vertical: false
+    scene: night,5,0
+  - title: Explain your research
+    caption: 'A research explainer competition entry: fifth at university level.'
+    category: Talks
+    images:
+    - https://i.ytimg.com/vi/I5Qm_UX6knI/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=I5Qm_UX6knI
+    vertical: false
+    scene: night,5,0
+  - title: Explain your research, global round
+    caption: Tenth worldwide. The ultimate cringe fest to win a prize.
+    category: Talks
+    images:
+    - https://i.ytimg.com/vi/f26rVGMsohc/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=f26rVGMsohc
+    vertical: false
+    scene: night,5,0
+  - title: Dutch language course video
+    caption: Acting in TU Delft’s free Dutch language course.
+    category: On camera
+    images:
+    - https://i.ytimg.com/vi/SL3fI-hKjj0/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=SL3fI-hKjj0
+    vertical: false
+    scene: dawn,61
+- id: film-effects
+  title: Film effects & stunts
+  summary: Practical blood squibs, arrow hits and dead character costumes.
+  unit: effects
+  shape: portrait
+  illustration: x,Effects,bp
+  image: images/old/portfolio-12.jpg
+  link: ''
+  filters:
+  - Effects
+  - Costumes
+  intro: Good old-fashioned practical movie effects, with a focus on bullet hit squibs. I'm trained and certified to handle them, and I combine engineering with costume preparation to make every hit last on screen.
+  items:
+  - title: Six bullet hits in scrubs
+    caption: Scrubs rigged with six bullet hit squibs, before and after. A few takes for different angles and timing.
+    category: Effects
+    images:
+    - images/old/special-effects-01.jpg
+    - images/old/special-effects-02.jpg
+    - images/old/behind-the-lens-28.jpg
+    - images/old/behind-the-lens-29.jpg
+    video: ''
+    vertical: false
+    scene: x,Effects,bp
+  - title: 'Blood squib SFX: how it’s made'
+    caption: Cover for my behind-the-scenes YouTube video. The squibs had already been fired.
+    category: Effects
+    images:
+    - images/old/special-effects-03.jpg
+    video: ''
+    vertical: false
+    scene: x,Effects,bp
+  - title: Arrow hits
+    caption: A practical arrow hit effect on a down vest.
+    category: Effects
+    images:
+    - images/old/special-effects-04.jpg
+    video: ''
+    vertical: false
+    scene: x,Effects,bp
+  - title: Rigging a down jacket
+    caption: Down jackets conceal several squibs and the electronics, and are quick to swap between takes.
+    category: Costumes
+    images:
+    - images/old/in-front-of-the-lens-16.jpg
+    video: ''
+    vertical: false
+    scene: x,Effects,bp
+  - title: Dead character costumes
+    caption: Hero and stunt duplicates prepared for the shoot.
+    category: Costumes
+    images:
+    - images/old/in-front-of-the-lens-09.jpg
+    - images/old/in-front-of-the-lens-10.jpg
+    - images/old/in-front-of-the-lens-11.jpg
+    - images/old/in-front-of-the-lens-12.jpg
+    - images/old/in-front-of-the-lens-13.jpg
+    video: ''
+    vertical: false
+    scene: x,Effects,bp
+- id: comp-card
+  title: Model comp card
+  summary: 'Sports and cycling modelling: measurements and bookings.'
+  unit: ''
+  shape: portrait
+  illustration: dawn,23,0
+  image: images/old/portfolio-05.jpg
+  link: modelling.html
+  filters: []
+  intro: ''
+  items: []

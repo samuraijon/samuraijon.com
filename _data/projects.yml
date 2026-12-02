@@ -1,98 +1,201 @@
-- id: 3d-printing
-  title: 3D printing experiments
-  category: Hardware
-  status: Ongoing
-  summary: Printed bike parts, fixtures and whatever else comes off the printer, with what worked and what didn't.
-  image: ''
-  body: ''
-- id: arduino-iot
-  title: Arduino and IoT builds
-  category: Hardware
-  status: Ongoing
-  summary: Sensors, wireless triggers and small connected gadgets, from the bench to the bike.
-  image: ''
-  body: ''
-- id: cad-prototypes
-  title: CAD and mechanical prototypes
-  category: Hardware
-  status: Ongoing
-  summary: Solid Edge models, FEA and CFD checks, and prototypes built to test an idea fast.
-  image: ''
-  body: ''
-- id: out-front-mount
-  title: 3D-printed out-front mount
-  category: Hardware
-  status: Experiment
-  summary: A lightweight computer and light mount, printed, load-tested and iterated.
-  image: ''
-  body: ''
-- id: power-logger
-  title: Ride data logger
-  category: Hardware
-  status: Experiment
-  summary: An ESP32 logger for cadence, speed and temperature to compare against my head unit.
-  image: ''
-  body: ''
-- id: diy-testing
-  title: DIY and test rigs
-  category: Hardware
-  status: Ongoing
-  summary: Taking things apart, building jigs and testing them until they break.
-  image: ''
-  body: ''
 - id: cycling-game
   title: Open-world cycling game
+  featured: true
   category: Software & AI
   status: In development
   summary: A GTA-style cycling game for indoor trainers, to make riding indoors more fun and exciting.
   image: ''
+  images: []
   body: ''
-- id: ai-web-dev
-  title: AI-assisted web development
-  category: Software & AI
-  status: Active
-  summary: Websites and web apps vibe-coded with AI, starting with this one.
-  image: ''
-  body: ''
+- id: uq-bike-rack
+  title: UQ bike rack
+  featured: true
+  category: Hardware
+  status: Done
+  summary: My winning design for a UQ competition, now permanent bike racks across campus.
+  image: images/old/3d-modelling-02.jpg
+  images:
+  - images/old/3d-modelling-01.jpg
+  - images/old/3d-modelling-02.jpg
+  - images/old/3d-modelling-03.jpg
+  body: <p>I designed this bike rack while studying at UQ, inspired by a maths course on drawing curves with partial differential equations. The curve follows Fibonacci’s spiral and ends in a UQ emblem.</p><p>I was blown away when they announced the winners and that it would become a permanent installation. The racks are still there today, at the pool, Chancellor’s Place and next to a few other buildings. It’s also where UQCC gathers for morning training, which I still join when I’m in Australia.</p>
+- id: hip-implant
+  title: Instrumented hip implant
+  featured: true
+  category: Hardware
+  status: Done
+  summary: A modular implant with Hall effect and motion sensors, filed for a priority date at TU Delft.
+  image: images/old/3d-modelling-17.jpg
+  images:
+  - images/old/3d-modelling-13.jpg
+  - images/old/3d-modelling-14.jpg
+  - images/old/3d-modelling-15.jpg
+  - images/old/3d-modelling-16.jpg
+  - images/old/3d-modelling-17.jpg
+  - images/old/3d-modelling-18.jpg
+  - images/old/3d-modelling-19.jpg
+  - images/old/research-13.jpg
+  - images/old/research-14.jpg
+  - images/old/research-15.jpg
+  - images/old/research-16.jpg
+  - images/old/research-17.jpg
+  - images/old/research-18.jpg
+  - images/old/research-19.jpg
+  - images/old/research-20.jpg
+  body: <p>During my postdoc at TU Delft, I led a project developing instrumented hip implants that give surgeons real-time information on tissue stability and balancing, using optical, electromagnetic and inertial sensors driven by Arduino.</p><p>This modular version uses Hall effect and motion sensors on a custom PCB, with polymer features as the deformable material and spacers to adjust head offset. It can be autoclaved, and the work, supported by Johnson & Johnson, led to priority patent filings and funding to launch a startup. Preclinical trials ran with SINTEF in Norway and CCMIJU in Spain.</p>
+- id: nanopatch-applicator
+  title: Universal Nanopatch applicator
+  featured: true
+  category: Hardware
+  status: Done
+  summary: An adjustable, sterilisable applicator for microneedle patches, designed for my PhD.
+  image: images/old/3d-modelling-07.jpg
+  images:
+  - images/old/3d-modelling-05.jpg
+  - images/old/3d-modelling-06.jpg
+  - images/old/3d-modelling-07.jpg
+  - images/old/3d-modelling-08.jpg
+  - images/old/3d-modelling-09.jpg
+  - images/old/3d-modelling-10.jpg
+  - images/old/3d-modelling-11.jpg
+  - images/old/3d-modelling-12.jpg
+  body: <p>The Nanopatch is a microneedle research device that delivers therapeutics into the upper skin layers and can extract biomarkers from the skin. I designed this applicator for my PhD, with help from Neil to make sure it could be made in the workshop.</p><p>A thread on the square inner tube lets you adjust spring compression, and so application energy, by twisting the outer barrel. It accepts different patch sizes through a replaceable receptacle, and the 3D-printed parts are sealed in epoxy so the whole device can be disassembled and sterilised in alcohol.</p>
+- id: out-front-mount
+  title: 3D-printed bike parts
+  featured: true
+  category: Hardware
+  status: Ongoing
+  summary: A visor for my bike light, an Ultegra offset bracket, squib backplates and an Arduino enclosure.
+  image: images/old/3d-modelling-27.jpg
+  images:
+  - images/old/3d-modelling-27.jpg
+  - images/old/3d-modelling-28.jpg
+  - images/old/3d-modelling-29.jpg
+  - images/old/3d-modelling-30.jpg
+  - images/old/3d-modelling-31.png
+  - images/old/3d-modelling-32.png
+  body: '<p>Quick drawings for hobby projects that I draw and 3D print: a visor for my Indigo 5.01 bike headlight, an Ultegra 6770 offset bracket for the Focus Izalco (the battery hits 25 mm tyres on the chain stay), various squib backplates and an Arduino MKR Zero enclosure.</p><p>I find drawing parts therapeutic. Rounded edges spread stress and look elegant, and much of my inspiration comes from 2000s Apple product design.</p>'
 - id: kit-index
   title: Kit Index
+  featured: true
   category: Software & AI
   status: In development
   summary: A catalogue of the world's cycling kit brands, and a test bed for data visualisation.
   image: ''
+  images: []
+  body: ''
+- id: power-logger
+  title: Ride data logger
+  featured: false
+  category: Hardware
+  status: Experiment
+  summary: An ESP32 logger for cadence, speed and temperature to compare against my head unit.
+  image: ''
+  images: []
+  body: ''
+- id: ai-web-dev
+  title: AI-assisted web development
+  featured: false
+  category: Software & AI
+  status: Active
+  summary: Websites and web apps vibe-coded with AI, starting with this one.
+  image: ''
+  images: []
   body: ''
 - id: performance-dashboard
   title: Cycling performance dashboard
+  featured: false
   category: Software & AI
   status: Planned
   summary: Upload FIT files and get power, speed, elevation and performance analysis.
   image: ''
+  images: []
+  body: ''
+- id: 3d-printing
+  title: 3D printing experiments
+  featured: false
+  category: Hardware
+  status: Ongoing
+  summary: Printed bike parts, fixtures and whatever else comes off the printer, with what worked and what didn't.
+  image: ''
+  images: []
+  body: ''
+- id: arduino-iot
+  title: Arduino and IoT builds
+  featured: false
+  category: Hardware
+  status: Ongoing
+  summary: Sensors, wireless triggers and small connected gadgets, from the bench to the bike.
+  image: ''
+  images: []
+  body: ''
+- id: cad-prototypes
+  title: CAD and mechanical prototypes
+  featured: false
+  category: Hardware
+  status: Ongoing
+  summary: Solid Edge models, FEA and CFD checks, and prototypes built to test an idea fast.
+  image: ''
+  images: []
+  body: ''
+- id: diy-testing
+  title: DIY and test rigs
+  featured: false
+  category: Hardware
+  status: Ongoing
+  summary: Taking things apart, building jigs and testing them until they break.
+  image: ''
+  images: []
   body: ''
 - id: kit-configurator
   title: Cycling kit configurator
+  featured: false
   category: Software & AI
   status: Planned
   summary: 'Preview a team kit live: colours, sponsor placement and a design brief.'
   image: ''
+  images: []
   body: ''
 - id: research-analytics
   title: Research analytics platform
+  featured: false
   category: Software & AI
   status: Planned
   summary: Upload a dataset, explore it with interactive graphs and export a statistical report.
   image: ''
+  images: []
   body: ''
 - id: holiday-planner
   title: Cycling holiday planner
+  featured: false
   category: Software & AI
   status: Planned
   summary: Custom itineraries with route maps, accommodation and daily schedules.
   image: ''
+  images: []
   body: ''
 - id: data-viz
   title: Dashboards, APIs and data visualisation
+  featured: false
   category: Software & AI
   status: Experiment
   summary: Connecting APIs and visualising health, sport and public datasets.
   image: ''
+  images: []
   body: ''
+- id: fea-stewart-platform
+  title: FEA of a Stewart platform
+  featured: false
+  category: Hardware
+  status: Done
+  summary: Finite element analysis of a unibody Stewart platform force sensor for the hip implant.
+  image: images/old/3d-modelling-24.jpg
+  images:
+  - images/old/3d-modelling-20.jpg
+  - images/old/3d-modelling-21.jpg
+  - images/old/3d-modelling-22.jpg
+  - images/old/3d-modelling-23.png
+  - images/old/3d-modelling-24.jpg
+  - images/old/3d-modelling-25.jpg
+  - images/old/3d-modelling-26.jpg
+  body: <p>An FEA simulation of a reverse unibody Stewart platform for an instrumented hip implant. Strain gauges on the beams measure micro-deformations when force is applied to the artificial hip joint, giving three principal forces and moments with temperature compensation. The simulation shaped the geometry to withstand 0 to 150 N. Made in Siemens Solid Edge.</p>
