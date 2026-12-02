@@ -110,25 +110,3 @@
     name: Power BI
   - image: images/tools/sap.svg
     name: SAP
-- group: Riding and music
-  logos:
-  - image: images/tools/road.svg
-    name: Road cycling
-  - image: images/tools/mtb.svg
-    name: Mountain biking
-  - image: images/tools/cx.svg
-    name: Cyclocross
-  - image: images/tools/guitar.svg
-    name: Guitar
-  - image: images/tools/piano.svg
-    name: Piano
-- group: Cycling clubs
-  logos:
-  - image: images/tools/spartaan.svg
-    name: De Spartaan (2026–present)
-  - image: images/tools/ahoy.svg
-    name: RWC Ahoy (2023–present)
-  - image: images/logos/wtos.png
-    name: WTOS Delft (2018–2026)
-  - image: images/logos/uq.png
-    name: UQCC, University of Queensland Cycling Club (2013–2018)

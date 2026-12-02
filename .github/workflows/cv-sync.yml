@@ -2,7 +2,7 @@
 # The Google Doc must be shared as "Anyone with the link can view".
 name: Sync CV from Google Docs
 on:
-  schedule: [{ cron: "17 5 * * *" }]   # every day
+  schedule: [{ cron: "17 5 * * 1" }]   # every Monday
   workflow_dispatch: {}                 # or run it by hand from the Actions tab
 permissions: { contents: write }
 jobs:
