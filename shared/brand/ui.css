@@ -1,0 +1,50 @@
+/* samuraijon shared UI: one source for every site.
+   Values mirror shared/brand/tokens.json; change both together (see house-style page).
+   Load after the site's own stylesheet. */
+:root{
+  --frame:var(--line,#d3e2f3);      /* resting frame/outline colour */
+  --frame-w:2px;                    /* every frame and pill outline */
+  --r:16px;                         /* card corner radius */
+  --pad:8px;                        /* card inner padding (thumbnails) */
+  --r-in:calc(var(--r) - var(--pad) - var(--frame-w)); /* concentric inner radius */
+  --gap:18px;                       /* grid gap: columns = rows */
+  --pill-h:46px;--pill-px:22px;--icon-d:48px;
+}
+.p,.tile,.mini,.teasecard,.gimg,.photo,.cvbox,.lg,.embox{border:var(--frame-w) solid var(--frame);border-radius:var(--r)}
+/* ================= DEFINITIVE PILL SYSTEM (overrides everything above) =================
+   Gradient frame is drawn with padding-box/border-box backgrounds so it follows the
+   rounded shape exactly (the old masked ring was thinner on the curved ends).        */
+body{--pb:var(--bg)}
+.band.soft{--pb:#eaf3fc}.band.blue{--pb:#418fde}.band.deep,.kine{--pb:#163f75}
+.teasecard,.top .sub{--pb:var(--card)}
+.top{--pb:rgb(22 63 117/.86)}
+.lb{--pb:#0b1a33}
+html body :is(.btn,.tmore,.icons a,.top>ul>li>a.nl,.top .sub a,.filters button,.lbnav,.lbx){
+  --pc:var(--deep);
+  border:2px solid var(--frame)!important;
+  background:transparent!important;background-origin:padding-box!important;background-clip:border-box!important;background-size:auto!important;
+  color:var(--pc)!important;box-shadow:none!important;outline:none}
+html body :is(.band.blue,.band.deep,.kine,.pxband,.hero,.top,.lb,.foot) :is(.btn,.icons a,.top>ul>li>a.nl,.lbnav,.lbx),html body .btn.ghost{--pc:#fff}
+html body .top .sub a{--pc:var(--ink);border-color:transparent!important}
+html body :is(.btn,.tmore,.icons a,.top>ul>li>a.nl,.top .sub a,.filters button,.lbnav,.lbx)::after{display:none!important}
+/* hover / focus / current page: gradient frame */
+html body :is(.btn,.tmore,.icons a,.top>ul>li>a.nl,.top .sub a,.filters button,.lbnav,.lbx):is(:hover,:focus-visible),
+html body .top>ul>li>a.nl:is(.on,[aria-current=page]),
+html body :is(.teasecard:hover .tmore,a:hover>.btn,.kine:hover .btn,.aboutp:hover .btn){
+  border-color:transparent!important;
+  background:linear-gradient(var(--pb),var(--pb)) padding-box,var(--glow) border-box!important;
+  color:var(--pc)!important}
+/* pressed / open / selected: full gradient, edge to edge */
+html body :is(.btn,.tmore,.icons a,.top>ul>li>a.nl,.top .sub a,.filters button,.lbnav,.lbx):active,
+html body .top .dd.open>a.nl,
+html body .teasecard[aria-expanded=true] .tmore,
+html body .filters button[aria-pressed=true],
+html body :is(a:active>.btn,.kine:active .btn,.aboutp:active .btn){
+  border-color:transparent!important;
+  background:var(--glow) border-box!important;background-size:100% 100%!important;background-repeat:no-repeat!important;
+  color:#fff!important}
+/* static chips: same outline */
+html body .chips span{border:2px solid var(--frame)!important;background:transparent!important;color:var(--deep)}
+html body :is(.btn,.tmore,.icons a,.top>ul>li>a.nl,.top .sub a,.filters button,.lbnav,.lbx){--pb:inherit}
+/* on the blue band the blue end of the ring needs a darker fill behind it, like the top menu */
+.band.blue{--pb:#245fa3}

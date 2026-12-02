@@ -1,0 +1,65 @@
+---
+layout: default
+description: "House style shared by Jonathan Wei's websites and brands: colours, the glow, type, grid, frames and pill buttons, with every dimension and state."
+title: House style | Dr Jonathan Wei
+page_key: creative
+heading: House style
+lead: One look for every site I build, from this portfolio to Ronin Design. Change it once and every site follows.
+hero_scene: dawn,29,0
+hero_image: ''
+hero_short: true
+dynamic_heading: false
+---
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head"><h2>At a glance</h2><p>I designed this house style for my cycling design studio, Ronin Design, the same way I build one for a club: a cheat sheet first, then the details. The web rules below are shared by all my sites from one file, so a change here reaches every site.</p></div>
+    <div class="grid hs3">
+      <div class="p hsbox"><h3>Blue leads</h3><p>Baby blue 279 C is the primary colour. White or soft-blue grounds, Delft blue for deep bands.</p></div>
+      <div class="p hsbox"><h3>The glow is a highlight</h3><p>Blue, purple, pink, orange. On hover frames, pressed buttons, lines and a few words. Never a whole page.</p></div>
+      <div class="p hsbox"><h3>Everything on the grid</h3><p>Thirds, two-thirds or full width. Concentric corners. One frame and one pill style everywhere.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band soft"><div class="wrap"><div class="sec-head"><h2>Colour</h2><p>Pantone for print, CMYK for paper, RGB and HEX for screens. Values marked ≈ are nearest matches.</p></div><div class="grid" id="hscol"></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>The glow</h2><p id="hsglowuse"></p></div><div class="hsglow"></div><div class="hsstops" id="hsstops"></div></div></section>
+<section class="band soft"><div class="wrap"><div class="sec-head"><h2>Type</h2><p id="hsfam"></p></div><div id="hstype"></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>Grid and layout</h2><p id="hsgrid"></p></div>
+  <div class="hsgrid"><span style="grid-column:1/-1">Full</span><span style="grid-column:span 2">2/3</span><span>1/3</span><span>1/3</span><span>1/3</span><span>1/3</span></div><ul class="ticks" id="hsrules"></ul></div></section>
+<section class="band soft"><div class="wrap"><div class="sec-head"><h2>Frames</h2><p>Every card, tile, photo and dropdown uses the same frame. Hover one of these.</p></div>
+  <div class="grid"><a class="mini hsmini" href="#"><span class="mthumb"></span><span><b>Small card</b><br>Concentric thumbnail</span></a><a class="mini hsmini" href="#"><span class="mthumb"></span><span><b>Small card</b><br>Same 2px frame</span></a><a class="mini hsmini" href="#"><span class="mthumb"></span><span><b>Small card</b><br>Glow on hover</span></a></div>
+  <table class="cstats hstab" id="hsframes"></table></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>Pill buttons</h2><p>One pill style for the menu, buttons, filters, Show all, social icons and viewer arrows. Hover and press these.</p></div>
+  <div class="btns"><a class="btn alt" href="#">Read more</a><button class="btn alt" type="button">Press me</button><span class="tmore">Show all 12</span></div>
+  <table class="cstats hstab" id="hspills"></table></div></section>
+<section class="band blue"><div class="wrap"><div class="sec-head"><h2>On blue</h2><p>On the blue band the hover fill is a darker blue so the blue end of the glow stays visible, like the top menu.</p></div>
+  <div class="btns"><a class="btn ghost" href="#">Contact me</a></div><div class="icons" style="margin-top:18px"><a href="#" aria-label="Example">J</a><a href="#" aria-label="Example">W</a></div></div></section>
+<section class="band soft"><div class="wrap"><div class="sec-head"><h2>Motion and photos</h2><p>Calm and quick. Nothing bounces.</p></div><table class="cstats hstab" id="hsmotion"></table></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>One backend</h2><p>Every site loads the same two files. Edit them here and all sites update.</p></div>
+  <div class="half"><div class="p hsbox"><h3>shared/brand/tokens.json</h3><p>The spec on this page: colours, glow, type, grid, frames, pills and motion.</p></div><div class="p hsbox"><h3>shared/brand/ui.css</h3><p>The same values as CSS, plus the frame and pill system. Loaded after each site's own stylesheet.</p></div></div>
+  <p class="note" id="hsver"></p></div></section>
+<style>
+.hs3{grid-template-columns:repeat(3,minmax(0,1fr))}.hsbox{padding:22px}.hsbox h3{margin:0 0 8px}
+.hssw{padding:var(--pad)}.hssw i{display:block;height:84px;border-radius:var(--r-in)}.hssw b{display:block;margin:12px 8px 2px}.hssw small{display:block;margin:0 8px 8px;color:var(--mute);line-height:1.5}
+.hsglow{height:64px;border-radius:999px;background:var(--glow)}
+.hsstops{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;font-weight:600}.hsstops span:nth-child(n+2){text-align:center}.hsstops span:last-child{text-align:right}
+.hsrow{display:grid;grid-template-columns:1fr 2fr;gap:var(--gap);align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.hsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-bottom:24px}.hsgrid span{border:var(--frame-w) dashed var(--frame);border-radius:var(--r);padding:14px;text-align:center;font-weight:600;color:var(--deep)}
+.hsmini{display:flex;gap:12px;align-items:center;padding:var(--pad);text-decoration:none;color:inherit}.hsmini .mthumb{width:72px;height:45px;background:var(--glow-d,var(--glow));flex:none}
+.hstab{margin-top:28px}.hstab th{width:33.3%}
+@media(max-width:760px){.hs3{grid-template-columns:1fr}.hsrow{grid-template-columns:1fr}}
+</style>
+<script>
+fetch('shared/brand/tokens.json').then(r=>r.json()).then(T=>{
+ const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),$=id=>document.getElementById(id),rows=a=>'<tbody>'+a.map(([k,v])=>`<tr><th scope="row">${e(k)}</th><td>${e(v)}</td></tr>`).join('')+'</tbody>';
+ $('hscol').innerHTML=T.colours.map(c=>`<div class="p hssw"><i style="background:${c.hex}"></i><b>${e(c.name)}</b><small>${e(c.role)}<br>HEX ${c.hex} · RGB ${c.rgb}<br>CMYK ${c.cmyk} · Pantone ${e(c.pantone)}</small></div>`).join('');
+ $('hsglowuse').textContent=T.glow.use;$('hsstops').innerHTML=T.glow.stops.map(([h,p])=>`<span>${h} · ${p}%</span>`).join('');
+ $('hsfam').textContent=T.type.family+'. Weights: '+T.type.weights+'.';
+ $('hstype').innerHTML=T.type.scale.map(([n,s,w])=>`<div class="hsrow"><span><b>${e(n)}</b><br><small>${e(s)}, weight ${e(w)}</small></span><span style="font-weight:${w.split('–')[0]};font-size:${n==='Hero'?'56px':n==='Section title'?'40px':n==='Card title'?'21px':n==='Small'?'14px':'18px'};line-height:1.15">${n==='Body'?'Engineer, maker, cyclist, creator, explorer.':e(n)}</span></div>`).join('');
+ $('hsgrid').textContent=`Content width ${T.grid.content_width}. Columns: ${T.grid.columns}. Gap: ${T.grid.gap}.`;$('hsrules').innerHTML=T.grid.rules.map(r=>`<li>${e(r)}</li>`).join('');
+ const F=T.frames;$('hsframes').innerHTML=rows([['Width',F.width],['Colour',F.colour],['Hover',F.hover],['Corner radius',F.radius],['Inner corners',F.inner],['Used on',F.applies_to]]);
+ const P=T.pills;$('hspills').innerHTML=rows([['Height',P.height],['Padding',P.padding],['Corners',P.radius],['Outline',P.outline],...P.states,['Used on',P.applies_to],['How it is drawn',P.build]]);
+ $('hsmotion').innerHTML=rows([...Object.entries(T.motion),...Object.entries(T.photos)].map(([k,v])=>[k[0].toUpperCase()+k.slice(1),v]));
+ $('hsver').textContent=`Version ${T.version}, ${T.updated}. Shared from ${T.shared_url}`;
+}).catch(()=>{});
+document.querySelectorAll('.hsmini,.btns a[href="#"],.icons a[href="#"]').forEach(a=>a.addEventListener('click',ev=>ev.preventDefault()));
+</script>
