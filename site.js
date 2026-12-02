@@ -115,7 +115,7 @@ if(gal){
  const lb=document.getElementById('lb'),stage=document.getElementById('lbstage'),cap=document.getElementById('lbcap'),fEl=document.getElementById('gfilters');
  const ratio={portrait:'4/5',landscape:'3/2',video:'16/9'};
  let col,list=[],cur='All',idx=0,sub=0;
- const ar=it=>it.ratio||(it.vertical?'9/16':ratio[col.shape]||'3/2');
+ const ar=it=>col.id==='videos'?(it.ratio||(it.vertical?'9/16':ratio[col.shape]||'3/2')):(ratio[col.shape]||'3/2');
  const isVid=it=>!!it.video||col.id==='videos';
  const yt=u=>{const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
  const render=()=>{
