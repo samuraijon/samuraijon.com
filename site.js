@@ -18,7 +18,7 @@ if(nav){nav.innerHTML=`<a class="logo" href="index.html">Dr Jonathan <span>Wei</
  /* the Portfolio label rolls to the section you're reading, like a fruit machine */
  const reel=nav.querySelector('.reel');
  if(reel&&page==='home'){const ids=['projects','creative','interests','startup','services'].map(i=>document.getElementById(i));const spans=[...reel.children];const slot=reel.parentElement;let last=-1;
-  const set=k=>{if(k===last)return;last=k;slot.closest('a').classList.toggle('on',k>0);reel.style.transform=`translateY(${-k*100/spans.length}%)`;const w=spans[k].offsetWidth;slot.style.width=Math.max(w,slot.offsetWidth||0)+'px';clearTimeout(slot._t);slot._t=setTimeout(()=>{slot.style.width=w+'px'},620)};
+  const set=k=>{if(k===last)return;last=k;slot.closest('a').classList.toggle('on',k>0);reel.style.transform=`translateY(${-k*100/spans.length}%)`;slot.style.width=spans[k].offsetWidth+'px'};
   const spy=()=>{const y=(nav.offsetHeight||64)+60;let k=0;ids.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y&&s.getBoundingClientRect().bottom>y)k=i+1});set(k)};
   addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>{last=-1;spy()});requestAnimationFrame(spy);}
  else if(reel){reel.parentElement.style.width=reel.children[0].offsetWidth+'px'}
