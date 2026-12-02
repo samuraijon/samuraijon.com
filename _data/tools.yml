@@ -1,4 +1,4 @@
-- group: Research and data
+- group: Research, data, AI and machine learning
   logos:
   - image: images/old/research-25.png
     name: ''
@@ -10,12 +10,6 @@
     name: ''
   - image: images/old/research-29.png
     name: ''
-- group: AI and machine learning
-  logos:
-  - image: images/old/research-25.png
-    name: MATLAB (deep learning, image segmentation)
-  - image: images/old/research-29.png
-    name: Python (machine learning)
   - image: images/tools/chatgpt.svg
     name: ChatGPT
   - image: images/tools/claude.svg
@@ -92,7 +86,7 @@
     name: ''
   - image: images/old/special-effects-06.png
     name: ''
-- group: Microsoft and business
+- group: Office, Google and business
   logos:
   - image: images/logos/word.png
     name: Microsoft Word
@@ -108,5 +102,13 @@
     name: Microsoft OneNote
   - image: images/logos/powerbi.png
     name: Power BI
+  - image: images/tools/gdrive.svg
+    name: Google Drive
+  - image: images/tools/gdocs.svg
+    name: Google Docs
+  - image: images/tools/gsheets.svg
+    name: Google Sheets
+  - image: images/tools/gslides.svg
+    name: Google Slides
   - image: images/tools/sap.svg
     name: SAP
