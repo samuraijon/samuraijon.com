@@ -142,6 +142,7 @@ content:
           - { name: vertical, label: Vertical video, type: boolean }
           - { name: ratio, label: "Tile shape override (e.g. 5/2 for panoramas)", type: string }
           - { name: id, label: "Web address name, if it has a full story", type: string }
+          - { name: focus, label: "Photo focus (e.g. 50% 20% keeps the top in frame)", type: string }
           - { name: body, label: Full story, type: rich-text }
           - name: links
             label: Links
@@ -151,6 +152,18 @@ content:
               - { name: label, label: Label, type: string }
               - { name: url, label: Link, type: string }
           - { name: scene, type: string, hidden: true }
+  - name: services
+    label: Services & consulting
+    type: file
+    path: _data/services.yml
+    list: true
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: id, label: "Web address name", type: string }
+      - { name: summary, label: One-line summary, type: text }
+      - { name: image, label: Photo, type: image }
+      - { name: bullets, label: Bullet points, type: string, list: true }
+      - { name: site_url, label: "Website address (shows the Visit site button)", type: string }
   - name: interests
     label: Interests & adventures
     type: file
@@ -224,3 +237,4 @@ content:
     fields:
       - { name: contact_form_endpoint, label: "Contact form endpoint (e.g. Formspree URL)", type: string }
       - { name: cv_pdf, label: CV (PDF), type: file }
+      - { name: cv_embed, label: "CV embed link (Google Docs preview or publish-to-web link)", type: string }

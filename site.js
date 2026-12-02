@@ -18,7 +18,7 @@ if(nav){nav.innerHTML=`<a class="logo" href="index.html">Dr Jonathan <span>Wei</
  /* the Portfolio label rolls to the section you're reading, like a fruit machine */
  const reel=nav.querySelector('.reel');
  if(reel&&page==='home'){const ids=['projects','creative','interests','startup','services'].map(i=>document.getElementById(i));const spans=[...reel.children];const slot=reel.parentElement;let last=-1;
-  const set=k=>{if(k===last)return;last=k;reel.style.transform=`translateY(${-k*100/spans.length}%)`;const w=spans[k].offsetWidth;slot.style.width=Math.max(w,slot.offsetWidth||0)+'px';clearTimeout(slot._t);slot._t=setTimeout(()=>{slot.style.width=w+'px'},620)};
+  const set=k=>{if(k===last)return;last=k;slot.closest('a').classList.toggle('on',k>0);reel.style.transform=`translateY(${-k*100/spans.length}%)`;const w=spans[k].offsetWidth;slot.style.width=Math.max(w,slot.offsetWidth||0)+'px';clearTimeout(slot._t);slot._t=setTimeout(()=>{slot.style.width=w+'px'},620)};
   const spy=()=>{const y=(nav.offsetHeight||64)+60;let k=0;ids.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y&&s.getBoundingClientRect().bottom>y)k=i+1});set(k)};
   addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>{last=-1;spy()});requestAnimationFrame(spy);}
  else if(reel){reel.parentElement.style.width=reel.children[0].offsetWidth+'px'}
@@ -128,7 +128,9 @@ if(gal){
   const t=document.getElementById('dtitle'),l=document.getElementById('dlead');
   if(t)t.textContent=col.title;if(l)l.textContent=col.summary;document.title=col.title+' | Dr Jonathan Wei';
   const hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=pic(col.illustration,col.image);
-  const gi=document.getElementById('gintro');if(gi){gi.innerHTML=esc(col.intro||'')+((col.logos||[]).length?`<span class="logos">${col.logos.map(x=>img(x,'')).join('')}</span>`:'');gi.hidden=!col.intro}
+  const gi=document.getElementById('gintro');if(gi){gi.textContent=col.intro||'';gi.hidden=!col.intro}
+  const an=document.getElementById('gainote');if(an){an.textContent=col.note||'';an.hidden=!col.note}
+  const gl=document.getElementById('glogos');if(gl)gl.innerHTML=(col.logos||[]).length?`<h3 class="lt">${esc(col.logos_title||'')}</h3><div class="logos">${col.logos.map(x=>`<span class="lg">${img(x,'')}</span>`).join('')}</div>`:'';
   const fs=col.filters||[];cur='All';
   fEl.innerHTML=fs.length?['All',...fs].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'';fEl.hidden=!fs.length;
   render();
@@ -150,7 +152,7 @@ if(gal){
   cap.innerHTML=`<div><h3>${esc(it.title)}</h3>${it.caption?`<p>${esc(it.caption)}</p>`:''}${imgs.length>1?`<div class="lbthumbs">${imgs.map((s,j)=>`<button type="button" data-j="${j}" aria-label="Photo ${j+1}"${j===sub?' aria-current="true"':''}>${img(s)}</button>`).join('')}</div>`:''}${(it.links||[]).map(l=>`<a class="btn alt" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' ')}${(it.story_url||(it.body&&it.id))?`<a class="btn main" href="${esc(it.story_url||'project.html#'+it.id)}">Read the full story</a>`:''}</div><span class="lbn">${idx+1} / ${list.length}</span>`;
  };
  const go=d=>{idx=(idx+d+list.length)%list.length;sub=0;show()};
- gal.addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;idx=+b.dataset.i;sub=0;show();lb.showModal()});
+ gal.addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;const it0=list[+b.dataset.i];if(it0.body&&it0.id){location.href='project.html#'+it0.id;return}idx=+b.dataset.i;sub=0;show();lb.showModal()});
  document.getElementById('lbprev').onclick=()=>go(-1);
  document.getElementById('lbnext').onclick=()=>go(1);
  document.getElementById('lbclose').onclick=()=>lb.close();
@@ -166,23 +168,24 @@ if(gal){
 /* project, interest and kit pages */
 const dEl=document.getElementById('detail');
 if(dEl){
+ const svcOf=()=>(D.services||[]).map(x=>({...x,kind:'s'}));
  const kitsOf=()=>cols.flatMap(c=>(c.items||[]).filter(x=>x.id&&x.body).map(x=>({...x,summary:x.caption,kind:'k',col:c})));
  const show=()=>{
-  const all=projects.map(p=>({...p,kind:'p'})).concat(interests.map(p=>({...p,kind:'i'})),kitsOf());
+  const all=projects.map(p=>({...p,kind:'p'})).concat(interests.map(p=>({...p,kind:'i'})),kitsOf(),svcOf());
   const p=all.find(x=>x.id===location.hash.slice(1))||all[0],isI=p.kind==='i',isK=p.kind==='k';
   const imgs=(p.images||[]).filter(Boolean),cover=p.image||imgs[0]||'';
   document.getElementById('dtitle').textContent=p.title;document.title=p.title+' | Dr Jonathan Wei';
   document.getElementById('dlead').textContent=p.summary||'';
-  const sc=isI?p.illustration:isK?'x,Creative,bp':bpOf(p),hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=pic(sc,cover);
-  const body=BODIES[p.id]||p.body;
+  const sc=p.kind==='s'?'day,31':isI?p.illustration:isK?'x,Creative,bp':bpOf(p),hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=pic(sc,cover);
+  const isS=p.kind==='s';const body=isS?`<ul class="ticks">${(p.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${p.site_url?`<div class="btns"><a class="btn" href="${esc(p.site_url)}" target="_blank" rel="noopener">Visit site</a></div>`:'<p class="note">Website coming soon.</p>'}`:(BODIES[p.id]||p.body);
   const extra=p.id==='tripoints'?`<ul class="cross">${crossHtml()}</ul>`:p.id==='wanderlust'?'<div class="mapbox" style="margin-top:20px">Interactive map of rides, countries and flights</div>':p.id==='languages'?`<div class="langs" style="margin-top:20px">${langsHtml()}</div>`:'';
   const back=isI?'<a href="index.html#interests">Back to interests and adventures</a>':isK?`<a href="collection.html#${esc(p.col.id)}">Back to ${esc(p.col.title.toLowerCase())}</a>`:'<a href="index.html#projects">Back to projects and experiments</a>';
-  const meta=isI?((p.stats||[]).length?`<div class="stats">${p.stats.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''):isK?`<div class="stats"><span>${esc(p.category)}</span></div>`:`<div class="meta" style="justify-content:flex-start;gap:12px;margin-bottom:16px"><span class="k">${esc(p.category)}</span><span class="tag${statusCls(p.status)}">${esc(p.status)}</span></div>`;
+  const meta=isS?'':isI?((p.stats||[]).length?`<div class="stats">${p.stats.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''):isK?`<div class="stats"><span>${esc(p.category)}</span></div>`:`<div class="meta" style="justify-content:flex-start;gap:12px;margin-bottom:16px"><span class="k">${esc(p.category)}</span><span class="tag${statusCls(p.status)}">${esc(p.status)}</span></div>`;
   const text=body?`<div class="prose" style="margin-top:14px">${body}</div>`:isI||isK?`<p style="margin-top:14px">${esc(p.summary)}</p>`:`<p style="margin-top:14px">${esc(p.summary)} The full write-up, photos and video go here.</p>`;
   const links=(p.links||[]).length?`<ul class="ticks">${p.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>`:'';
-  const gal=imgs.length>1?`<div class="dgal">${imgs.map((x,k)=>`<a href="${esc(x.replace(/^\//,''))}" target="_blank" rel="noopener" aria-label="Open photo ${k+1} of ${imgs.length}">${img(x)}</a>`).join('')}</div>`:'';
+  const gal=imgs.length>1?`<div class="dgal">${imgs.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Open photo ${k+1} of ${imgs.length}">${img(x)}</button>`).join('')}</div>`:'';window.__dimgs=imgs;
   const lg=(p.logos||[]).length?`<div class="logos" style="margin-top:18px">${p.logos.map(x=>img(x,'')).join('')}</div>`:'';
-  dEl.innerHTML=`<div>${meta}<h2>${isI?'The story':isK?'The design':'Overview'}</h2>${text}${lg}${links}${extra}<p style="margin-top:20px">${back}</p></div><div class="photo">${pic(sc,cover,p.title)}</div>`;
+  dEl.innerHTML=`<div>${meta}<h2>${isI?'The story':isK?'The design':isS?'What I offer':'Overview'}</h2>${text}${lg}${links}${extra}</div><div class="photo">${pic(sc,cover,p.title)}</div>`;
   const g=document.getElementById('dgal');if(g)g.innerHTML=gal?`<h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">Photos</h2>${gal}`:'';if(g)g.hidden=!gal;
   scrollTo(0,0);
  };
@@ -190,6 +193,17 @@ if(dEl){
 }
 const tg=document.getElementById('toolgrid');
 if(tg){tg.innerHTML=(D.tools||[]).map(g=>`<div class="tg"><h3>${esc(g.group)}</h3><div class="logos">${(g.logos||[]).map(x=>img(x,'')).join('')}</div></div>`).join('')}
+/* simple photo viewer for any page gallery */
+(()=>{const d=document.createElement('dialog');d.className='lb pv';d.innerHTML='<div class="lbin"><button class="lbx" type="button" aria-label="Close">×</button><button class="lbnav prev" type="button" aria-label="Previous">‹</button><div class="lbstage"><div class="lbm" style="--ar:3/2"></div></div><button class="lbnav next" type="button" aria-label="Next">›</button><div class="lbcap"><span class="lbn"></span></div></div>';document.body.appendChild(d);
+ let L=[],k=0;const m=d.querySelector('.lbm'),n=d.querySelector('.lbn');const show=()=>{m.innerHTML=img(L[k]);n.textContent=(k+1)+' / '+L.length};
+ const open=(list,i)=>{L=list;k=i;show();d.showModal()};window.__pv=open;
+ d.querySelector('.lbx').onclick=()=>d.close();d.querySelector('.prev').onclick=()=>{k=(k-1+L.length)%L.length;show()};d.querySelector('.next').onclick=()=>{k=(k+1)%L.length;show()};
+ d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')d.querySelector('.prev').click();if(e.key==='ArrowRight')d.querySelector('.next').click()});
+ let tx=null;d.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)d.querySelector(dx<0?'.next':'.prev').click();tx=null});
+ document.addEventListener('click',e=>{const b=e.target.closest('.dgal button');if(b){open(window.__dimgs||[],+b.dataset.k);return}const z=e.target.closest('.zoom img,.dstrip img,.prose img');if(z){const g=[...z.parentElement.querySelectorAll('img')].map(i=>i.getAttribute('src'));open(g,g.indexOf(z.getAttribute('src')))}});
+})();
+const cvx=document.getElementById('cvbox');
+if(cvx){cvx.innerHTML=CFG.cv_embed?`<iframe src="${esc(CFG.cv_embed)}" title="Jonathan Wei CV" loading="lazy"></iframe>`:'<div class="cvph"><b>My CV</b><span>Add the Google Docs or Drive link of your CV in the site editor (Settings → CV embed link) and it appears here, scrollable.</span></div>'}
 const cvb=document.getElementById('cvbtn');
 if(cvb&&CFG.cv_pdf){cvb.href=CFG.cv_pdf.replace(/^\//,'');cvb.textContent='Download CV';cvb.setAttribute('download','')}
 

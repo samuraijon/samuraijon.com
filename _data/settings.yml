@@ -2,3 +2,6 @@
 contact_form_endpoint: ""
 # Upload your CV PDF in the CMS and it appears as the Download CV button on About.
 cv_pdf: ""
+
+# Paste the Google Docs (File > Share > Publish to web > Embed) or Drive preview link of your CV here.
+cv_embed: "https://docs.google.com/document/d/18tUQsrv1oD9JLhucvx2R2jwwMY5gTvKrCejQbr5ylsM/preview"
