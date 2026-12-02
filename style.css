@@ -751,3 +751,4 @@ details[open]::details-content{height:auto}
 .btn:hover::after,.btn:focus-visible::after,.tmore:hover::after,.teasecard:hover .tmore::after,.icons a:hover::after,.icons a:focus-visible::after,.top>ul>li>a.nl:hover::after,.top>ul>li>a.nl:focus-visible::after,.top>ul>li>a.nl.on::after,.top>ul>li>a.nl[aria-current=page]::after,.top .sub a:hover::after,.top .sub a:focus-visible::after,a:hover>.btn::after,.kine:hover .btn::after,.aboutp:hover .btn::after{opacity:1}
 .btn:active,.tmore:active,.icons a:active,.top>ul>li>a.nl:active,.top .dd.open>a.nl,.teasecard[aria-expanded=true] .tmore,.top .sub a:active{background:var(--glow)!important;border-color:transparent!important;color:#fff!important}
 .btn:active::after,.top .dd.open>a.nl::after,.teasecard[aria-expanded=true] .tmore::after{opacity:0}
+.top .reel{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
