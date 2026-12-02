@@ -8,11 +8,11 @@
   - RWC Ahoy
   illustration: day,47
   image: images/old/cycling-03.jpg
-  body: '<p>Cycling lets me chase perfection in every detail, from a spotless, dialled-in bike to a colour-coordinated kit. All my bikes are white or baby blue.</p>
+  body: '<p>I think I love cycling because it lets me chase perfection in every little detail: a spotless bike that''s properly dialled in, a kit that fits and matches. All my bikes are white or baby blue, obviously. I also just love the engineering. A bike is high tech on top of a design that''s barely changed in a century, and you can still fix most of it yourself. And every ride clears my head.</p>
 
-    <p>I started riding to get to uni after seeing a friend''s road bike. My first was an old blue Giant TCR, which I hid at uni for a few days before explaining it at home. It was stolen from a broken carport gate a few months later, but by then I''d caught the bug: a Specialized Allez, then UQCC, racing from C grade up to A grade, and a Venge and an Izalco along the way.</p>
+    <p>I started riding to uni after seeing a friend''s road bike and thinking it was the coolest thing ever. My first was an old blue Giant TCR, which I parked at uni for a few days before working out how to explain it to my mum (biggest lecture of my life, and not at uni). It got stolen from our broken carport a few months later, but by then I''d caught the bug. A Specialized Allez came next, then UQCC, racing from C grade up to A grade. People noticed I could go uphill fairly quickly, which kept me training. I''ve always been rubbish at crits, but whatever, they''re fun.</p>
 
-    <p>Today I''m proud to ride for WTOS Delft (I joined on my first day at TU Delft and went to training that evening) and RWC Ahoy. I''m also a Canyon and Specialized brand ambassador. My bikes: two Canyon Aeroads, a Lux MTB and, of course, a stadsfiets or two.</p>'
+    <p>Somehow more bikes appeared: a Venge, my indoor cat that only came out on sunny weekends and race days, and an Izalco for everything else. What''s more overpriced and depreciates faster than a car? Yep. These days I ride for WTOS Delft (I joined on my first day at TU Delft and went to training that evening) and RWC Ahoy, and I''m a Canyon and Specialized brand ambassador. The fleet: two Canyon Aeroads, a Lux MTB and, this being the Netherlands, a stadsfiets or two.</p>'
   images:
   - images/old/cycling-00.jpg
   - images/old/cycling-01.jpg
@@ -193,11 +193,9 @@
   stats: []
   illustration: day,57,0
   image: images/old/languages-00.jpg
-  body: '<p>Growing up in different places, I had to make myself understood. Now languages are how I get to know the places I ride through. I see them as patterns, which makes them easier to learn.</p>
+  body: '<p>Moving around as a kid, I had to make myself understood to survive, and that turned into a love of languages. Now they''re how I get to know the places I ride through. Chatting with other cyclists in Dutch, ordering food in Spanish, explaining myself at a French emergency department (true story). I see languages a bit like maths: find the patterns and the shared roots, and it gets much easier.</p>
 
-    <p>Use whatever vocabulary you have and don''t be afraid of mistakes. I immerse myself in pop culture: Spanish music, and Instagram reels in Spanish and French, mostly about cycling and cats. One day I''d like to add Italian and Portuguese, and make videos comparing them.</p>
-
-    '
+    <p>My method is simple: use whatever words you have and don''t worry about mistakes. I listen to Spanish music, even reggaetón, and watch reels in Spanish and French, mostly about cycling and cats. If I never had to work again, I''d perfect them all, add Italian and Portuguese, make YouTube videos comparing them, and ride around the world talking to locals. That''s the dream 😁</p>'
   images:
   - images/old/languages-01.jpg
   - images/old/languages-02.jpg
@@ -284,7 +282,7 @@
   stats: []
   illustration: dawn,44,0
   image: images/old/behind-the-lens-02.jpg
-  body: '<p>I''m a certified EU A1/A3 open category drone pilot, and I love filming rides and mountain roads from above. The aerial shots live in my <a href="collection.html#photography">photography</a>.</p>
+  body: '<p>I''m a certified EU A1/A3 open category drone pilot, and I love filming rides and mountain roads from above. The aerial shots live in my <a href="collection#photography">photography</a>.</p>
 
     '
   images:
@@ -300,9 +298,9 @@
   stats: []
   illustration: dawn,23
   image: images/old/wanderlust-19.jpg
-  body: '<p>Growing up in Taiwan, South Africa and Australia gave me a love for travel that never left. Every coloured-in country, every ride and every flight path is a memory. The interactive maps from my old site come back here, linked to Strava.</p>
+  body: '<p>Travel has been part of my life since I was little. Growing up in Taiwan, South Africa and Australia showed me a lot of cultures, languages and landscapes, and every move made me want to see more.</p>
 
-    '
+    <p>Moving countries is exciting and exhausting at the same time: the planning, the paperwork, leaving friends and family behind. The adventures mostly make up for it. Every coloured-in country, every ride and every flight path on my maps is a memory, and usually a lesson learnt too.</p>'
   images:
   - images/old/wanderlust-17.jpg
   - images/old/wanderlust-18.jpg

@@ -144,7 +144,7 @@
   - images/old/3d-modelling-00.jpg
   - images/old/portfolio-09.jpg
   - images/old/portfolio-10.jpg
-  body: ''
+  body: '<p>Most of what I draw is for research-grade medical devices or my bikes. I find the drawing part therapeutic: rounding off an edge spreads the stress and looks better at the same time, and I''m a bit obsessed with concentric radii against flat faces. A lot of my taste comes from Apple''s 2000s product design, which I still think is peak product engineering. Because most of my parts carry load, I run static and dynamic FEA before anything gets made, and I add electronics, usually Arduino, when a part needs to do something clever.</p>'
 - id: diy-testing
   title: DIY and test rigs
   featured: false
