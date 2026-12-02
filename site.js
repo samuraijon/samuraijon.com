@@ -186,6 +186,9 @@ if(dEl){
   const gal=imgs.length>1?`<div class="dgal">${imgs.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Open photo ${k+1} of ${imgs.length}">${img(x)}</button>`).join('')}</div>`:'';window.__dimgs=imgs;
   const lg=(p.logos||[]).length?`<div class="logos" style="margin-top:18px">${p.logos.map(x=>img(x,'')).join('')}</div>`:'';
   dEl.innerHTML=`<div>${meta}<h2>${isI?'The story':isK?'The design':isS?'What I offer':'Overview'}</h2>${text}${lg}${links}${extra}</div><div class="photo">${pic(sc,cover,p.title)}</div>`;
+  {const ev=u=>{let m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)return 'https://drive.google.com/file/d/'+m[1]+'/preview';m=u.match(/docs\.google\.com\/presentation\/d\/([^/]+)/);if(m)return 'https://docs.google.com/presentation/d/'+m[1]+'/embed';return ''};
+   const es=(p.links||[]).map(l=>[l,ev(l.url||'')]).filter(x=>x[1]);document.querySelectorAll('.dembed').forEach(x=>x.remove());
+   if(es.length){const w=document.createElement('div');w.className='dembed';w.innerHTML=es.map(([l,u])=>`<h3>${esc(l.label)}</h3><div class="embox"><iframe src="${esc(u)}" loading="lazy" allowfullscreen title="${esc(l.label)}"></iframe></div>`).join('');dEl.after(w)}}
   const g=document.getElementById('dgal');if(g)g.innerHTML=gal?`<h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">Photos</h2>${gal}`:'';if(g)g.hidden=!gal;
   scrollTo(0,0);
  };

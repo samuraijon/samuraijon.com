@@ -760,3 +760,29 @@ details[open]::details-content{height:auto}
 .btn:active::after,.tmore:active::after,.icons a:active::after,.top>ul>li>a.nl:active::after,.top .dd.open>a.nl::after,.teasecard[aria-expanded=true] .tmore::after,.top .sub a:active::after{opacity:0!important}
 .btn,.tmore,.icons a,.top>ul>li>a.nl,.top .sub a{background-size:100% 100%!important;background-repeat:no-repeat!important}
 .teasecard[aria-expanded=true] .tmore,.teasecard .tmore,.top .dd.open>a.nl,.btn:active,.tmore:active,.icons a:active,.top>ul>li>a.nl:active{background-origin:border-box!important;background-size:100% 100%!important;background-repeat:no-repeat!important}
+/* gallery: AI note snapped to 2/3 */
+#gainote{max-width:calc((100% - 2*var(--gap,24px))*2/3 + var(--gap,24px))}
+/* filter buttons = standard pills */
+.filters button{--pc:var(--deep);position:relative;isolation:isolate;border-radius:999px;background:transparent!important;border:2px solid var(--frame)!important;color:var(--pc)!important;box-shadow:none!important}
+.filters button::after{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:var(--glow);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;pointer-events:none}
+.filters button:hover,.filters button:focus-visible{border-color:transparent!important;outline:none}
+.filters button:hover::after,.filters button:focus-visible::after{opacity:1}
+.filters button[aria-pressed=true],.filters button.on,.filters button:active{background:var(--glow)!important;background-origin:border-box!important;background-size:100% 100%!important;border-color:transparent!important;color:#fff!important}
+.filters button[aria-pressed=true]::after,.filters button.on::after{opacity:0}
+/* supplier logos: square white tiles */
+#glogos .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:16px}
+#glogos .lg,#glogos .lg:hover{aspect-ratio:1;display:grid;place-items:center;padding:16px;background:#fff!important}
+#glogos .lg img{width:100%;height:100%;object-fit:contain;border:0!important}
+/* embedded proposals */
+.dembed{margin-top:40px}.dembed h3{margin:0 0 12px}
+.embox{border:2px solid var(--frame);border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;background:#fff;margin-bottom:32px}
+.embox iframe{width:100%;height:100%;border:0;display:block}
+/* menu pills: ring exactly over the border, crisp */
+.top .sub a::after,.top>ul>li>a.nl::after{inset:-2px;padding:2px}
+#glogos .lg{width:auto!important;height:auto!important;aspect-ratio:1/1;overflow:hidden;box-sizing:border-box;padding:18px!important}
+#glogos .lg:hover{background:#fff!important;box-shadow:none!important}
+#glogos .lg img{width:100%!important;height:100%!important;max-height:none;object-fit:contain;display:block}
+.lg:hover,.tools .logos img:hover{background:linear-gradient(#fff,#fff) padding-box,var(--glow) border-box!important;box-shadow:none!important}
+#glogos .lg{position:relative}
+#glogos .lg img{position:absolute;inset:18px;width:calc(100% - 36px)!important;height:calc(100% - 36px)!important}
+#glogos .lg:hover{border-color:transparent!important;background:linear-gradient(#fff,#fff) padding-box,var(--glow) border-box!important}
