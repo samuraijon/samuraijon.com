@@ -58,7 +58,7 @@ fetch('shared/brand/tokens.json').then(r=>r.json()).then(T=>{
  $('hsgrid').textContent=`Content width ${T.grid.content_width}. Columns: ${T.grid.columns}. Gap: ${T.grid.gap}.`;$('hsrules').innerHTML=T.grid.rules.map(r=>`<li>${e(r)}</li>`).join('');
  const F=T.frames;$('hsframes').innerHTML=rows([['Width',F.width],['Colour',F.colour],['Hover',F.hover],['Corner radius',F.radius],['Inner corners',F.inner],['Thumbnails',F.thumbnails],...F.states,['Used on',F.applies_to]]);
  const P=T.pills;$('hspills').innerHTML=rows([['Height',P.height],['Padding',P.padding],['Corners',P.radius],['Outline',P.outline],...P.states,['On dark grounds',P.on_dark],['Used on',P.applies_to],['How it is drawn',P.build]]);
- $('hsmotion').innerHTML=rows([['Menu dropdown',T.dropdown||''],...Object.entries(T.motion),...Object.entries(T.photos)].map(([k,v])=>[k[0].toUpperCase()+k.slice(1),v]));
+ $('hsmotion').innerHTML=rows([['Image shapes',T.images?`${T.images.landscape} landscape, ${T.images.portrait} portrait, ${T.images.video} video. ${T.images.why}.`:''],['Menu dropdown',T.dropdown||''],...Object.entries(T.motion),...Object.entries(T.photos)].map(([k,v])=>[k[0].toUpperCase()+k.slice(1),v]));
  $('hsver').textContent=`Version ${T.version}, ${T.updated}. Shared from ${T.shared_url}`;
 }).catch(()=>{});
 document.querySelectorAll('.hsmini,.btns a[href="#"],.icons a[href="#"]').forEach(a=>a.addEventListener('click',ev=>ev.preventDefault()));
