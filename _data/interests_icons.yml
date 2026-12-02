@@ -6,6 +6,8 @@
     name: Mountain biking
   - image: images/tools/cx.svg
     name: Cyclocross
+  - image: images/tools/tt.svg
+    name: Time trials
 - group: Music
   logos:
   - image: images/tools/guitar.svg

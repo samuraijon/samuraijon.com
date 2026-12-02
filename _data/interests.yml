@@ -41,6 +41,15 @@
   - images/old/cycling-33.jpg
   - images/old/cycling-34.jpg
   - images/old/cycling-35.jpg
+  - images/old/consulting-05.jpg
+  - images/old/consulting-06.jpg
+  - images/old/consulting-07.jpg
+  - images/old/home-03.jpg
+  - images/old/home-04.jpg
+  - images/old/home-06.jpg
+  - images/old/portfolio-02.jpg
+  - images/old/portfolio-03.jpg
+  - images/old/cycling-08.jpg
   logos:
   - images/old/cycling-36.png
   - images/old/cycling-37.png
@@ -87,6 +96,11 @@
   - images/old/wanderlust-09.jpg
   - images/old/wanderlust-10.jpg
   - images/old/wanderlust-11.jpg
+  - images/old/consulting-02.jpg
+  - images/old/portfolio-01.jpg
+  - images/old/graphic-design-00.jpg
+  - images/old/other-interests-00.jpg
+  - images/old/in-front-of-the-lens-17.jpg
   body: '<p>My first trip to Europe in 2016 ended at the foot of the Alpe with a bike I''d flown over from Brisbane. In the third year of my PhD I presented at the European Society of Biomechanics in Lyon and brought my bike along. With tips from friends at UQCC I managed to see the Tour de France, then rode the climbs I''d only watched on TV.</p>
 
     <p>In 2024 I went back to ride it again. The Strava route and photo gallery go here.</p>
@@ -170,6 +184,7 @@
   - images/old/other-interests-61.jpg
   - images/old/other-interests-62.jpg
   - images/old/other-interests-63.jpg
+  - images/old/graphic-design-06.jpg
   body: <p>A great coffee stop is a must on any bike ride, whether that’s a piccolo in Australia, a cortado in Spain, a noisette in France, a pingo in Portugal or an espresso macchiato in Italy.</p>
 - id: languages
   title: Languages
@@ -295,3 +310,5 @@
   - images/old/wanderlust-20.jpg
   - images/old/wanderlust-00.jpg
   - images/old/wanderlust-01.jpg
+  - images/old/about-00.jpg
+  - images/old/portfolio-04.jpg
