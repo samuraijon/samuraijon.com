@@ -754,3 +754,9 @@ details[open]::details-content{height:auto}
 .top .reel{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .p,.tile,.bento .tile,.mini,.teasecard,.gimg,.dgal button,.photo,.cvbox,.lg,.tools .logos img,.aboutp .photo,.top .sub{border-width:2px!important}
 .mini .mthumb,.teasecard .mthumb,.tthumbs .mthumb{border-radius:calc(var(--r) - var(--pad) - 2px)!important}
+/* pills: rest outline = card frame colour everywhere; fill from border edge (no stray orange sliver) */
+.btn,.btn.main,.btn.alt,.btn.ghost,.tmore,.icons a,.top>ul>li>a.nl,.band.blue .btn,.band.deep .btn,.btn.ghost,.kine .btn,.band.blue .icons a,.band.deep .icons a,.pxband .btn,.hero .btn{border-color:var(--frame)!important}
+.btn,.tmore,.icons a,.top>ul>li>a.nl,.top .sub a{background-origin:border-box!important;background-clip:border-box!important}
+.btn:active::after,.tmore:active::after,.icons a:active::after,.top>ul>li>a.nl:active::after,.top .dd.open>a.nl::after,.teasecard[aria-expanded=true] .tmore::after,.top .sub a:active::after{opacity:0!important}
+.btn,.tmore,.icons a,.top>ul>li>a.nl,.top .sub a{background-size:100% 100%!important;background-repeat:no-repeat!important}
+.teasecard[aria-expanded=true] .tmore,.teasecard .tmore,.top .dd.open>a.nl,.btn:active,.tmore:active,.icons a:active,.top>ul>li>a.nl:active{background-origin:border-box!important;background-size:100% 100%!important;background-repeat:no-repeat!important}
