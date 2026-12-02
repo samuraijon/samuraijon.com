@@ -584,3 +584,30 @@ a.mini:hover svg{color:var(--blue)}
 .icons a:hover,.icons a:focus-visible,.band:not(.blue) .icons a:hover{border-color:transparent;background:var(--glow-warm);color:#2a0b18;outline:none}
 .icons a svg{display:block}
 .hshots{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+/* teaser card that opens the small cards */
+.teasecard{display:flex;align-items:center;gap:16px;width:100%;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.teasecard:hover,.teasecard:focus-visible,.teasecard[aria-expanded=true]{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow-d) border-box;box-shadow:0 10px 30px -12px rgb(142 92 240/.45);outline:none}
+.tthumbs{display:flex;flex:none}
+.tthumbs .mthumb{width:54px;margin-right:-14px;border:2px solid var(--card)}
+.tthumbs .mthumb:last-child{margin-right:0}
+.ttext{flex:1;font-size:17px;color:var(--mute);min-width:0}
+.ttext b{color:var(--ink);font-weight:700}
+.tmore{display:inline-flex;align-items:center;gap:8px;flex:none;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;background:var(--blue);color:#fff}
+.tmore svg{width:12px;height:12px;transition:transform .2s}
+.teasecard[aria-expanded=true] .tmore svg{transform:rotate(180deg)}
+.teasecard:hover .tmore{background:var(--glow-warm);color:#2a0b18}
+.minis{margin-top:14px}
+.minis[hidden]{display:none}
+.mthumb{position:relative;display:block;width:64px;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#2f7fd1;flex:none}
+.mthumb img,.mthumb svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini{min-height:64px;padding:8px 12px 8px 8px;gap:12px}
+.mtxt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.mtxt b{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtxt small{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini>svg{display:none}
+@media(max-width:600px){.tthumbs{display:none}.teasecard{flex-wrap:wrap}}
+/* intro photos in 16:10, clip beside them */
+.hshots{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
+.hcol{grid-template-rows:auto auto}
+.hcol .photo{aspect-ratio:16/10;height:auto}
+.hvid{aspect-ratio:auto;height:100%}
