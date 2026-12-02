@@ -731,3 +731,10 @@ details[open]::details-content{height:auto}
 .top .sub a:hover,.top .sub a:focus-visible{background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow) border-box!important;border-color:transparent!important}
 .top .sub a:active,.top .sub a.cur{background:var(--glow) padding-box,var(--glow) border-box!important;color:#fff!important}
 .top .sub{min-width:0!important;width:max-content}.top .sub a{white-space:nowrap}
+/* frames back to the thin subtle line */
+:root{--frame:var(--line)}
+.p,.tile,.bento .tile,.mini,.teasecard,.gimg,.dgal button,.photo,.cvbox,.lg,.tools .logos img,.aboutp .photo,.top .sub{border-width:1px!important}
+.mini .mthumb,.teasecard .mthumb,.tthumbs .mthumb{border-radius:calc(var(--r) - var(--pad) - 1px)!important}
+.tthumbs{display:flex;gap:6px}.tthumbs .mthumb{margin:0!important}
+.minis{display:grid;gap:14px!important}.mwrap.open>.minis{padding-top:14px}
+.minis li{margin:0!important}
