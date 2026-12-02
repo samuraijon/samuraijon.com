@@ -1,7 +1,7 @@
 - id: consulting
   title: Scientific & engineering consulting
   summary: Data, statistics, medical device R&D and regulatory, from a biomedical engineer and former notified body auditor.
-  image: images/services/consulting.jpg
+  image: images/old/consulting-03.jpg
   bullets:
   - Statistical analysis and data intelligence
   - Biomedical engineering and medical device R&D
@@ -10,14 +10,15 @@
   - Technical writing and proofreading
   site_url: ''
   images:
-  - images/old/consulting-04.jpg
+  - images/old/consulting-03.jpg
   - images/old/research-24.jpg
   - images/old/research-04.jpg
   - images/old/research-05.jpg
+  thumb: images/services/consulting.jpg
 - id: studio
   title: Cycling design studio
   summary: Cycling kits, team identities, photo days, websites and bike name stickers.
-  image: images/services/studio.jpg
+  image: images/old/graphic-design-01.jpg
   bullets:
   - Cycling kit and apparel design
   - Team identities, house styles and visual systems
@@ -31,10 +32,11 @@
   - images/old/custom-cycling-kit-design-00.jpg
   - images/old/custom-cycling-kit-design-02.jpg
   - images/old/graphic-design-02.jpg
+  thumb: images/services/studio.jpg
 - id: film
   title: Special effects engineering
   summary: Custom-engineered practical effects for film, practical first and enhanced digitally.
-  image: images/services/film.jpg
+  image: images/old/special-effects-02.jpg
   bullets:
   - Practical effects R&D and rigs
   - Pneumatic and electronic systems
@@ -46,10 +48,11 @@
   - images/old/behind-the-lens-27.jpg
   - images/old/in-front-of-the-lens-14.jpg
   - images/old/in-front-of-the-lens-15.jpg
+  thumb: images/services/film.jpg
 - id: experiences
   title: Boutique cycling experiences
   summary: Curated cycling trips through Europe and Australia, with routes, stays and guided riding.
-  image: images/services/experiences.jpg
+  image: images/old/consulting-04.jpg
   bullets:
   - Custom itineraries and routes
   - Accommodation and logistics
@@ -57,9 +60,10 @@
   - Europe and Australia
   site_url: ''
   images:
-  - images/old/consulting-03.jpg
+  - images/old/consulting-04.jpg
   - images/old/consulting-00.jpg
   - images/old/consulting-01.jpg
   - images/old/consulting-08.jpg
   - images/old/consulting-10.jpg
   - images/old/home-07.jpg
+  thumb: images/services/experiences.jpg

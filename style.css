@@ -835,3 +835,5 @@ main>section.band+section.band::before,.pf>section.band+section.band::before{dis
 @media(max-width:860px){.tools{columns:2}}@media(max-width:560px){.tools{columns:1}}
 .cvacc details .in,.cvacc details .in p,.cvacc details .in li,.cvacc details .in .cvl{max-width:none!important}
 .p .art img[src*="images/services/"]{object-position:top center}
+/* 50% black layer on bright or busy photos behind text (added by site.js) */
+.scene{position:relative}.scene.dim::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/.5);pointer-events:none}

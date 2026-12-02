@@ -329,3 +329,9 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   document.dispatchEvent(new Event('cv:ready'));
  }).catch(()=>{root.querySelectorAll('.cvwait').forEach(x=>x.textContent='The CV could not be loaded here. Download the PDF instead.')});
 })();
+/* auto-dim: if a photo behind text is too bright or too busy, lay a 50% black layer over it */
+(()=>{const test=img=>{try{const c=document.createElement('canvas'),n=32;c.width=c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data;let s=0,s2=0,e=0;const L=[];for(let i=0;i<d.length;i+=4){const l=(0.2126*d[i]+0.7152*d[i+1]+0.0722*d[i+2])/255;L.push(l);s+=l;s2+=l*l}
+  const m=s/L.length,sd=Math.sqrt(Math.max(0,s2/L.length-m*m));for(let y=0;y<n;y++)for(let k=1;k<n;k++)e+=Math.abs(L[y*n+k]-L[y*n+k-1]);e/=n*(n-1);return m>.5||sd>.24||e>.075}catch(_){return false}};
+ const run=()=>document.querySelectorAll('.hero .scene img,.tile .scene img').forEach(img=>{const go=()=>{const box=img.closest('.scene');if(box&&test(img))box.classList.add('dim')};img.complete&&img.naturalWidth?go():img.addEventListener('load',go,{once:true})});
+ document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.matches('.hero .scene img,.tile .scene img')){const box=t.closest('.scene');box.classList.toggle('dim',test(t))}},true);
+ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run();setTimeout(run,1500)})();
