@@ -34,7 +34,8 @@ dynamic_heading: false
 <section class="band blue"><div class="wrap"><div class="sec-head"><h2>On blue</h2><p>The same rule on every ground: on hover only the outline changes to the glow.</p></div>
   <div class="btns"><a class="btn ghost" href="#">Contact me</a></div><div class="icons" style="margin-top:18px"><a href="#" aria-label="Example">J</a><a href="#" aria-label="Example">W</a></div></div></section>
 <section class="band soft"><div class="wrap"><div class="sec-head"><h2>Motion and photos</h2><p>Calm and quick. Nothing bounces.</p></div><table class="cstats hstab" id="hsmotion"></table></div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>One backend</h2><p>Every site loads the same two files. Edit them here and all sites update.</p></div>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>Site rules</h2><p>Not style, logic: how the sites link to each other and behave. These apply to every site.</p></div><ol class="cvl" id="hsrules2"></ol></div></section>
+<section class="band soft"><div class="wrap"><div class="sec-head"><h2>One backend</h2><p>Every site loads the same two files. Edit them here and all sites update.</p></div>
   <div class="half"><div class="p hsbox"><h3>shared/brand/tokens.json</h3><p>The spec on this page: colours, glow, type, grid, frames, pills and motion.</p></div><div class="p hsbox"><h3>shared/brand/ui.css</h3><p>The same values as CSS, plus the frame and pill system. Loaded after each site's own stylesheet.</p></div></div>
   <p class="note" id="hsver"></p></div></section>
 <style>
@@ -59,7 +60,7 @@ fetch('shared/brand/tokens.json').then(r=>r.json()).then(T=>{
  const F=T.frames;$('hsframes').innerHTML=rows([['Width',F.width],['Colour',F.colour],['Hover',F.hover],['Corner radius',F.radius],['Inner corners',F.inner],['Thumbnails',F.thumbnails],...F.states,['Used on',F.applies_to]]);
  const P=T.pills;$('hspills').innerHTML=rows([['Height',P.height],['Padding',P.padding],['Corners',P.radius],['Outline',P.outline],...P.states,['On dark grounds',P.on_dark],['Used on',P.applies_to],['How it is drawn',P.build]]);
  $('hsmotion').innerHTML=rows([['Image shapes',T.images?`${T.images.landscape} landscape, ${T.images.portrait} portrait, ${T.images.video} video. ${T.images.why}.`:''],['Menu dropdown',T.dropdown||''],...Object.entries(T.motion),...Object.entries(T.photos)].map(([k,v])=>[k[0].toUpperCase()+k.slice(1),v]));
- $('hsver').textContent=`Version ${T.version}, ${T.updated}. Shared from ${T.shared_url}`;
+ $('hsrules2').innerHTML=(T.rules||[]).map(r=>`<li>${e(r)}</li>`).join('');$('hsver').textContent=`Version ${T.version}, ${T.updated}. Shared from ${T.shared_url}`;
 }).catch(()=>{});
 document.querySelectorAll('.hsmini,.btns a[href="#"],.icons a[href="#"]').forEach(a=>a.addEventListener('click',ev=>ev.preventDefault()));
 </script>

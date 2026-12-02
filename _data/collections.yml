@@ -10,7 +10,7 @@
   - Cycling kits
   - Identities
   - Posters
-  intro: 'I love baby blue and big, clean sans-serif type. I design cycling kits from the brief through to production: concepts, iterations, colour specifications and placement guides. I also design house styles, bike name stickers and conference posters.'
+  intro: 'I love blue, baby blue to be exact, and big, clean sans-serif type. Left to my own devices, everything I design would look like this website. With clients it''s their brief and their house style first, and I sweat the details: PMS colours for kit, CMYK for print, RGB for screens. I''ve designed kits from Brisbane to Delft, from the first sketch through iterations and colour specs to placement guides for the factory, plus house styles, bike name stickers and conference posters.'
   items:
   - id: wtos-hvo-jersey
     title: WTOS Delft Hans van Os Trophy leader's jersey
@@ -194,7 +194,7 @@
     video: ''
     vertical: false
     scene: dawn,29
-    link: house-style.html
+    link: house-style
   - id: wtos-house-style
     title: WTOS Delft house style guide
     caption: 'A draft house style for the club: logos, colours, typography, tone of voice and templates.'
@@ -261,7 +261,7 @@
   filters:
   - Outdoors
   - Photo shoots
-  intro: Back in school, Andre and I founded the photography club, and I've been capturing moments ever since. These days it's mostly my phone, plus a Sony ZV-E10, studio lights and an A1/A3 licensed drone.
+  intro: Back in school my mate Andre and I started the photography club, and I've been taking photos ever since. Still life is my favourite because the subject doesn't move and I can fuss over the composition. These days it's mostly my phone, which does 90% of the job, plus a Sony ZV-E10, a pile of studio lights for shoots and a drone (I'm A1/A3 licensed) for the mountain roads.
   items:
   - title: Passo Giau, Italy
     caption: ''
@@ -527,7 +527,7 @@
   - Reels
   - Talks
   - On camera
-  intro: 'Shot and edited in Premiere Pro and After Effects: short vertical reels, conference talks and a bit of acting.'
+  intro: 'I used to be really shy about public speaking. Then my PhD supervisor''s ''exposure therapy'' had all of us presenting to the group every week, and now I''ll jump at the chance to be on camera: conference talks, a Dutch language course video (cringe, but fun) and short reels for the club. Shot and edited in Premiere Pro and After Effects.'
   items:
   - title: Cycling club reel
     caption: Short-form reels for my cycling club, with a custom sting at the end.
@@ -602,7 +602,7 @@
   image: images/old/portfolio-12.jpg
   link: ''
   filters: []
-  intro: Good old-fashioned practical movie effects, with a focus on bullet hit squibs. I'm trained and certified to handle them, and I combine engineering with costume preparation to make every hit last on screen.
+  intro: 'Growing up on ''90s action films, I always wanted to know how they made blood burst through an actor''s shirt. In the early 2000s there was almost nothing online about it, so I dug through books and forums, then got trained and certified, because a squib is actually a small explosive. Now I build bullet hit squibs and arrow hits properly: pre-scored costumes, blood that keeps flowing after the hit, and as much screen time per hit as I can get.'
   items:
   - id: blood-squibs
     title: Blood squibs
@@ -641,9 +641,9 @@
   shape: landscape
   illustration: day,47
   image: images/old/cycling-01.jpg
-  link: project.html#social-media
+  link: project#social-media
   filters: []
-  intro: 'What happens to all the photos and videos: curated, edited and published, from Instagram reels to YouTube. I also give back to the communities I learn from.'
+  intro: 'What happens to all those photos and videos? I pick a few and post them: reels and travel shots on Instagram, longer videos on YouTube. I learn a lot from Wikipedia and Reddit, so I try to give back too, by writing articles, shooting open-source photos and answering questions on cycling, life abroad, research and pets.'
   items:
   - id: social-media
     title: Social media & community
@@ -664,7 +664,7 @@
   shape: portrait
   illustration: dawn,23,0
   image: images/old/portfolio-05.jpg
-  link: modelling.html
+  link: modelling
   filters: []
   intro: ''
   items: []

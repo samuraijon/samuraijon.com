@@ -1,5 +1,6 @@
 # Keeps the About page in step with Jon's CV in Google Docs.
-# The Google Doc must be shared as "Anyone with the link can view".
+# Reads the PUBLIC mirror of the CV (no phone, email or referees), whose ID is set in
+# the site editor under Settings. The master CV stays private. See cv/cv-mirror.gs.
 name: Sync CV from Google Docs
 on:
   schedule: [{ cron: "17 5 * * 1" }]   # every Monday
@@ -12,7 +13,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download CV as Markdown
         run: |
-          curl -fsSL "https://docs.google.com/document/d/18tUQsrv1oD9JLhucvx2R2jwwMY5gTvKrCejQbr5ylsM/export?format=md" -o cv/cv.new.md
+          ID=$(grep -E '^cv_public_doc_id:' _data/settings.yml | sed -E "s/^cv_public_doc_id: *'?([^']*)'?.*/\1/")
+          if [ -z "$ID" ]; then echo "No public CV doc ID set yet; skipping"; exit 0; fi
+          curl -fsSL "https://docs.google.com/document/d/$ID/export?format=md" -o cv/cv.new.md
           grep -q "PROFESSIONAL EXPERIENCE" cv/cv.new.md && mv cv/cv.new.md cv/cv.md || (echo "Download did not look like the CV; keeping the old copy" && rm -f cv/cv.new.md)
       - name: Commit if changed
         run: |

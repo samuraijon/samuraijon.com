@@ -25,7 +25,8 @@ photos:
   <div class="wrap">
     <div class="hello">
       <h2>G'day, and thanks for visiting</h2>
-      <p>I'm a biomedical engineer. I grew up in Taiwan, South Africa and Australia, and now I live in Delft. I love racing and riding my bike in beautiful places, learning languages and experiencing new cultures. I build things because I want to know how they work. <a href="about.html">More about me</a></p>
+      <p>I'm a biomedical engineer. I grew up in Taiwan, South Africa and Australia, and now I live in Delft. I love racing and riding my bike in beautiful places, learning languages and getting to know new cultures. Travel ties all of that together nicely.</p>
+      <p>Being this active has shaped my work too. My research has always been about health and movement: wearables, implants, biomechanics and the data behind them. Outside work I'm usually designing or building something, whether that's a cycling kit, a website or a part on the 3D printer. <a href="about">More about me</a></p>
     </div>
     <div class="hshots">
       <div class="hcol">{% for ph in page.photos limit:2 %}<div class="photo"><img src="{{ ph.image | remove_first: "/" }}" alt="{{ ph.alt }}" loading="lazy"></div>{% endfor %}</div>
@@ -36,20 +37,20 @@ photos:
 <div class="pf" id="portfolio">
 <section class="band" id="projects">
   <div class="wrap">
-    <div class="sec-head"><h2>Projects &amp; experiments</h2><p>What I'm building and testing in my spare time: 3D printing, hardware, code and AI-built apps.</p></div>
+    <div class="sec-head"><h2>Projects &amp; experiments</h2><p>Things I've drawn, analysed, made and built, from research devices to bike parts, plus the code and apps I'm working on. I find CAD weirdly relaxing.</p></div>
     <div class="cards" id="pfeat"></div>
     <div class="more" id="pmore"></div>
   </div>
 </section>
 <section class="band soft" id="creative">
   <div class="wrap">
-    <div class="sec-head"><h2>Creative media</h2><p>Kits I've designed, photos and videos I've shot, effects I've built, and work in front of the lens.</p></div>
+    <div class="sec-head"><h2>Creative media</h2><p>The creative side: cycling kits, photos from the places my bike takes me, videos, practical movie effects and the odd bit of modelling.</p></div>
     <div class="bento" id="cbento"></div>
   </div>
 </section>
 <section class="band" id="interests">
   <div class="wrap">
-    <div class="sec-head"><h2>Personal interests &amp; adventures</h2><p>Rides, places I've been, languages and the rest of life off the bike.</p></div>
+    <div class="sec-head"><h2>Personal interests &amp; adventures</h2><p>So many things to do, so little time. Bikes, travel and languages mostly, but also cats, coffee, bananas and parkrun.</p></div>
     <div class="bento" id="ifeat"></div>
     <div class="more" id="imore"></div>
   </div>
@@ -58,10 +59,10 @@ photos:
   <div class="wrap">
     <div class="sec-head"><h2>Services &amp; consulting</h2><p>Liked something here? I also do it for clients. Engineering, design and a lifetime on the bike, all in one place.</p></div>
     <div class="cards four">
-      <a class="p" href="project.html#consulting"><div class="art"><img src="images/services/consulting.jpg" alt="Consulting website" loading="lazy"></div><div class="body"><h3>Scientific &amp; engineering consulting</h3><p>Data, statistics, medical device R&amp;D and regulatory.</p></div></a>
-      <a class="p" href="project.html#studio"><div class="art"><img src="images/services/studio.jpg" alt="Ronin Design website" loading="lazy"></div><div class="body"><h3>Cycling design studio</h3><p>Kits, team identities, websites and the sticker shop.</p></div></a>
-      <a class="p" href="project.html#film"><div class="art"><img src="images/services/film.jpg" alt="Mecharoo FX website" loading="lazy"></div><div class="body"><h3>Special effects engineering</h3><p>Custom-engineered practical effects for film.</p></div></a>
-      <a class="p" href="project.html#experiences"><div class="art"><img src="images/services/experiences.jpg" alt="Échappée website" loading="lazy"></div><div class="body"><h3>Boutique cycling experiences</h3><p>Curated rides through Europe and Australia.</p></div></a>
+      <a class="p" href="project#consulting"><div class="art"><img src="images/services/consulting.jpg" alt="Consulting website" loading="lazy"></div><div class="body"><h3>Scientific &amp; engineering consulting</h3><p>Data, statistics, medical device R&amp;D and regulatory.</p></div></a>
+      <a class="p" href="project#studio"><div class="art"><img src="images/services/studio.jpg" alt="Ronin Design website" loading="lazy"></div><div class="body"><h3>Cycling design studio</h3><p>Kits, team identities, websites and the sticker shop.</p></div></a>
+      <a class="p" href="project#film"><div class="art"><img src="images/services/film.jpg" alt="Mecharoo FX website" loading="lazy"></div><div class="body"><h3>Special effects engineering</h3><p>Custom-engineered practical effects for film.</p></div></a>
+      <a class="p" href="project#experiences"><div class="art"><img src="images/services/experiences.jpg" alt="Échappée website" loading="lazy"></div><div class="body"><h3>Boutique cycling experiences</h3><p>Curated rides through Europe and Australia.</p></div></a>
     </div>
   </div>
 </section>
@@ -69,7 +70,7 @@ photos:
 <section class="band deep" id="startup">
   <div class="wrap">
     <div class="sec-head"><h2>Startup</h2><p>I love to invent. This is where my technology, experience and lessons learnt go to work.</p></div>
-    <a class="kine" href="startup.html">
+    <a class="kine" href="startup">
       <div class="photo" data-scene="night,19,0"></div>
       <div>
         <h3>Kinematisch</h3>
@@ -82,7 +83,7 @@ photos:
 </section>
 <section class="band soft" id="about">
   <div class="wrap">
-    <a class="aboutp" href="about.html">
+    <a class="aboutp" href="about">
       <div class="photo portrait"><img src="images/old/home-06.jpg" alt="Jonathan Wei" loading="lazy" style="object-position:22% 40%"></div>
       <div><h2>About me</h2><p>Biomedical engineer, former medical device auditor and lifelong cyclist. My story, my career and CV, the tools I use and the climbs so far.</p><span class="btn alt">Read more</span></div>
     </a>
@@ -97,7 +98,7 @@ photos:
     <div>
       <h2>Get in touch</h2>
       <p style="margin-top:16px">Working on something I could help with, or just want to say hi? I'd love to hear from you.</p>
-      <div class="btns"><a class="btn ghost" href="contact.html">Contact me</a></div>
+      <div class="btns"><a class="btn ghost" href="contact">Contact me</a></div>
     </div>
     <div>
       <h3>Find me around the internet</h3>

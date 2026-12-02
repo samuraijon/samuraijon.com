@@ -127,7 +127,7 @@ content:
       - { name: unit, label: "What to count (e.g. photos)", type: string }
       - { name: shape, label: Tile shape, type: select, options: { values: [portrait, landscape, video] } }
       - { name: filters, label: Filter buttons, type: string, list: true }
-      - { name: link, label: "Link instead of a gallery (e.g. modelling.html)", type: string }
+      - { name: link, label: "Link instead of a gallery (e.g. modelling)", type: string }
       - { name: illustration, type: string, hidden: true }
       - name: items
         label: Items
@@ -139,7 +139,7 @@ content:
           - { name: category, label: "Filter it belongs to", type: string }
           - { name: images, label: Photos, type: image, list: true }
           - { name: video, label: "Video link (YouTube or an uploaded file)", type: string }
-          - { name: link, label: "Open this page instead (e.g. house-style.html)", type: string }
+          - { name: link, label: "Open this page instead (e.g. house-style)", type: string }
           - { name: vertical, label: Vertical video, type: boolean }
           - { name: ratio, label: "Tile shape override (e.g. 5/2 for panoramas)", type: string }
           - { name: id, label: "Web address name, if it has a full story", type: string }
@@ -267,3 +267,4 @@ content:
       - { name: contact_form_endpoint, label: "Contact form endpoint (e.g. Formspree URL)", type: string }
       - { name: cv_pdf, label: CV (PDF), type: file }
       - { name: cv_embed, label: "CV embed link (Google Docs preview or publish-to-web link)", type: string }
+      - { name: cv_public_doc_id, label: "Public CV Google Doc ID (the mirror without contact details)", type: string }

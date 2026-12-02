@@ -1,23 +1,23 @@
-- url: index.html#portfolio
+- url: ./#portfolio
   label: Portfolio
   key: portfolio
   slot: true
   children:
-  - url: index.html#projects
+  - url: ./#projects
     label: Projects & experiments
-  - url: index.html#creative
+  - url: ./#creative
     label: Creative media
-  - url: index.html#interests
+  - url: ./#interests
     label: Personal interests & adventures
-  - url: index.html#services
+  - url: ./#services
     label: Services & consulting
-  - url: index.html#startup
+  - url: ./#startup
     label: Startup
-- url: about.html
+- url: about
   label: About
   key: about
   children: []
-- url: contact.html
+- url: contact
   label: Contact
   key: contact
   children: []

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
 {% if page.description %}<meta name="description" content="{{ page.description | escape }}">{% endif %}
-<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url | replace: 'index.html', '' }}">
+<link rel="canonical" href="{{ site.url }}{{ site.baseurl }}{{ page.url | replace: 'index.html', '' | replace: '.html', '' }}">
 <meta name="author" content="Dr Jonathan Wei">
 <meta name="robots" content="{% if page.noindex %}noindex, follow{% else %}index, follow{% endif %}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dr Jonathan Wei">
 <meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:description" content="{{ page.description | escape }}">
-<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url | replace: 'index.html', '' }}">
+<meta property="og:url" content="{{ site.url }}{{ site.baseurl }}{{ page.url | replace: 'index.html', '' | replace: '.html', '' }}">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page.title | escape }}">
@@ -42,8 +42,8 @@
       <p>© <span id="yr">2026</span> Jonathan Wei</p>
     </div>
     <nav class="fr" aria-label="Footer">
-      <div><b><a href="index.html#portfolio">Portfolio</a></b><a href="index.html#projects">Projects &amp; experiments</a><a href="index.html#creative">Creative media</a><a href="index.html#interests">Personal interests &amp; adventures</a><a href="index.html#services">Services &amp; consulting</a><a href="index.html#startup">Startup</a></div>
-      <div><b>More</b><a href="about.html">About me</a><a href="contact.html">Contact</a></div>
+      <div><b><a href="./#portfolio">Portfolio</a></b><a href="./#projects">Projects &amp; experiments</a><a href="./#creative">Creative media</a><a href="./#interests">Personal interests &amp; adventures</a><a href="./#services">Services &amp; consulting</a><a href="./#startup">Startup</a></div>
+      <div><b>More</b><a href="about">About me</a><a href="contact">Contact</a></div>
     </nav>
   </div>
 </footer>
