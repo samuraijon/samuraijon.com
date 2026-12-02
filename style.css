@@ -725,3 +725,9 @@ details[open]::details-content{height:auto}
 .skills h3{font-size:19px;margin-bottom:8px}.skills p{font-size:16px;margin:0}
 @media(max-width:860px){.skills{grid-template-columns:minmax(0,1fr)}}
 .kine .photo{border:0!important}
+/* dropdown: pill items, concentric frame (item 44px tall → r22 + pad 8 = 30) */
+.top .sub{padding:8px!important;border-radius:30px!important;border:2px solid var(--frame)!important;background:var(--card)!important;gap:4px}
+.top .sub a{border-radius:999px!important;padding:10px 18px!important;border:2px solid transparent!important;line-height:20px}
+.top .sub a:hover,.top .sub a:focus-visible{background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow) border-box!important;border-color:transparent!important}
+.top .sub a:active,.top .sub a.cur{background:var(--glow) padding-box,var(--glow) border-box!important;color:#fff!important}
+.top .sub{min-width:0!important;width:max-content}.top .sub a{white-space:nowrap}
