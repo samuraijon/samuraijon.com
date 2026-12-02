@@ -819,3 +819,6 @@ details[open]::details-content{height:auto}
 .cvskills .cvl{columns:2 420px;column-gap:var(--gap,18px)}.cvskills .cvl li{break-inside:avoid;margin:0 0 14px}
 .edu .cvl{margin-top:8px}
 .cvorg{max-width:none!important}
+/* golden-ratio image shapes: 16:10 landscape, 10:16 portrait (video stays 16:9) */
+.photo{aspect-ratio:16/10}.kine .photo{aspect-ratio:16/10}
+.cshot .photo,.cshot img{aspect-ratio:10/16}

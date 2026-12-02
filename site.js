@@ -113,7 +113,7 @@ if(cb){cb.innerHTML=cols.map((c,i)=>{const n=c.unit?(c.items||[]).length:0;retur
 const gal=document.getElementById('gal');
 if(gal){
  const lb=document.getElementById('lb'),stage=document.getElementById('lbstage'),cap=document.getElementById('lbcap'),fEl=document.getElementById('gfilters');
- const ratio={portrait:'4/5',landscape:'3/2',video:'16/9'};
+ const ratio={portrait:'10/16',landscape:'16/10',video:'16/9'};
  let col,list=[],cur='All',idx=0,sub=0;
  const ar=it=>col.id==='graphic-design'?'10/16':col.id==='videos'?(it.ratio||(it.vertical?'9/16':ratio[col.shape]||'3/2')):(ratio[col.shape]||'3/2');
  const isVid=it=>!!it.video||col.id==='videos';
