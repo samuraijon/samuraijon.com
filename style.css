@@ -792,3 +792,18 @@ details[open]::details-content{height:auto}
 .foot .fwrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 18px}
 .foot .fr{display:contents}
 @media(max-width:760px){.foot .fwrap{grid-template-columns:repeat(2,minmax(0,1fr))}.foot .fl{grid-column:1/-1}}
+/* viewer arrows/close: centred icons, standard pill ring */
+.lbnav,.lbx{display:grid!important;place-items:center;padding:0;line-height:0;font-size:0;border:2px solid rgb(255 255 255/.7)!important;background:transparent!important;color:#fff;position:absolute;isolation:isolate}
+.lbnav svg,.lbx svg{display:block}
+.lbnav::after,.lbx::after{content:"";position:absolute;inset:-2px;border-radius:50%;padding:2px;background:linear-gradient(90deg,#bfe0ff,var(--glow-purple) 38%,var(--glow-pink) 68%,var(--glow-orange));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;pointer-events:none}
+.lbnav:hover,.lbx:hover,.lbnav:focus-visible,.lbx:focus-visible{border-color:transparent!important;background:transparent!important;outline:none}
+.lbnav:hover::after,.lbx:hover::after,.lbnav:focus-visible::after,.lbx:focus-visible::after{opacity:1}
+.lbnav:active,.lbx:active{background:var(--glow)!important;background-origin:border-box!important}
+/* comp card: full-length main photo, two smaller below */
+.cshots{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+.cshot.main img{aspect-ratio:auto!important;height:auto;object-fit:contain}
+.cshot img{border:2px solid var(--frame);border-radius:var(--r)!important}
+/* specialities chips = pill style */
+.chips span{background:transparent!important;border:2px solid var(--frame)!important;color:var(--deep);border-radius:999px}
+.chips span:hover{border-color:var(--frame)!important}
+.minis{gap:18px!important}.mwrap.open>.minis{padding-top:18px!important}

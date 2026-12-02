@@ -45,22 +45,10 @@ photos:
 - label: Cycling kit
   image: images/old/in-front-of-the-lens-01.jpg
   scene: ''
-- label: Jersey detail
-  image: images/old/in-front-of-the-lens-03.jpg
-  scene: ''
-- label: Winter kit
-  image: images/old/in-front-of-the-lens-07.jpg
-  scene: ''
-- label: Down vest
-  image: images/old/in-front-of-the-lens-09.jpg
-  scene: ''
-- label: Parka
-  image: images/old/in-front-of-the-lens-11.jpg
-  scene: ''
-- label: Scrubs
-  image: images/old/in-front-of-the-lens-12.jpg
-  scene: ''
 - label: Back view
   image: images/old/in-front-of-the-lens-02.jpg
+  scene: ''
+- label: Jersey detail
+  image: images/old/in-front-of-the-lens-03.jpg
   scene: ''
 comp_card_pdf: ''

@@ -1,4 +1,3 @@
-# Creative media collections. Each one is a card on the homepage and a gallery page.
 - id: graphic-design
   title: Cycling kits & graphic design
   summary: Cycling team kits, house styles, bike name stickers and scientific posters.
@@ -250,13 +249,13 @@
   image: images/old/portfolio-06.jpg
   link: ''
   filters:
-  - Landscapes
-  - Photoshoots
+  - Outdoors
+  - Photo shoots
   intro: Back in school, Andre and I founded the photography club, and I've been capturing moments ever since. These days it's mostly my phone, plus a Sony ZV-E10, studio lights and an A1/A3 licensed drone.
   items:
   - title: Passo Giau, Italy
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-01.jpg
     video: ''
@@ -265,7 +264,7 @@
     ratio: 5/2
   - title: Passo Stelvio, Italy
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-02.jpg
     video: ''
@@ -274,7 +273,7 @@
     ratio: 5/2
   - title: Passo Valparola, Italy
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-03.jpg
     video: ''
@@ -283,7 +282,7 @@
     ratio: 5/2
   - title: Col de la Madeleine, France
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-04.jpg
     video: ''
@@ -292,7 +291,7 @@
     ratio: 5/2
   - title: Col du Soulor, France
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-05.jpg
     video: ''
@@ -301,7 +300,7 @@
     ratio: 5/2
   - title: Col du Galibier, France
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-06.jpg
     video: ''
@@ -310,7 +309,7 @@
     ratio: 5/2
   - title: Col de la Loze, France
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-07.jpg
     video: ''
@@ -319,7 +318,7 @@
     ratio: 5/2
   - title: Roque de los Muchachos, Spain
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-08.jpg
     video: ''
@@ -328,7 +327,7 @@
     ratio: 5/2
   - title: Pico de las Nieves, Spain
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-09.jpg
     video: ''
@@ -337,7 +336,7 @@
     ratio: 5/2
   - title: Lanzarote, Spain
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-10.jpg
     video: ''
@@ -346,7 +345,7 @@
     ratio: 5/2
   - title: Torcal de Antequera, Spain
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-11.jpg
     video: ''
@@ -355,7 +354,7 @@
     ratio: 5/2
   - title: Embalse de Casasola, Spain
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-12.jpg
     video: ''
@@ -364,7 +363,7 @@
     ratio: 5/2
   - title: Coll de Rates, Spain
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-13.jpg
     video: ''
@@ -373,7 +372,7 @@
     ratio: 5/2
   - title: Athens, Greece
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-14.jpg
     video: ''
@@ -382,7 +381,7 @@
     ratio: 5/2
   - title: Santorini, Greece
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-15.jpg
     video: ''
@@ -391,7 +390,7 @@
     ratio: 5/2
   - title: Thingvellir National Park, Iceland
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-16.jpg
     video: ''
@@ -400,112 +399,16 @@
     ratio: 5/2
   - title: Porto, Portugal
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-17.jpg
     video: ''
     vertical: false
     scene: day,31
     ratio: 5/2
-  - title: Cycling kit, full body
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-18.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Spring and autumn kit
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-19.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Winter kit
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-20.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Jersey detail
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-21.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Bib shorts
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-22.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Down vest
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-23.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Down jacket
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-24.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Down parka
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-25.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Triclimate jacket
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-26.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Scrubs
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-27.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Rigging scrubs for squibs
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-28.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Scrubs after the squibs
-    caption: An open-source photo series I shot and edited for Wikipedia.
-    category: Photoshoots
-    images:
-    - images/old/behind-the-lens-29.jpg
-    video: ''
-    vertical: false
-    scene: day,31
   - title: Panorama
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/behind-the-lens-00.jpg
     video: ''
@@ -514,7 +417,7 @@
     ratio: 5/2
   - title: Panorama
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/research-00.jpg
     video: ''
@@ -523,13 +426,85 @@
     ratio: 5/2
   - title: Panorama
     caption: ''
-    category: Landscapes
+    category: Outdoors
     images:
     - images/old/special-effects-00.jpg
     video: ''
     vertical: false
     scene: day,31
     ratio: 5/2
+  - title: Cycling kit, full body
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photo shoots
+    images:
+    - images/old/behind-the-lens-18.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Spring and autumn kit
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photo shoots
+    images:
+    - images/old/behind-the-lens-19.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Winter kit
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photo shoots
+    images:
+    - images/old/behind-the-lens-20.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Jersey detail
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photo shoots
+    images:
+    - images/old/behind-the-lens-21.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Bib shorts
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photo shoots
+    images:
+    - images/old/behind-the-lens-22.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Down vest
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photo shoots
+    images:
+    - images/old/behind-the-lens-23.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Down jacket
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photo shoots
+    images:
+    - images/old/behind-the-lens-24.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Down parka
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photo shoots
+    images:
+    - images/old/behind-the-lens-25.jpg
+    video: ''
+    vertical: false
+    scene: day,31
+  - title: Triclimate jacket
+    caption: An open-source photo series I shot and edited for Wikipedia.
+    category: Photo shoots
+    images:
+    - images/old/behind-the-lens-26.jpg
+    video: ''
+    vertical: false
+    scene: day,31
 - id: videos
   title: Videos & reels
   summary: Reels, talks and videos I’ve shot, edited and presented.
@@ -638,8 +613,7 @@
     video: ''
     vertical: false
     scene: x,Effects,bp
-    body: '<p>Have you ever wondered how those dramatic blood squib effects are created, the ones used to simulate getting shot in film and theatre? Growing up on crazy ''90s action films, I was always fascinated by the way blood seemed to explode through an actor''s clothes, and I absolutely wanted to do it (on) myself.</p><p>A bullet hit squib is hidden beneath the actor''s clothing: a small explosive charge, a packet of fake blood and a metal plate to protect the actor. When triggered, the squib bursts the packet and the fabric, propelling blood through the costume. Squibs are explosives, so I trained and certified before handling them.</p><p>I''ve been refining the look ever since, always aiming to prolong the screen time. The fabric is heavily pre-scored so the hole is weakened but invisible on camera before detonation, and after the initial burst a stream of blood keeps flowing from the frayed hole. Exaggerating the realism helps sell the effect.</p><p>Costumes for these stunts are
-      called dead character costumes: several identical pieces are prepared and deliberately damaged. I find down jackets particularly versatile. They conceal several squibs and all the electronics, pad the actor and are quick to swap between takes. In the scrubs shoot, six squibs fired in one take, and we shot a few takes for different angles and timing.</p>'
+    body: '<p>Have you ever wondered how those dramatic blood squib effects are created, the ones used to simulate getting shot in film and theatre? Growing up on crazy ''90s action films, I was always fascinated by the way blood seemed to explode through an actor''s clothes, and I absolutely wanted to do it (on) myself.</p><p>A bullet hit squib is hidden beneath the actor''s clothing: a small explosive charge, a packet of fake blood and a metal plate to protect the actor. When triggered, the squib bursts the packet and the fabric, propelling blood through the costume. Squibs are explosives, so I trained and certified before handling them.</p><p>I''ve been refining the look ever since, always aiming to prolong the screen time. The fabric is heavily pre-scored so the hole is weakened but invisible on camera before detonation, and after the initial burst a stream of blood keeps flowing from the frayed hole. Exaggerating the realism helps sell the effect.</p><p>Costumes for these stunts are called dead character costumes: several identical pieces are prepared and deliberately damaged. I find down jackets particularly versatile. They conceal several squibs and all the electronics, pad the actor and are quick to swap between takes. In the scrubs shoot, six squibs fired in one take, and we shot a few takes for different angles and timing.</p>'
   - id: arrow-hits
     title: Arrow hits
     caption: A practical arrow hit effect on a down vest.
@@ -657,44 +631,22 @@
   shape: landscape
   illustration: day,47
   image: images/old/cycling-01.jpg
-  link: ''
+  link: project.html#social-media
   filters: []
   intro: 'What happens to all the photos and videos: curated, edited and published, from Instagram reels to YouTube. I also give back to the communities I learn from.'
   items:
-  - title: Canyon and Specialized brand ambassador
-    caption: Representing two of the bike brands I ride, on the road and online.
+  - id: social-media
+    title: Social media & community
+    caption: Brand ambassador, subreddit moderator, Wikipedia editor and content creator.
     category: ''
     images:
     - images/old/cycling-01.jpg
+    - images/old/in-front-of-the-lens-03.jpg
+    - images/old/wanderlust-19.jpg
     video: ''
     vertical: false
     scene: day,47
-  - title: Reddit moderator
-    caption: I help moderate the Canyon and Specialized subreddits and r/Delft, and answer questions on cycling, life abroad, research and pets.
-    category: ''
-    images: []
-    video: ''
-    vertical: false
-    scene: day,31
-    links:
-    - label: u/samuraijon
-      url: https://www.reddit.com/user/samuraijon
-  - title: Wikipedia editor
-    caption: I wrote the articles on cycling kit, cycling jersey, bullet hit squibs and dead character costumes, and modelled and shot open-source photos for them.
-    category: ''
-    images:
-    - images/old/in-front-of-the-lens-03.jpg
-    video: ''
-    vertical: false
-    scene: day,31
-  - title: Instagram
-    caption: Holiday spam highlights, mostly bikes, travel and cats.
-    category: ''
-    images:
-    - images/old/wanderlust-19.jpg
-    video: https://instagram.com/mecharoo
-    vertical: false
-    scene: dawn,61
+    body: '<p>What happens to all the photos and videos: curated, edited and published, from Instagram reels to YouTube. I also give back to the communities I learn from.</p><h3>Canyon and Specialized brand ambassador</h3><p>Representing two of the bike brands I ride, on the road and online.</p><h3>Reddit moderator</h3><p>I help moderate the Canyon and Specialized subreddits and r/Delft, and answer questions on cycling, life abroad, research and pets.</p><h3>Wikipedia editor</h3><p>I wrote the articles on cycling kit, cycling jersey, bullet hit squibs and dead character costumes, and modelled and shot open-source photos for them.</p><h3>Instagram</h3><p>Holiday spam highlights, mostly bikes, travel and cats.</p><p>Find me as <a href="https://www.reddit.com/user/samuraijon">u/samuraijon</a> on Reddit and <a href="https://instagram.com/mecharoo">@mecharoo</a> on Instagram and YouTube.</p>'
 - id: comp-card
   title: Model comp card
   summary: 'Sports and cycling modelling: measurements and bookings.'
