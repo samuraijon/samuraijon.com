@@ -1,0 +1,21 @@
+# Keeps the About page in step with Jon's CV in Google Docs.
+# The Google Doc must be shared as "Anyone with the link can view".
+name: Sync CV from Google Docs
+on:
+  schedule: [{ cron: "17 5 * * *" }]   # every day
+  workflow_dispatch: {}                 # or run it by hand from the Actions tab
+permissions: { contents: write }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download CV as Markdown
+        run: |
+          curl -fsSL "https://docs.google.com/document/d/18tUQsrv1oD9JLhucvx2R2jwwMY5gTvKrCejQbr5ylsM/export?format=md" -o cv/cv.new.md
+          grep -q "PROFESSIONAL EXPERIENCE" cv/cv.new.md && mv cv/cv.new.md cv/cv.md || (echo "Download did not look like the CV; keeping the old copy" && rm -f cv/cv.new.md)
+      - name: Commit if changed
+        run: |
+          git config user.name "CV sync"; git config user.email "actions@users.noreply.github.com"
+          git add cv/cv.md
+          git diff --cached --quiet || git commit -m "Update CV from Google Docs" && git push

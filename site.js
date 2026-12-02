@@ -274,7 +274,7 @@ if(comp&&D.model){
 }
 }
 /* publications: CV list stays; newer works on ORCID (DOIs not already listed) are added on top */
-(()=>{const ol=document.getElementById('publist');if(!ol)return;
+document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publist');if(!ol)return;
  const have=new Set([...ol.querySelectorAll('a[href*="doi.org/"]')].map(a=>a.href.split('doi.org/')[1].toLowerCase()));
  fetch('https://pub.orcid.org/v3.0/0000-0003-0222-5425/works',{headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
   const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -282,4 +282,49 @@ if(comp&&D.model){
    return{t:s.title?.title?.value,j:s['journal-title']?.value,y:+(s['publication-date']?.year?.value||0),d:doi?doi['external-id-value'].toLowerCase():''}}).filter(x=>x.t&&x.d&&!have.has(x.d)&&x.y>=2025);
   w.sort((a,b)=>b.y-a.y);
   ol.insertAdjacentHTML('afterbegin',w.map(x=>`<li class="new">${esc(x.t)}.${x.j?` <i>${esc(x.j)}</i>,`:''} ${x.y}. DOI: <a href="https://doi.org/${esc(x.d)}" target="_blank" rel="noopener">${esc(x.d)}</a></li>`).join(''));
- }).catch(()=>{})})();
+ }).catch(()=>{})});
+/* ===== CV: rendered live from cv/cv.md (synced daily from the Google Doc) ===== */
+(()=>{const root=document.getElementById('cvroot');if(!root)return;
+ const E=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const inl=s=>{s=s.replace(/\\([|&_#+$.\-!()\[\]*])/g,'$1').replace(/https\\:\/\//g,'https://').trim();s=E(s);
+  s=s.replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^\w*])\*(?!\s)(.+?)\*(?!\w)/g,'$1<i>$2</i>');
+  s=s.replace(/(^|[\s(])(https:\/\/[^\s<]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>').replace(/DOI: (10\.[^\s<]+)/g,'DOI: <a href="https://doi.org/$1" target="_blank" rel="noopener">$1</a>');return s};
+ const strip=s=>s.replace(/^#+\s*/,'').replace(/\*\*/g,'').replace(/\\/g,'').trim();
+ const block=lines=>{let o='',st=[];const close=n=>{while(st.length>n)o+='</li></'+st.pop()+'>'};
+  // join continuation bullets that were split ("* channels, ..." lower-case start)
+  const ls=[];for(const l of lines){const m=l.match(/^\* ([a-z].*)/);if(m&&ls.length&&/^\s*\*/.test(ls[ls.length-1]))ls[ls.length-1]=ls[ls.length-1].trimEnd()+' '+m[1];else ls.push(l)}
+  for(const raw of ls){if(!raw.trim())continue;const m=raw.match(/^( *)(\*|\d+\.) (.*)/);
+   if(m){const lv=Math.floor(m[1].length/2),tag=/\d/.test(m[2])?'ol':'ul';if(st.length>lv+1)close(lv+1);if(st.length===lv+1)o+='</li>';else{o+=`<${tag} class="${tag==='ul'?'cvl':'pubs'}">`;st.push(tag)}o+='<li>'+inl(m[3])}
+   else{close(0);o+='<p>'+inl(raw)+'</p>'}}close(0);return o};
+ const acc=(t,b,id)=>`<details${id?` id="${id}"`:''}><summary><span>${t}</span></summary><div class="in">${b}</div></details>`;
+ const head=l=>/^(#+\s*)?\*\*(\d+\\?\.|ANNEX)/.test(l.trim());
+ fetch('cv/cv.md').then(r=>r.ok?r.text():Promise.reject()).then(md=>{
+  const L=md.split('\n');const secs=[];let cur=null,annex=false;
+  for(const l of L){if(head(l)){const t=strip(l);if(/^ANNEX/.test(t)){annex=true;continue}cur={t:t.replace(/^\d+\.\s*/,'').replace(/:$/,''),annex,lines:[]};secs.push(cur)}else if(cur)cur.lines.push(l)}
+  const S=k=>secs.find(s=>!s.annex&&s.t.toUpperCase().startsWith(k));
+  const nice=t=>t.charAt(0)+t.slice(1).toLowerCase().replace(/\bai\b/,'AI').replace(/\bpeer-reviewed\b/,'peer-reviewed');
+  // summary (full width)
+  const sm=S('PROFESSIONAL SUMMARY');if(sm)document.getElementById('cvsummary').innerHTML=block(sm.lines);
+  // experience: entries start with a bold line followed by another bold line (title / organisation), or a lone bold line (e.g. Earlier roles)
+  const ex=S('PROFESSIONAL EXPERIENCE');let html='';const photos=window.CV_PHOTOS||{};
+  if(ex){const ls=ex.lines;let i=0;while(i<ls.length){const l=ls[i].trim();if(/^\*\*.+\*\*$/.test(l)){const title=strip(l);let org='';let j=i+1;if(j<ls.length&&/^\*\*.+/.test(ls[j].trim())){org=inl(ls[j]);j++}
+     let k=j;while(k<ls.length&&!/^\*\*.+\*\*\s*$/.test(ls[k].trim()))k++;
+     const orgShort=org?strip(ls[i+1]).split('|')[0].split(' – ')[0].trim():'';
+     const key=Object.keys(photos).find(p=>(title+orgShort).includes(p));
+     html+=acc(`<b>${E(title)}</b>${orgShort?', '+E(orgShort):''}`,(org?`<p class="mute cvorg">${org.replace(/<\/?b>/g,'')}</p>`:'')+(key?photos[key]:'')+block(ls.slice(j,k)));i=k}else i++}}
+  for(const k of ['FREELANCE','CREATIVE']){const s=S(k);if(s)html+=acc(`<b>${E(nice(s.t))}</b>`,block(s.lines))}
+  document.getElementById('cvcareer').innerHTML=html;
+  // education
+  const ed=S('EDUCATION');if(ed){const ls=ed.lines;let o='',i=0;while(i<ls.length){const l=ls[i].trim();if(/^\*\*.+\*\*$/.test(l)){const t=strip(l),[deg,...rest]=t.split(' – ');let k=i+1;while(k<ls.length&&!/^\*\*.+\*\*\s*$/.test(ls[k].trim()))k++;
+     const dg=deg.replace(/Mechanical & Aerospace Engineering/,'Mechanical & Aerospace');o+=`<div class="edu"><img class="edulogo" src="images/logos/uq.png" alt="The University of Queensland"><div><h3>${E(dg)}</h3><p class="mute cvorg">${E(rest.join(' – '))}</p>${block(ls.slice(i+1,k))}</div></div>`;i=k}else i++}document.getElementById('cvedu').innerHTML=o}
+  // additional information: one fold per bullet
+  const ad=S('ADDITIONAL INFORMATION');if(ad){document.getElementById('cvskills').innerHTML=ad.lines.filter(l=>/^\* /.test(l)).map(l=>{const m=l.match(/^\* \*\*(.+?):?\*\*:?\s*(.*)/);return m?acc(`<b>${E(m[1].replace(/:$/,''))}</b>`,'<p>'+inl(m[2])+'</p>'):''}).join('')}
+  // research output (annex), minus referees
+  const out=secs.filter(s=>s.annex&&!/REFEREE/.test(s.t));
+  document.getElementById('cvoutput').innerHTML=out.map(s=>{let b=block(s.lines);const pub=/PUBLICATION/.test(s.t);
+   if(pub)b='<p class="note" id="pubsrc">Newer papers appear here automatically from <a href="https://orcid.org/0000-0003-0222-5425">ORCID</a>; citations on <a href="https://scholar.google.com/citations?user=X6t1rS8AAAAJ">Google Scholar</a>.</p>'+b.replace('<ol class="pubs">','<ol class="pubs" id="publist">');
+   const t=nice(s.t).replace(/\(selected\)/i,'(selected)');const m=t.match(/^(.*?)(\s*\(selected\))?$/);
+   return acc(`<b>${E(m[1])}</b>${m[2]?' (selected)':''}`,b)}).join('');
+  document.dispatchEvent(new Event('cv:ready'));
+ }).catch(()=>{root.querySelectorAll('.cvwait').forEach(x=>x.textContent='The CV could not be loaded here. Download the PDF instead.')});
+})();

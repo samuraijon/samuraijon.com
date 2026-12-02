@@ -822,3 +822,14 @@ details[open]::details-content{height:auto}
 /* golden-ratio image shapes: 16:10 landscape, 10:16 portrait (video stays 16:9) */
 .photo{aspect-ratio:16/10}.kine .photo{aspect-ratio:16/10}
 .cshot .photo,.cshot img{aspect-ratio:10/16}
+/* no thin gradient separators between sections */
+main>section.band+section.band::before,.pf>section.band+section.band::before{display:none!important}
+/* live CV */
+.cvsummary{margin:8px 0 28px}.cvsummary>p{max-width:none;font-size:19px;line-height:1.6}
+.cvsummary .cvl{columns:2 420px;column-gap:var(--gap,18px)}.cvsummary .cvl li{break-inside:avoid;margin:0 0 14px}
+.cvacc .note,#pubsrc{max-width:none!important}
+.edu{display:flex;gap:18px;align-items:flex-start}.edulogo{width:64px;height:auto;flex:none;margin-top:4px}
+#cvedu{align-items:start}
+/* tools: masonry so short groups don't leave gaps */
+.tools{display:block!important;columns:3;column-gap:18px}.tools .tg{break-inside:avoid;margin:0 0 28px;display:inline-block;width:100%}
+@media(max-width:860px){.tools{columns:2}}@media(max-width:560px){.tools{columns:1}}

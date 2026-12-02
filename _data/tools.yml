@@ -10,10 +10,6 @@
     name: ''
   - image: images/old/research-29.png
     name: ''
-  - image: images/tools/sap.svg
-    name: SAP
-  - image: images/tools/office.svg
-    name: Microsoft Office
 - group: AI and machine learning
   logos:
   - image: images/old/research-25.png
@@ -96,3 +92,43 @@
     name: ''
   - image: images/old/special-effects-06.png
     name: ''
+- group: Microsoft and business
+  logos:
+  - image: images/logos/word.png
+    name: Microsoft Word
+  - image: images/logos/excel.png
+    name: Microsoft Excel
+  - image: images/logos/powerpoint.png
+    name: Microsoft PowerPoint
+  - image: images/logos/outlook.png
+    name: Microsoft Outlook
+  - image: images/logos/teams.png
+    name: Microsoft Teams
+  - image: images/logos/onenote.png
+    name: Microsoft OneNote
+  - image: images/logos/powerbi.png
+    name: Power BI
+  - image: images/tools/sap.svg
+    name: SAP
+- group: Riding and music
+  logos:
+  - image: images/tools/road.svg
+    name: Road cycling
+  - image: images/tools/mtb.svg
+    name: Mountain biking
+  - image: images/tools/cx.svg
+    name: Cyclocross
+  - image: images/tools/guitar.svg
+    name: Guitar
+  - image: images/tools/piano.svg
+    name: Piano
+- group: Cycling clubs
+  logos:
+  - image: images/tools/spartaan.svg
+    name: De Spartaan (2026–present)
+  - image: images/tools/ahoy.svg
+    name: RWC Ahoy (2023–present)
+  - image: images/logos/wtos.png
+    name: WTOS Delft (2018–2026)
+  - image: images/logos/uq.png
+    name: UQCC, University of Queensland Cycling Club (2013–2018)
