@@ -18,7 +18,7 @@ if(nav){nav.innerHTML=`<a class="logo" href="index.html">Dr Jonathan <span>Wei</
  /* the Portfolio label rolls to the section you're reading, like a fruit machine */
  const reel=nav.querySelector('.reel');
  if(reel&&page==='home'){const ids=['projects','creative','interests','startup','services'].map(i=>document.getElementById(i));const spans=[...reel.children];const slot=reel.parentElement;let last=-1;
-  const set=k=>{if(k===last)return;last=k;reel.style.transform=`translateY(${-k*100/spans.length}%)`;slot.style.width=spans[k].offsetWidth+'px';reel.classList.add('spin');setTimeout(()=>reel.classList.remove('spin'),500)};
+  const set=k=>{if(k===last)return;last=k;reel.style.transform=`translateY(${-k*100/spans.length}%)`;const w=spans[k].offsetWidth;slot.style.width=Math.max(w,slot.offsetWidth||0)+'px';clearTimeout(slot._t);slot._t=setTimeout(()=>{slot.style.width=w+'px'},620)};
   const spy=()=>{const y=(nav.offsetHeight||64)+60;let k=0;ids.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y&&s.getBoundingClientRect().bottom>y)k=i+1});set(k)};
   addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>{last=-1;spy()});requestAnimationFrame(spy);}
  else if(reel){reel.parentElement.style.width=reel.children[0].offsetWidth+'px'}
@@ -89,10 +89,10 @@ const crossHtml=()=>(D.crossings||[]).map(c=>`<li>${esc(c.place)}<small>${esc(c.
 const more=(el,rest,href,meta,thumb)=>{
  if(!el||!rest.length)return;
  const lid=el.id+'-list',shown=rest.slice(0,3),extra=rest.length-shown.length;
- el.innerHTML=`<button type="button" class="teasecard" aria-expanded="false" aria-controls="${lid}"><span class="tthumbs">${shown.map(p=>`<span class="mthumb">${thumb(p)}</span>`).join('')}</span><span class="ttext">Also: ${shown.map(p=>`<b>${esc(p.title)}</b>`).join(', ')}${extra>0?` and ${extra} more`:''}</span><span class="tmore"><span class="tl">Show all ${rest.length}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>
- <ul class="minis" id="${lid}" hidden>${rest.map(p=>{const h=href(p),m=meta(p),inner=`<span class="mthumb">${thumb(p)}</span><span class="mtxt"><b>${esc(p.title)}</b><small>${esc(p.summary)}</small></span>${m?`<span class="tag${statusCls(m)}">${esc(m)}</span>`:''}`;return `<li>${h?`<a class="mini" href="${h}">${inner}</a>`:`<div class="mini">${inner}</div>`}</li>`}).join('')}</ul>`;
- const b=el.querySelector('.teasecard'),ul=el.querySelector('.minis'),tl=b.querySelector('.tl');
- b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);ul.hidden=!o;tl.textContent=o?'Show fewer':`Show all ${rest.length}`});
+ el.innerHTML=`<button type="button" class="teasecard" aria-expanded="false" aria-controls="${lid}"><span class="tthumbs">${shown.map(p=>`<span class="mthumb">${thumb(p)}</span>`).join('')}</span><span class="ttext">Also: ${shown.map(p=>`<b>${esc(p.title)}</b>`).join(', ')}${extra>0?` and ${extra} more`:''}</span><span class="tmore"><span class="tl">Show ${rest.length} more</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>
+ <div class="mwrap" id="${lid}" inert><ul class="minis">${rest.map((p,ix)=>{const h=href(p),m=meta(p),inner=`<span class="mthumb">${thumb(p)}</span><span class="mtxt"><b>${esc(p.title)}</b><small>${esc(p.summary)}</small></span>${m?`<span class="tag${statusCls(m)}">${esc(m)}</span>`:''}`;return `<li style="--i:${ix}">${h?`<a class="mini" href="${h}">${inner}</a>`:`<div class="mini">${inner}</div>`}</li>`}).join('')}</ul></div>`;
+ const b=el.querySelector('.teasecard'),ul=el.querySelector('.mwrap'),tl=b.querySelector('.tl');
+ b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);ul.classList.toggle('open',o);ul.inert=!o;tl.textContent=o?'Show fewer':`Show ${rest.length} more`});
 };
 const pf=document.getElementById('pfeat');
 if(pf){

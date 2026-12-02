@@ -611,3 +611,26 @@ a.mini:hover svg{color:var(--blue)}
 .hcol{grid-template-rows:auto auto}
 .hcol .photo{aspect-ratio:16/10;height:auto}
 .hvid{aspect-ratio:auto;height:100%}
+/* menu: news-ticker roll (up and down only), frame on hover, full gradient when clicked */
+.slot{transition:none;text-align:left}
+.reel{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.top>ul>li>a.nl,.top>ul>li>a.nl[aria-current=page]{background:transparent;border:2px solid transparent;box-shadow:none;color:#fff!important}
+.top>ul>li>a.nl:hover,.top>ul>li>a.nl:focus-visible{background:linear-gradient(rgb(20 50 100/.35),rgb(20 50 100/.35)) padding-box,var(--glow) border-box;border-color:transparent;color:#fff!important;box-shadow:none}
+.top .dd.open>a.nl,.top>ul>li>a.nl:active{background:var(--glow) padding-box,var(--glow) border-box;color:#fff!important;box-shadow:0 8px 24px rgb(142 92 240/.4)}
+.top>ul>li>a.nl[aria-current=page]:not(:hover){background:linear-gradient(rgb(255 255 255/.1),rgb(255 255 255/.1)) padding-box,linear-gradient(rgb(255 255 255/.45),rgb(255 255 255/.45)) border-box}
+/* small cards wipe open */
+.mwrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+.mwrap>.minis{overflow:hidden;min-height:0;margin-top:0;padding-top:0;transition:padding-top .55s}
+.mwrap.open{grid-template-rows:1fr}
+.mwrap.open>.minis{padding-top:14px}
+.minis li{opacity:0;transform:translateY(-10px);transition:opacity .3s ease,transform .35s ease}
+.mwrap.open .minis li{opacity:1;transform:none;transition-delay:calc(var(--i) * 35ms + 120ms)}
+.mini{margin:2px}
+@media (prefers-reduced-motion:reduce){.mwrap,.minis li,.reel{transition:none}}
+/* intro photos: two thirds wide, under the text column */
+.hshots{width:calc((100% - 18px) * 2 / 3);margin-left:auto}
+@media(max-width:860px){.hshots{width:100%}}
+.top>ul>li>a.nl:hover,.top>ul>li>a.nl:focus-visible{background:linear-gradient(#1d4a86,#1d4a86) padding-box,var(--glow) border-box}
+.top .dd.open>a.nl{background:var(--glow) padding-box,var(--glow) border-box}
+.slot{text-align:right}
+.reel>span{margin-left:auto}
