@@ -833,3 +833,4 @@ main>section.band+section.band::before,.pf>section.band+section.band::before{dis
 /* tools: masonry so short groups don't leave gaps */
 .tools{display:block!important;columns:3;column-gap:18px}.tools .tg{break-inside:avoid;margin:0 0 28px;display:inline-block;width:100%}
 @media(max-width:860px){.tools{columns:2}}@media(max-width:560px){.tools{columns:1}}
+.cvacc details .in,.cvacc details .in p,.cvacc details .in li,.cvacc details .in .cvl{max-width:none!important}
