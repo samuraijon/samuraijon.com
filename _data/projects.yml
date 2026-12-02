@@ -42,6 +42,7 @@
   - images/old/research-18.jpg
   - images/old/research-19.jpg
   - images/old/research-20.jpg
+  - images/old/research-03.jpg
   body: <p>During my postdoc at TU Delft, I led a project developing instrumented hip implants that give surgeons real-time information on tissue stability and balancing, using optical, electromagnetic and inertial sensors driven by Arduino.</p><p>This modular version uses Hall effect and motion sensors on a custom PCB, with polymer features as the deformable material and spacers to adjust head offset. It can be autoclaved, and the work, supported by Johnson & Johnson, led to priority patent filings and funding to launch a startup. Preclinical trials ran with SINTEF in Norway and CCMIJU in Spain.</p>
 - id: nanopatch-applicator
   title: Universal Nanopatch applicator
@@ -59,6 +60,9 @@
   - images/old/3d-modelling-10.jpg
   - images/old/3d-modelling-11.jpg
   - images/old/3d-modelling-12.jpg
+  - images/old/research-11.jpg
+  - images/old/research-12.jpg
+  - images/old/research-09.jpg
   body: <p>The Nanopatch is a microneedle research device that delivers therapeutics into the upper skin layers and can extract biomarkers from the skin. I designed this applicator for my PhD, with help from Neil to make sure it could be made in the workshop.</p><p>A thread on the square inner tube lets you adjust spring compression, and so application energy, by twisting the outer barrel. It accepts different patch sizes through a replaceable receptacle, and the 3D-printed parts are sealed in epoxy so the whole device can be disassembled and sterilised in alcohol.</p>
 - id: out-front-mount
   title: 3D-printed bike parts
@@ -135,8 +139,11 @@
   category: Hardware
   status: Ongoing
   summary: Solid Edge models, FEA and CFD checks, and prototypes built to test an idea fast.
-  image: ''
-  images: []
+  image: images/old/3d-modelling-00.jpg
+  images:
+  - images/old/3d-modelling-00.jpg
+  - images/old/portfolio-09.jpg
+  - images/old/portfolio-10.jpg
   body: ''
 - id: diy-testing
   title: DIY and test rigs
@@ -162,8 +169,10 @@
   category: Software & AI
   status: Planned
   summary: Upload a dataset, explore it with interactive graphs and export a statistical report.
-  image: ''
-  images: []
+  image: images/old/research-07.jpg
+  images:
+  - images/old/research-07.jpg
+  - images/old/research-06.jpg
   body: ''
 - id: holiday-planner
   title: Cycling holiday planner
