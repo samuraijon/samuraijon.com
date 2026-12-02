@@ -5,7 +5,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const img=(src,alt='')=>`<img src="${esc(String(src).replace(/^\//,''))}" alt="${esc(alt)}" loading="lazy">`;
 const links=(D.navigation||[]).map(l=>[l.url,esc(l.label),l.key,(l.children||[]).length?l.children.map(x=>[x.url,esc(x.label)]):null]);
 const nav=document.getElementById('nav');
-if(nav){nav.innerHTML=`<a class="logo" href="index.html">Dr Jonathan <span>Wei</span></a><ul>${links.map(l=>`<li${l[3]?' class="dd"':''}><a href="${l[0]}"${(l[2]===page||(l[2]==='portfolio'&&['professional','projects','creative','adventures'].includes(page)))?' aria-current="page"':''}>${l[1]}</a>${l[3]?`<ul class="sub">${l[3].map(x=>`<li><a href="${x[0]}">${x[1]}</a></li>`).join('')}</ul>`:''}</li>`).join('')}</ul>`;}
+if(nav){nav.innerHTML=`<a class="logo" href="index.html">Dr Jonathan <span>Wei</span></a><ul>${links.map(l=>`<li${l[3]?' class="dd"':''}><a href="${l[0]}"${(l[2]===page||(l[2]==='portfolio'&&['projects','collection','startup','creative','services'].includes(page)))?' aria-current="page"':''}>${l[1]}</a>${l[3]?`<ul class="sub">${l[3].map(x=>`<li><a href="${x[0]}">${x[1]}</a></li>`).join('')}</ul>`:''}</li>`).join('')}</ul>`;}
 const foot=document.getElementById('foot');
 const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 /* sticky menu: solid background once the page scrolls */
@@ -58,32 +58,132 @@ if(pxEls.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  addEventListener('resize',upd);upd();
 }
 
-/* projects and creative media */
-const projects=(D.projects||[]).map(p=>({id:p.id,t:esc(p.title),c:p.category,s:p.status,d:esc(p.summary),img:p.image}));
-const creative=(D.creative||[]).map(p=>({id:p.id,t:esc(p.title),c:'Creative',sc:p.illustration||'day,31',d:esc(p.summary),img:p.image}));
+/* pictures: an uploaded photo, or the illustration until then */
+const pic=(sc,src,alt='')=>{if(src)return img(src,alt);const [v,sd,rd]=String(sc||'day,31').split(',');return rd==='bp'?blueprint(sd):scene(v||'day',+sd||7,rd!=='0')};
 const statusCls=s=>/In development|Active/.test(s)?' live':s==='Planned'?' plan':'';
-const pEl=document.getElementById('plist'),fEl=document.getElementById('filters');
-if(pEl&&fEl){
- const cats=["All","Hardware","Software & AI"];let cur="All";
- const render=()=>{pEl.innerHTML=projects.filter(p=>cur==="All"||p.c===cur).map(p=>`<a class="p" href="project.html#${p.id}"><div class="art">${p.img?img(p.img):blueprint(p.c==="Hardware"?"Engineering":"Software")}</div><div class="body"><div class="meta"><span class="k">${p.c}</span><span class="tag${statusCls(p.s)}">${p.s}</span></div><h3>${p.t}</h3><p>${p.d}</p></div></a>`).join('');fEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur))};
- fEl.innerHTML=cats.map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
- fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;render()}});
- render();
+const projects=D.projects||[],interests=D.interests||[],cols=D.collections||[];
+const bpOf=p=>p.category==='Hardware'?'x,Engineering,bp':'x,Software,bp';
+const pCard=p=>`<a class="p" href="project.html#${esc(p.id)}"><div class="art">${pic(bpOf(p),p.image,p.title)}</div><div class="body"><div class="meta"><span class="k">${esc(p.category)}</span><span class="tag${statusCls(p.status)}">${esc(p.status)}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div></a>`;
+const iCard=p=>`<a class="p" href="project.html#${esc(p.id)}"><div class="art">${pic(p.illustration,p.image,p.title)}</div><div class="body"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div></a>`;
+const langsHtml=()=>(D.languages||[]).map(l=>`<div class="lang"><span>${esc(l.language)}</span><div class="bar"><i style="width:${+l.percent||0}%"></i></div><span class="lvl">${esc(l.level)}</span></div>`).join('');
+const crossHtml=()=>(D.crossings||[]).map(c=>`<li>${esc(c.place)}<small>${esc(c.note)}</small></li>`).join('');
+
+/* homepage: six highlights per section, then a teaser line that opens the full list */
+const more=(el,rest,href,meta)=>{
+ if(!el||!rest.length)return;
+ const lid=el.id+'-list',shown=rest.slice(0,3),extra=rest.length-shown.length;
+ const nm=p=>href(p)?`<a href="${href(p)}">${esc(p.title)}</a>`:esc(p.title);
+ const names=shown.length>1?shown.slice(0,-1).map(nm).join(', ')+(extra>0?', ':' and ')+nm(shown[shown.length-1]):nm(shown[0]);
+ el.innerHTML=`<p class="teaser"><span class="tn">Also: ${names}</span>${extra>0?` <button type="button" class="tbtn" aria-expanded="false" aria-controls="${lid}">and ${extra} more</button>`:''}</p>`+
+  (extra>0?`<ul class="mlist" id="${lid}" hidden>${rest.map(p=>{const h=href(p),m=meta(p),inner=`<b>${esc(p.title)}</b><span>${esc(p.summary)}</span>${m?`<span class="tag${statusCls(m)}">${esc(m)}</span>`:'<span></span>'}`;return `<li>${h?`<a href="${h}">${inner}</a>`:`<div>${inner}</div>`}</li>`}).join('')}</ul>`:'');
+ const b=el.querySelector('.tbtn');if(!b)return;
+ const ul=el.querySelector('.mlist'),tn=el.querySelector('.tn');
+ b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);ul.hidden=!o;tn.hidden=o;b.textContent=o?'Show fewer':`and ${extra} more`;if(!o)el.scrollIntoView({block:'nearest'})});
+};
+const pf=document.getElementById('pfeat');
+if(pf){
+ const feat=projects.filter(p=>p.featured).slice(0,6),rest=projects.filter(p=>!feat.includes(p));
+ pf.innerHTML=feat.map(pCard).join('');
+ more(document.getElementById('pmore'),rest,p=>`project.html#${esc(p.id)}`,p=>p.status);
 }
-const cEl2=document.getElementById('clist');
-if(cEl2){cEl2.innerHTML=creative.map(p=>{const [v,sd,rd]=p.sc.split(',');return `<a class="p" href="project.html#${p.id}"><div class="art">${p.img?img(p.img):rd==='bp'?blueprint(sd):scene(v,+sd,rd!=='0')}</div><div class="body"><h3>${p.t}</h3><p>${p.d}</p></div></a>`}).join('');}
+const ifeat=document.getElementById('ifeat');
+if(ifeat){
+ const feat=interests.filter(p=>p.featured).slice(0,6),rest=interests.filter(p=>!feat.includes(p));
+ ifeat.innerHTML=feat.map(iCard).join('');
+ more(document.getElementById('imore'),rest,p=>p.body?`project.html#${esc(p.id)}`:'',()=>'');
+}
+const cb=document.getElementById('cbento');
+if(cb){cb.innerHTML=cols.map((c,i)=>{const n=(c.items||[]).length;return `<a class="tile${i===0?' big':''}" href="${esc(c.link||'collection.html#'+c.id)}"><div class="scene">${pic(c.illustration,c.image,c.title)}</div><div class="cap">${n?`<span class="count">${n} ${esc(c.unit)}</span>`:''}<h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`}).join('');}
+
+/* portfolio jump bar: sits under the menu and follows the section you're in */
+const jump=document.getElementById('jump');
+if(jump){
+ const setH=()=>document.documentElement.style.setProperty('--navh',(topbar?topbar.offsetHeight:64)+'px');setH();addEventListener('resize',setH);
+ const ls=[...jump.querySelectorAll('a')],secs=ls.map(a=>document.querySelector(a.getAttribute('href')));
+ const spy=()=>{const y=(topbar?topbar.offsetHeight:64)+jump.offsetHeight+40;let on=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)on=i});ls.forEach((a,i)=>i===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));jump.classList.toggle('stuck',jump.getBoundingClientRect().top<=(topbar?topbar.offsetHeight:64)+1)};
+ addEventListener('scroll',spy,{passive:true});spy();
+}
+
+/* collection gallery with a viewer that opens over the page */
+const gal=document.getElementById('gal');
+if(gal){
+ const lb=document.getElementById('lb'),stage=document.getElementById('lbstage'),cap=document.getElementById('lbcap'),fEl=document.getElementById('gfilters');
+ const ratio={portrait:'4/5',landscape:'3/2',video:'16/9'};
+ let col,list=[],cur='All',idx=0,sub=0;
+ const ar=it=>it.ratio||(it.vertical?'9/16':ratio[col.shape]||'3/2');
+ const isVid=it=>!!it.video||col.id==='videos';
+ const yt=u=>{const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
+ const render=()=>{
+  list=(col.items||[]).filter(it=>cur==='All'||it.category===cur);
+  gal.innerHTML=list.map((it,i)=>`<button type="button" class="gi" data-i="${i}"><span class="gimg" style="aspect-ratio:${ar(it)}">${pic(it.scene,(it.images||[])[0],it.title)}${isVid(it)?'<span class="play" aria-hidden="true"></span>':''}${(it.images||[]).length>1?`<span class="gn">${it.images.length} photos</span>`:''}</span><span class="gt">${esc(it.title)}</span>${it.category?`<span class="gc">${esc(it.category)}</span>`:''}</button>`).join('');
+  if(fEl)fEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
+ };
+ const load=()=>{
+  col=cols.find(c=>c.id===location.hash.slice(1)&&!c.link)||cols.find(c=>!c.link);if(!col)return;
+  const t=document.getElementById('dtitle'),l=document.getElementById('dlead');
+  if(t)t.textContent=col.title;if(l)l.textContent=col.summary;document.title=col.title+' | Dr Jonathan Wei';
+  const hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=pic(col.illustration,col.image);
+  const gi=document.getElementById('gintro');if(gi){gi.textContent=col.intro||'';gi.hidden=!col.intro}
+  const fs=col.filters||[];cur='All';
+  fEl.innerHTML=fs.length?['All',...fs].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'';fEl.hidden=!fs.length;
+  render();
+  const ph=(col.items||[]).some(it=>!(it.images||[]).length&&!it.video);
+  document.getElementById('gnote').textContent=ph?'Sample entries until your photos and videos go in.':'';
+  const o=document.getElementById('others');
+  if(o)o.innerHTML=cols.filter(c=>c!==col).map(c=>`<a class="p" href="${esc(c.link||'collection.html#'+c.id)}"><div class="art">${pic(c.illustration,c.image,c.title)}</div><div class="body"><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`).join('');
+  scrollTo(0,0);
+ };
+ fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;render()}});
+ const show=()=>{
+  const it=list[idx],imgs=it.images||[],id=yt(it.video);
+  stage.style.setProperty('--ar',ar(it));
+  const m=id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(it.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+   :/\.(mp4|webm|mov)(\?|$)/i.test(it.video||'')?`<video src="${esc(it.video.replace(/^\//,''))}" controls autoplay playsinline></video>`
+   :imgs.length?img(imgs[sub],it.title)
+   :`${pic(it.scene)}${it.video?`<a class="lbph btn ghost" href="${esc(it.video)}" target="_blank" rel="noopener">Watch it</a>`:isVid(it)?'<span class="lbph">Video goes here</span>':''}`;
+  stage.innerHTML=`<div class="lbm">${m}</div>`;
+  cap.innerHTML=`<div><h3>${esc(it.title)}</h3>${it.caption?`<p>${esc(it.caption)}</p>`:''}${imgs.length>1?`<div class="lbthumbs">${imgs.map((s,j)=>`<button type="button" data-j="${j}" aria-label="Photo ${j+1}"${j===sub?' aria-current="true"':''}>${img(s)}</button>`).join('')}</div>`:''}${(it.story_url||(it.body&&it.id))?`<a class="btn main" href="${esc(it.story_url||'project.html#'+it.id)}">Read the full story</a>`:''}</div><span class="lbn">${idx+1} / ${list.length}</span>`;
+ };
+ const go=d=>{idx=(idx+d+list.length)%list.length;sub=0;show()};
+ gal.addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;idx=+b.dataset.i;sub=0;show();lb.showModal()});
+ document.getElementById('lbprev').onclick=()=>go(-1);
+ document.getElementById('lbnext').onclick=()=>go(1);
+ document.getElementById('lbclose').onclick=()=>lb.close();
+ cap.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){sub=+b.dataset.j;show()}});
+ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+ lb.addEventListener('close',()=>{stage.innerHTML=''});
+ let tx=null;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+ lb.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(dx<0?1:-1);tx=null});
+ addEventListener('hashchange',load);load();
+}
+
+/* project, interest and kit pages */
 const dEl=document.getElementById('detail');
 if(dEl){
+ const kitsOf=()=>cols.flatMap(c=>(c.items||[]).filter(x=>x.id&&x.body).map(x=>({...x,summary:x.caption,kind:'k',col:c})));
  const show=()=>{
-  const id=location.hash.slice(1),all=projects.concat(creative),p=all.find(x=>x.id===id)||all[0];
-  const tmp=document.createElement('textarea');tmp.innerHTML=p.t;document.getElementById('dtitle').textContent=tmp.value;document.title=tmp.value+' | Dr Jonathan Wei';
-  tmp.innerHTML=p.d;document.getElementById('dlead').textContent=tmp.value;
-  const body=BODIES[p.id];
-  const back=p.c==="Creative"?'<a href="creative.html">All creative media</a>':'<a href="projects.html">All projects and experiments</a>';
-  dEl.innerHTML=`<div><div class="meta" style="justify-content:flex-start;gap:12px;margin-bottom:16px"><span class="k">${p.c}</span>${p.s?`<span class="tag${statusCls(p.s)}">${p.s}</span>`:''}</div><h2>Overview</h2>${body?`<div class="prose" style="margin-top:14px">${body}</div>`:`<p style="margin-top:14px">${p.d} The full write-up, photos and video go here.</p><details open><summary>Development log</summary><div class="in"><p class="note">Sample entries until the real log is written.</p><ul class="ticks"><li>First idea and sketches</li><li>Prototype one and what broke</li><li>Current version and next steps</li></ul></div></details>`}<p style="margin-top:20px">${back}</p></div><div class="photo">${p.img?img(p.img,p.t):p.c==="Creative"?scene("day",31):blueprint(p.c==="Hardware"?"Engineering":"Software")}</div>`;
+  const all=projects.map(p=>({...p,kind:'p'})).concat(interests.map(p=>({...p,kind:'i'})),kitsOf());
+  const p=all.find(x=>x.id===location.hash.slice(1))||all[0],isI=p.kind==='i',isK=p.kind==='k';
+  const imgs=(p.images||[]).filter(Boolean),cover=p.image||imgs[0]||'';
+  document.getElementById('dtitle').textContent=p.title;document.title=p.title+' | Dr Jonathan Wei';
+  document.getElementById('dlead').textContent=p.summary||'';
+  const sc=isI?p.illustration:isK?'x,Creative,bp':bpOf(p),hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=pic(sc,cover);
+  const body=BODIES[p.id]||p.body;
+  const extra=p.id==='tripoints'?`<ul class="cross">${crossHtml()}</ul>`:p.id==='wanderlust'?'<div class="mapbox" style="margin-top:20px">Interactive map of rides, countries and flights</div>':p.id==='languages'?`<div class="langs" style="margin-top:20px">${langsHtml()}</div>`:'';
+  const back=isI?'<a href="index.html#interests">Back to interests and adventures</a>':isK?`<a href="collection.html#${esc(p.col.id)}">Back to ${esc(p.col.title.toLowerCase())}</a>`:'<a href="index.html#projects">Back to projects and experiments</a>';
+  const meta=isI?((p.stats||[]).length?`<div class="stats">${p.stats.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''):isK?`<div class="stats"><span>${esc(p.category)}</span></div>`:`<div class="meta" style="justify-content:flex-start;gap:12px;margin-bottom:16px"><span class="k">${esc(p.category)}</span><span class="tag${statusCls(p.status)}">${esc(p.status)}</span></div>`;
+  const text=body?`<div class="prose" style="margin-top:14px">${body}</div>`:isI||isK?`<p style="margin-top:14px">${esc(p.summary)}</p>`:`<p style="margin-top:14px">${esc(p.summary)} The full write-up, photos and video go here.</p>`;
+  const links=(p.links||[]).length?`<ul class="ticks">${p.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>`:'';
+  const gal=imgs.length>1?`<div class="dgal">${imgs.map((x,k)=>`<a href="${esc(x.replace(/^\//,''))}" target="_blank" rel="noopener" aria-label="Open photo ${k+1} of ${imgs.length}">${img(x)}</a>`).join('')}</div>`:'';
+  dEl.innerHTML=`<div>${meta}<h2>${isI?'The story':isK?'The design':'Overview'}</h2>${text}${links}${extra}<p style="margin-top:20px">${back}</p></div><div class="photo">${pic(sc,cover,p.title)}</div>`;
+  const g=document.getElementById('dgal');if(g)g.innerHTML=gal?`<h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">Photos</h2>${gal}`:'';if(g)g.hidden=!gal;
+  scrollTo(0,0);
  };
  addEventListener('hashchange',show);show();
 }
+const cvb=document.getElementById('cvbtn');
+if(cvb&&CFG.cv_pdf){cvb.href=CFG.cv_pdf.replace(/^\//,'');cvb.textContent='Download CV';cvb.setAttribute('download','')}
 
 /* about */
 const tlEl=document.getElementById('tl');
