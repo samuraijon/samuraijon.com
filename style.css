@@ -752,3 +752,5 @@ details[open]::details-content{height:auto}
 .btn:active,.tmore:active,.icons a:active,.top>ul>li>a.nl:active,.top .dd.open>a.nl,.teasecard[aria-expanded=true] .tmore,.top .sub a:active{background:var(--glow)!important;border-color:transparent!important;color:#fff!important}
 .btn:active::after,.top .dd.open>a.nl::after,.teasecard[aria-expanded=true] .tmore::after{opacity:0}
 .top .reel{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.p,.tile,.bento .tile,.mini,.teasecard,.gimg,.dgal button,.photo,.cvbox,.lg,.tools .logos img,.aboutp .photo,.top .sub{border-width:2px!important}
+.mini .mthumb,.teasecard .mthumb,.tthumbs .mthumb{border-radius:calc(var(--r) - var(--pad) - 2px)!important}
