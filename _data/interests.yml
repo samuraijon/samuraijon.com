@@ -1,5 +1,5 @@
 - id: racing
-  title: I like to ride my bicycle
+  title: Racing and club riding
   featured: true
   summary: From an old blue Giant to A grade crits with UQCC, and now WTOS Delft and RWC Ahoy.
   stats:
@@ -12,7 +12,7 @@
 
     <p>I started riding to get to uni after seeing a friend''s road bike. My first was an old blue Giant TCR, which I hid at uni for a few days before explaining it at home. It was stolen from a broken carport gate a few months later, but by then I''d caught the bug: a Specialized Allez, then UQCC, racing from C grade up to A grade, and a Venge and an Izalco along the way.</p>
 
-    '
+    <p>Today I''m proud to ride for WTOS Delft (I joined on my first day at TU Delft and went to training that evening) and RWC Ahoy. I''m also a Canyon and Specialized brand ambassador. My bikes: two Canyon Aeroads, a Lux MTB and, of course, a stadsfiets or two.</p>'
   images:
   - images/old/cycling-00.jpg
   - images/old/cycling-01.jpg
@@ -41,21 +41,21 @@
   - images/old/cycling-33.jpg
   - images/old/cycling-34.jpg
   - images/old/cycling-35.jpg
-- id: alpe-dhuez
-  title: Alpe d'Huez, eight years apart
+  logos:
+  - images/old/cycling-36.png
+  - images/old/cycling-37.png
+  - images/old/cycling-38.png
+  - images/old/cycling-39.png
+- id: europe
+  title: Cycling across Europe
   featured: true
-  summary: My first trip to Europe ended at the foot of the Alpe. Eight years later I went back to ride it again.
+  summary: Alpe d'Huez eight years apart, the great cols, and every border crossing and tripoint I can find.
   stats:
-  - '2016'
-  - '2024'
-  - 21 hairpins
+  - Alpe d'Huez 2016 and 2024
+  - 5 tripoints
+  - 10 border crossings
   illustration: day,31
   image: images/old/cycling-16.jpg
-  body: '<p>My first trip to Europe in 2016 ended at the foot of the Alpe with a bike I''d flown over from Brisbane. In the third year of my PhD I presented at the European Society of Biomechanics in Lyon and brought my bike along. With tips from friends at UQCC I managed to see the Tour de France, then rode the climbs I''d only watched on TV.</p>
-
-    <p>In 2024 I went back to ride it again. The Strava route and photo gallery go here.</p>
-
-    '
   images:
   - images/old/cycling-15.jpg
   - images/old/cycling-16.jpg
@@ -63,19 +63,15 @@
   - images/old/cycling-10.jpg
   - images/old/cycling-11.jpg
   - images/old/cycling-12.jpg
-- id: tripoints
-  title: Tripoints and border crossings
-  featured: true
-  summary: Standing in three countries at once still feels like magic. I've been collecting them by bike.
-  stats:
-  - 5 tripoints
-  - 10 border crossings
-  illustration: dawn,61
-  image: images/old/wanderlust-12.jpg
-  body: '<p>Standing in three countries at once still feels like magic to someone who grew up far from Europe. I''ve been collecting them by bike.</p>
-
-    '
-  images:
+  - images/old/cycling-13.jpg
+  - images/old/cycling-14.jpg
+  - images/old/cycling-18.jpg
+  - images/old/cycling-19.jpg
+  - images/old/cycling-20.jpg
+  - images/old/cycling-21.jpg
+  - images/old/cycling-22.jpg
+  - images/old/cycling-23.jpg
+  - images/old/cycling-24.jpg
   - images/old/wanderlust-12.jpg
   - images/old/wanderlust-13.jpg
   - images/old/wanderlust-14.jpg
@@ -91,23 +87,27 @@
   - images/old/wanderlust-09.jpg
   - images/old/wanderlust-10.jpg
   - images/old/wanderlust-11.jpg
-- id: wanderlust
-  title: Wanderlust
-  featured: true
-  summary: Every coloured-in country, every ride and every flight path is a memory.
-  stats: []
-  illustration: dawn,23
-  image: images/old/wanderlust-19.jpg
-  body: '<p>Growing up in Taiwan, South Africa and Australia gave me a love for travel that never left. Every coloured-in country, every ride and every flight path is a memory. The interactive maps from my old site come back here, linked to Strava.</p>
+  body: '<p>My first trip to Europe in 2016 ended at the foot of the Alpe with a bike I''d flown over from Brisbane. In the third year of my PhD I presented at the European Society of Biomechanics in Lyon and brought my bike along. With tips from friends at UQCC I managed to see the Tour de France, then rode the climbs I''d only watched on TV.</p>
 
-    '
+    <p>In 2024 I went back to ride it again. The Strava route and photo gallery go here.</p>
+
+    <p>There''s something incredible about crossing borders by bike. For someone who didn''t grow up in Europe, standing in three countries at once still feels like magic, and sometimes my rides are simply to cross a border for a few photos. I believe the Schengen Area is one of Europe''s greatest achievements.</p>'
+- id: australia
+  title: Riding in Australia
+  featured: true
+  summary: 'Brisbane is where it all started: UQCC, Mt Coot-tha and the Sizzling Summer Series crits.'
+  stats:
+  - UQCC
+  - Brisbane
+  illustration: day,47
+  image: images/old/cycling-26.jpg
   images:
-  - images/old/wanderlust-17.jpg
-  - images/old/wanderlust-18.jpg
-  - images/old/wanderlust-19.jpg
-  - images/old/wanderlust-20.jpg
-  - images/old/wanderlust-00.jpg
-  - images/old/wanderlust-01.jpg
+  - images/old/cycling-06.jpg
+  - images/old/cycling-26.jpg
+  - images/old/kit-design-00.jpg
+  - images/old/3d-modelling-02.jpg
+  - images/old/cycling-03.jpg
+  body: <p>I started cycling in Brisbane, riding to uni before joining the University of Queensland Cycling Club and working my way up from C grade to A grade. I still join UQCC's morning training whenever I'm back in Australia, gathering at the bike racks I designed.</p>
 - id: cats
   title: Cats I've met on the road
   featured: true
@@ -173,7 +173,7 @@
   body: <p>A great coffee stop is a must on any bike ride, whether that’s a piccolo in Australia, a cortado in Spain, a noisette in France, a pingo in Portugal or an espresso macchiato in Italy.</p>
 - id: languages
   title: Languages
-  featured: false
+  featured: true
   summary: English, Mandarin, Dutch, French, and Spanish for fun. Languages are how I get to know the places I ride through.
   stats: []
   illustration: day,57,0
@@ -187,22 +187,6 @@
   - images/old/languages-01.jpg
   - images/old/languages-02.jpg
   - images/old/languages-03.jpg
-- id: drone-flying
-  title: Drone flying
-  featured: false
-  summary: Certified EU A1/A3 open category pilot, filming rides and mountain roads from above.
-  stats: []
-  illustration: dawn,44,0
-  image: images/old/behind-the-lens-02.jpg
-  body: '<p>I''m a certified EU A1/A3 open category drone pilot, and I love filming rides and mountain roads from above. The aerial shots live in my <a href="collection.html#photography">photography</a>.</p>
-
-    '
-  images:
-  - images/old/behind-the-lens-02.jpg
-  - images/old/behind-the-lens-03.jpg
-  - images/old/behind-the-lens-04.jpg
-  - images/old/behind-the-lens-05.jpg
-  - images/old/behind-the-lens-06.jpg
 - id: bananas
   title: I travel for bananas
   featured: false
@@ -278,3 +262,36 @@
   images:
   - images/old/other-interests-64.jpg
   body: <p>I play the guitar and piano. I learnt the piano from YouTube and the guitar back at uni.</p>
+- id: drone-flying
+  title: Drone flying
+  featured: false
+  summary: Certified EU A1/A3 open category pilot, filming rides and mountain roads from above.
+  stats: []
+  illustration: dawn,44,0
+  image: images/old/behind-the-lens-02.jpg
+  body: '<p>I''m a certified EU A1/A3 open category drone pilot, and I love filming rides and mountain roads from above. The aerial shots live in my <a href="collection.html#photography">photography</a>.</p>
+
+    '
+  images:
+  - images/old/behind-the-lens-02.jpg
+  - images/old/behind-the-lens-03.jpg
+  - images/old/behind-the-lens-04.jpg
+  - images/old/behind-the-lens-05.jpg
+  - images/old/behind-the-lens-06.jpg
+- id: wanderlust
+  title: Wanderlust
+  featured: false
+  summary: Every coloured-in country, every ride and every flight path is a memory.
+  stats: []
+  illustration: dawn,23
+  image: images/old/wanderlust-19.jpg
+  body: '<p>Growing up in Taiwan, South Africa and Australia gave me a love for travel that never left. Every coloured-in country, every ride and every flight path is a memory. The interactive maps from my old site come back here, linked to Strava.</p>
+
+    '
+  images:
+  - images/old/wanderlust-17.jpg
+  - images/old/wanderlust-18.jpg
+  - images/old/wanderlust-19.jpg
+  - images/old/wanderlust-20.jpg
+  - images/old/wanderlust-00.jpg
+  - images/old/wanderlust-01.jpg

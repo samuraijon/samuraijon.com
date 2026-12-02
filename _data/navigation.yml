@@ -1,7 +1,18 @@
 - url: index.html#portfolio
   label: Portfolio
   key: portfolio
-  children: []
+  slot: true
+  children:
+  - url: index.html#projects
+    label: Projects & experiments
+  - url: index.html#creative
+    label: Creative media
+  - url: index.html#interests
+    label: Personal interests & adventures
+  - url: index.html#startup
+    label: Startup
+  - url: index.html#services
+    label: Services
 - url: about.html
   label: About
   key: about

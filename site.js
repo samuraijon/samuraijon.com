@@ -5,7 +5,24 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const img=(src,alt='')=>`<img src="${esc(String(src).replace(/^\//,''))}" alt="${esc(alt)}" loading="lazy">`;
 const links=(D.navigation||[]).map(l=>[l.url,esc(l.label),l.key,(l.children||[]).length?l.children.map(x=>[x.url,esc(x.label)]):null]);
 const nav=document.getElementById('nav');
-if(nav){nav.innerHTML=`<a class="logo" href="index.html">Dr Jonathan <span>Wei</span></a><ul>${links.map(l=>`<li${l[3]?' class="dd"':''}><a href="${l[0]}"${(l[2]===page||(l[2]==='portfolio'&&['projects','collection','startup','creative','services'].includes(page)))?' aria-current="page"':''}>${l[1]}</a>${l[3]?`<ul class="sub">${l[3].map(x=>`<li><a href="${x[0]}">${x[1]}</a></li>`).join('')}</ul>`:''}</li>`).join('')}</ul>`;}
+if(nav){nav.innerHTML=`<a class="logo" href="index.html">Dr Jonathan <span>Wei</span></a><ul>${(D.navigation||[]).map(l=>{const kids=l.children||[];const cur=(l.key===page||(l.key==='portfolio'&&['projects','collection','startup','creative','services'].includes(page)))?' aria-current="page"':'';
+ const label=l.slot&&kids.length?`<span class="slot"><span class="reel"><span>${esc(l.label)}</span>${kids.map(k=>`<span>${esc(k.label)}</span>`).join('')}</span></span>`:esc(l.label);
+ return `<li${kids.length?' class="dd"':''}><a class="nl" href="${esc(l.url)}"${cur}${kids.length?' aria-haspopup="true" aria-expanded="false"':''}>${label}${kids.length?'<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>':''}</a>${kids.length?`<ul class="sub">${kids.map(k=>`<li><a href="${esc(page==='home'?k.url.replace('index.html',''):k.url)}">${esc(k.label)}</a></li>`).join('')}</ul>`:''}</li>`}).join('')}</ul>`;
+ const dd=nav.querySelector('.dd'),dl=dd&&dd.querySelector('.nl');
+ if(dd){const close=()=>{dd.classList.remove('open');dl.setAttribute('aria-expanded','false')};
+  dl.addEventListener('click',e=>{if(page==='home'||matchMedia('(hover:none)').matches){e.preventDefault();const o=!dd.classList.contains('open');dd.classList.toggle('open',o);dl.setAttribute('aria-expanded',o)}});
+  dd.querySelectorAll('.sub a').forEach(a=>a.addEventListener('click',close));
+  addEventListener('scroll',()=>{if(dd.classList.contains('open'))close()},{passive:true});
+  document.addEventListener('click',e=>{if(!dd.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
+ /* the Portfolio label rolls to the section you're reading, like a fruit machine */
+ const reel=nav.querySelector('.reel');
+ if(reel&&page==='home'){const ids=['projects','creative','interests','startup','services'].map(i=>document.getElementById(i));const spans=[...reel.children];const slot=reel.parentElement;let last=-1;
+  const set=k=>{if(k===last)return;last=k;reel.style.transform=`translateY(${-k*100/spans.length}%)`;slot.style.width=spans[k].offsetWidth+'px';reel.classList.add('spin');setTimeout(()=>reel.classList.remove('spin'),500)};
+  const spy=()=>{const y=(nav.offsetHeight||64)+60;let k=0;ids.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y&&s.getBoundingClientRect().bottom>y)k=i+1});set(k)};
+  addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>{last=-1;spy()});requestAnimationFrame(spy);}
+ else if(reel){reel.parentElement.style.width=reel.children[0].offsetWidth+'px'}
+}
 const foot=document.getElementById('foot');
 const yr=document.getElementById('yr');if(yr)yr.textContent=new Date().getFullYear();
 /* sticky menu: solid background once the page scrolls */
@@ -68,17 +85,10 @@ const iCard=p=>`<a class="p" href="project.html#${esc(p.id)}"><div class="art">$
 const langsHtml=()=>(D.languages||[]).map(l=>`<div class="lang"><span>${esc(l.language)}</span><div class="bar"><i style="width:${+l.percent||0}%"></i></div><span class="lvl">${esc(l.level)}</span></div>`).join('');
 const crossHtml=()=>(D.crossings||[]).map(c=>`<li>${esc(c.place)}<small>${esc(c.note)}</small></li>`).join('');
 
-/* homepage: six highlights per section, then a teaser line that opens the full list */
+/* homepage: six highlights per section, then every other item as a small one-line card */
 const more=(el,rest,href,meta)=>{
  if(!el||!rest.length)return;
- const lid=el.id+'-list',shown=rest.slice(0,3),extra=rest.length-shown.length;
- const nm=p=>href(p)?`<a href="${href(p)}">${esc(p.title)}</a>`:esc(p.title);
- const names=shown.length>1?shown.slice(0,-1).map(nm).join(', ')+(extra>0?', ':' and ')+nm(shown[shown.length-1]):nm(shown[0]);
- el.innerHTML=`<p class="teaser"><span class="tn">Also: ${names}</span>${extra>0?` <button type="button" class="tbtn" aria-expanded="false" aria-controls="${lid}">and ${extra} more</button>`:''}</p>`+
-  (extra>0?`<ul class="mlist" id="${lid}" hidden>${rest.map(p=>{const h=href(p),m=meta(p),inner=`<b>${esc(p.title)}</b><span>${esc(p.summary)}</span>${m?`<span class="tag${statusCls(m)}">${esc(m)}</span>`:'<span></span>'}`;return `<li>${h?`<a href="${h}">${inner}</a>`:`<div>${inner}</div>`}</li>`}).join('')}</ul>`:'');
- const b=el.querySelector('.tbtn');if(!b)return;
- const ul=el.querySelector('.mlist'),tn=el.querySelector('.tn');
- b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);ul.hidden=!o;tn.hidden=o;b.textContent=o?'Show fewer':`and ${extra} more`;if(!o)el.scrollIntoView({block:'nearest'})});
+ el.innerHTML=`<ul class="minis">${rest.map(p=>{const h=href(p),m=meta(p),inner=`<b>${esc(p.title)}</b>${m?`<span class="tag${statusCls(m)}">${esc(m)}</span>`:''}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5l3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;return `<li>${h?`<a class="mini" href="${h}" title="${esc(p.summary)}">${inner}</a>`:`<div class="mini">${inner}</div>`}</li>`}).join('')}</ul>`;
 };
 const pf=document.getElementById('pfeat');
 if(pf){
@@ -89,20 +99,11 @@ if(pf){
 const ifeat=document.getElementById('ifeat');
 if(ifeat){
  const feat=interests.filter(p=>p.featured).slice(0,6),rest=interests.filter(p=>!feat.includes(p));
- ifeat.innerHTML=feat.map(iCard).join('');
+ ifeat.innerHTML=feat.map((p,i)=>`<a class="tile${i===0?' big':''}" href="project.html#${esc(p.id)}"><div class="scene">${pic(p.illustration,p.image,p.title)}</div><div class="cap">${(p.stats||[]).length?`<span class="count">${esc(p.stats[0])}</span>`:''}<h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div></a>`).join('');
  more(document.getElementById('imore'),rest,p=>p.body?`project.html#${esc(p.id)}`:'',()=>'');
 }
 const cb=document.getElementById('cbento');
-if(cb){cb.innerHTML=cols.map((c,i)=>{const n=(c.items||[]).length;return `<a class="tile${i===0?' big':''}" href="${esc(c.link||'collection.html#'+c.id)}"><div class="scene">${pic(c.illustration,c.image,c.title)}</div><div class="cap">${n?`<span class="count">${n} ${esc(c.unit)}</span>`:''}<h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`}).join('');}
-
-/* portfolio jump bar: sits under the menu and follows the section you're in */
-const jump=document.getElementById('jump');
-if(jump){
- const setH=()=>document.documentElement.style.setProperty('--navh',(topbar?topbar.offsetHeight:64)+'px');setH();addEventListener('resize',setH);
- const ls=[...jump.querySelectorAll('a')],secs=ls.map(a=>document.querySelector(a.getAttribute('href')));
- const spy=()=>{const y=(topbar?topbar.offsetHeight:64)+jump.offsetHeight+40;let on=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=y)on=i});ls.forEach((a,i)=>i===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));jump.classList.toggle('stuck',jump.getBoundingClientRect().top<=(topbar?topbar.offsetHeight:64)+1)};
- addEventListener('scroll',spy,{passive:true});spy();
-}
+if(cb){cb.innerHTML=cols.map((c,i)=>{const n=c.unit?(c.items||[]).length:0;return `<a class="tile${i===0?' big':''}" href="${esc(c.link||'collection.html#'+c.id)}"><div class="scene">${pic(c.illustration,c.image,c.title)}</div><div class="cap">${n?`<span class="count">${n} ${esc(c.unit)}</span>`:''}<h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`}).join('');}
 
 /* collection gallery with a viewer that opens over the page */
 const gal=document.getElementById('gal');
@@ -123,7 +124,7 @@ if(gal){
   const t=document.getElementById('dtitle'),l=document.getElementById('dlead');
   if(t)t.textContent=col.title;if(l)l.textContent=col.summary;document.title=col.title+' | Dr Jonathan Wei';
   const hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=pic(col.illustration,col.image);
-  const gi=document.getElementById('gintro');if(gi){gi.textContent=col.intro||'';gi.hidden=!col.intro}
+  const gi=document.getElementById('gintro');if(gi){gi.innerHTML=esc(col.intro||'')+((col.logos||[]).length?`<span class="logos">${col.logos.map(x=>img(x,'')).join('')}</span>`:'');gi.hidden=!col.intro}
   const fs=col.filters||[];cur='All';
   fEl.innerHTML=fs.length?['All',...fs].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'';fEl.hidden=!fs.length;
   render();
@@ -142,7 +143,7 @@ if(gal){
    :imgs.length?img(imgs[sub],it.title)
    :`${pic(it.scene)}${it.video?`<a class="lbph btn ghost" href="${esc(it.video)}" target="_blank" rel="noopener">Watch it</a>`:isVid(it)?'<span class="lbph">Video goes here</span>':''}`;
   stage.innerHTML=`<div class="lbm">${m}</div>`;
-  cap.innerHTML=`<div><h3>${esc(it.title)}</h3>${it.caption?`<p>${esc(it.caption)}</p>`:''}${imgs.length>1?`<div class="lbthumbs">${imgs.map((s,j)=>`<button type="button" data-j="${j}" aria-label="Photo ${j+1}"${j===sub?' aria-current="true"':''}>${img(s)}</button>`).join('')}</div>`:''}${(it.story_url||(it.body&&it.id))?`<a class="btn main" href="${esc(it.story_url||'project.html#'+it.id)}">Read the full story</a>`:''}</div><span class="lbn">${idx+1} / ${list.length}</span>`;
+  cap.innerHTML=`<div><h3>${esc(it.title)}</h3>${it.caption?`<p>${esc(it.caption)}</p>`:''}${imgs.length>1?`<div class="lbthumbs">${imgs.map((s,j)=>`<button type="button" data-j="${j}" aria-label="Photo ${j+1}"${j===sub?' aria-current="true"':''}>${img(s)}</button>`).join('')}</div>`:''}${(it.links||[]).map(l=>`<a class="btn alt" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' ')}${(it.story_url||(it.body&&it.id))?`<a class="btn main" href="${esc(it.story_url||'project.html#'+it.id)}">Read the full story</a>`:''}</div><span class="lbn">${idx+1} / ${list.length}</span>`;
  };
  const go=d=>{idx=(idx+d+list.length)%list.length;sub=0;show()};
  gal.addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;idx=+b.dataset.i;sub=0;show();lb.showModal()});
@@ -176,12 +177,15 @@ if(dEl){
   const text=body?`<div class="prose" style="margin-top:14px">${body}</div>`:isI||isK?`<p style="margin-top:14px">${esc(p.summary)}</p>`:`<p style="margin-top:14px">${esc(p.summary)} The full write-up, photos and video go here.</p>`;
   const links=(p.links||[]).length?`<ul class="ticks">${p.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>`:'';
   const gal=imgs.length>1?`<div class="dgal">${imgs.map((x,k)=>`<a href="${esc(x.replace(/^\//,''))}" target="_blank" rel="noopener" aria-label="Open photo ${k+1} of ${imgs.length}">${img(x)}</a>`).join('')}</div>`:'';
-  dEl.innerHTML=`<div>${meta}<h2>${isI?'The story':isK?'The design':'Overview'}</h2>${text}${links}${extra}<p style="margin-top:20px">${back}</p></div><div class="photo">${pic(sc,cover,p.title)}</div>`;
+  const lg=(p.logos||[]).length?`<div class="logos" style="margin-top:18px">${p.logos.map(x=>img(x,'')).join('')}</div>`:'';
+  dEl.innerHTML=`<div>${meta}<h2>${isI?'The story':isK?'The design':'Overview'}</h2>${text}${lg}${links}${extra}<p style="margin-top:20px">${back}</p></div><div class="photo">${pic(sc,cover,p.title)}</div>`;
   const g=document.getElementById('dgal');if(g)g.innerHTML=gal?`<h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">Photos</h2>${gal}`:'';if(g)g.hidden=!gal;
   scrollTo(0,0);
  };
  addEventListener('hashchange',show);show();
 }
+const tg=document.getElementById('toolgrid');
+if(tg){tg.innerHTML=(D.tools||[]).map(g=>`<div class="tg"><h3>${esc(g.group)}</h3><div class="logos">${(g.logos||[]).map(x=>img(x,'')).join('')}</div></div>`).join('')}
 const cvb=document.getElementById('cvbtn');
 if(cvb&&CFG.cv_pdf){cvb.href=CFG.cv_pdf.replace(/^\//,'');cvb.textContent='Download CV';cvb.setAttribute('download','')}
 
@@ -224,7 +228,7 @@ if(f){f.addEventListener('submit',e=>{e.preventDefault();const miss=[...f.queryS
  out.textContent="Sending...";fetch(CFG.contact_form_endpoint,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}}).then(r=>{if(!r.ok)throw 0;f.reset();out.textContent="Thanks, your message is on its way. I'll get back to you soon."}).catch(()=>{out.textContent="Sorry, that didn't go through. Try again in a moment."});});}
 
 /* if the icon library can't load, show the names instead */
-if(document.querySelector('.icons'))setTimeout(()=>{if(!document.querySelector('.icons svg'))document.body.classList.add('noicons')},2500);
+
 
 /* scroll-down button glides to the next section */
 const dn=document.querySelector('.down');

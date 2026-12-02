@@ -508,3 +508,79 @@ a.lbph{display:inline-flex}
 .pxband::before{content:"";position:absolute;inset:0;background:rgb(10 30 70/.35);z-index:0}
 .jwrap>*{flex:none}
 @media(max-width:600px){.jwrap b{font-size:17px;margin-right:6px}.jump a{padding:6px 11px;font-size:15px}}
+
+/* ===== Round 3 (2 Dec 2026): smaller titles, menu reel, mini cards, thirds ===== */
+h1{font-size:clamp(42px,6vw,78px)}
+h2{font-size:clamp(30px,4vw,44px)}
+.sec-head h2{font-size:clamp(30px,3.6vw,42px)}
+/* menu: same gradient frame as the cards */
+.top ul.sub{list-style:none}
+.top>ul>li>a.nl{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:2px solid transparent;text-decoration:none!important}
+.top>ul>li>a.nl:hover,.top>ul>li>a.nl:focus-visible,.top .dd.open>a.nl{background:linear-gradient(rgb(22 63 117/.55),rgb(22 63 117/.55)) padding-box,var(--glow-d) border-box;outline:none}
+.top>ul>li>a.nl[aria-current=page]{background:linear-gradient(rgb(255 255 255/.12),rgb(255 255 255/.12)) padding-box,linear-gradient(rgb(255 255 255/.5),rgb(255 255 255/.5)) border-box}
+.chev{width:12px;height:12px;transition:transform .2s}
+.dd.open .chev{transform:rotate(180deg)}
+.top .sub{top:calc(100% + 8px);left:0;padding:8px;min-width:280px}
+.top .dd.open .sub{display:flex}
+.top .sub a{border:2px solid transparent}
+.top .sub a:hover,.top .sub a:focus-visible{background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow-d) border-box!important;outline:none}
+@media(max-width:600px){.top .dd.open .sub{display:flex!important;position:absolute;right:0;left:auto}}
+.slot{display:inline-block;height:1.6em;line-height:1.6em;overflow:hidden;vertical-align:bottom;transition:width .45s cubic-bezier(.3,1.4,.5,1)}
+.reel{display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.3,1.35,.5,1)}
+.reel>span{display:block;height:1.6em;white-space:nowrap;width:max-content}
+.reel.spin{filter:blur(.4px)}
+@media (prefers-reduced-motion:reduce){.reel,.slot{transition:none}}
+/* hello: two photos stacked beside the vertical clip */
+.hshots{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:36px;align-items:stretch}
+.hcol{display:grid;gap:16px;grid-template-rows:1fr 1fr}
+.hcol .photo{aspect-ratio:auto;min-height:0;height:100%}
+.hvid{border-radius:16px;overflow:hidden;background:#2f7fd1;aspect-ratio:9/16}
+.hvid video{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:600px){.hshots{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}.hcol{gap:10px}}
+/* small one-line cards for everything beyond the six highlights */
+.more{margin-top:18px}
+.minis{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px}
+.mini{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.mini b{font-weight:700;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .tag{font-size:12px;padding:1px 8px}
+.mini svg{width:12px;height:12px;flex:none;color:var(--mute)}
+a.mini:hover,a.mini:focus-visible{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow-d) border-box;box-shadow:0 10px 30px -12px rgb(142 92 240/.45);outline:none}
+a.mini:hover svg{color:var(--blue)}
+@media(max-width:860px){.minis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.minis{grid-template-columns:minmax(0,1fr)}}
+/* bento in thirds: big card 2/3, two on the right, three below */
+.bento{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;gap:18px}
+.bento .tile{aspect-ratio:16/10}
+.bento .tile.big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.bento .tile h3{font-size:22px}
+.bento .tile p{font-size:15px}
+.bento .tile .cap{padding:16px 18px}
+.bento .tile.big .cap{padding:22px 24px}
+@media(max-width:860px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .tile.big{grid-row:auto;aspect-ratio:16/10}}
+@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.bento .tile.big{grid-column:auto}}
+/* startup: picture a third, text two thirds */
+.kine{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 36px;padding:14px}
+.kine .photo{aspect-ratio:4/3}
+.kine h3{font-size:clamp(32px,3.6vw,46px)}
+@media(max-width:700px){.kine{grid-template-columns:minmax(0,1fr)}}
+/* logos */
+.logos{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.logos img{height:44px;width:auto;max-width:120px;object-fit:contain;padding:6px 8px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.gintro .logos{margin-top:12px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px}
+.tg h3{font-size:19px;margin-bottom:10px}
+@media(max-width:860px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tools{grid-template-columns:minmax(0,1fr)}}
+/* social: icons only */
+.icons a svg{width:22px;height:22px;fill:currentColor}
+.icons a{color:inherit}
+.band.blue .icons a{color:#fff}
+/* every pill lights up the same way */
+.btn.ghost:hover,.btn.ghost:focus-visible,.btn.alt:hover,.btn.alt:focus-visible,.kine:hover .btn.ghost{background:var(--glow-warm);border-color:transparent;color:#2a0b18;box-shadow:0 8px 24px rgb(255 111 174/.4);outline:none}
+.top>ul>li>a.nl:hover,.top>ul>li>a.nl:focus-visible,.top .dd.open>a.nl{background:var(--glow-warm);border-color:transparent;color:#2a0b18!important;box-shadow:0 8px 24px rgb(255 111 174/.35)}
+/* social icons: one even ring, no size change on hover */
+.icons a,.icons a:hover,.blue .icons a,.blue .icons a:hover,:not(.blue)>.wrap .icons a,.band:not(.blue) .icons a{box-sizing:border-box;width:48px;height:48px;padding:0;border:2px solid rgb(255 255 255/.45);border-radius:50%;display:inline-grid;place-items:center;box-shadow:none}
+.band:not(.blue) .icons a{border-color:var(--line)}
+.icons a:hover,.icons a:focus-visible,.band:not(.blue) .icons a:hover{border-color:transparent;background:var(--glow-warm);color:#2a0b18;outline:none}
+.icons a svg{display:block}
+.hshots{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}

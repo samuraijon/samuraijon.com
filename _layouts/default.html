@@ -43,15 +43,13 @@
     </div>
     <nav class="fr" aria-label="Footer">
       <div><b><a href="index.html#portfolio">Portfolio</a></b><a href="index.html#projects">Projects &amp; experiments</a><a href="index.html#creative">Creative media</a><a href="index.html#interests">Interests &amp; adventures</a><a href="startup.html">Startup</a><a href="index.html#services">Services</a></div>
-      <div><b><a href="index.html#creative">Creative media</a></b><a href="collection.html#cycling-kits">Cycling kits &amp; design</a><a href="collection.html#photography">Photography</a><a href="collection.html#videos">Videos &amp; reels</a><a href="collection.html#film-effects">Film effects &amp; stunts</a><a href="modelling.html">Model comp card</a></div>
+      <div><b><a href="index.html#creative">Creative media</a></b><a href="collection.html#graphic-design">Graphic design</a><a href="collection.html#photography">Photography</a><a href="collection.html#videos">Videos &amp; reels</a><a href="collection.html#film-effects">Film effects &amp; stunts</a><a href="collection.html#social-media">Social media &amp; community</a><a href="modelling.html">Model comp card</a></div>
       <div><b>More</b><a href="about.html">About me</a><a href="about.html#career">Career and CV</a><a href="contact.html">Contact</a></div>
     </nav>
   </div>
 </footer>
 <script>window.SITE_DATA = {{ site.data | jsonify }}; window.SITE_CONFIG = {{ site.data.settings | jsonify }};
 window.SITE_BODIES = { {% for p in site.data.projects %}{% if p.body and p.body != "" %}{{ p.id | jsonify }}: {{ p.body | markdownify | jsonify }},{% endif %}{% endfor %}{% for p in site.data.interests %}{% if p.body and p.body != "" %}{{ p.id | jsonify }}: {{ p.body | markdownify | jsonify }},{% endif %}{% endfor %} };</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/brands.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/fontawesome.min.js"></script>
 <script src="site.js"></script>
 </body>
 </html>
