@@ -317,7 +317,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   document.getElementById('cvcareer').innerHTML=html;
   // education
   const ed=S('EDUCATION');if(ed){const ls=ed.lines;let o='',i=0;while(i<ls.length){const l=ls[i].trim();if(/^\*\*.+\*\*$/.test(l)){const t=strip(l),[deg,...rest]=t.split(' – ');let k=i+1;while(k<ls.length&&!/^\*\*.+\*\*\s*$/.test(ls[k].trim()))k++;
-     const dg=deg.replace(/Mechanical & Aerospace Engineering/,'Mechanical & Aerospace');o+=`<div class="edu"><img class="edulogo" src="images/logos/uq.png" alt="The University of Queensland"><div><h3>${E(dg)}</h3><p class="mute cvorg">${E(rest.join(' – '))}</p>${block(ls.slice(i+1,k))}</div></div>`;i=k}else i++}document.getElementById('cvedu').innerHTML=o}
+     const dg=deg.replace(/Mechanical & Aerospace Engineering/,'Mechanical & Aerospace');o+=`<div class="edu"><img class="edulogo" src="images/logos/uq-purple.png" alt="The University of Queensland"><div><h3>${E(dg)}</h3><p class="mute cvorg">${E(rest.join(' – '))}</p>${block(ls.slice(i+1,k))}</div></div>`;i=k}else i++}document.getElementById('cvedu').innerHTML=o}
   // additional information: one fold per bullet
   const ad=S('ADDITIONAL INFORMATION');if(ad){document.getElementById('cvskills').innerHTML=ad.lines.filter(l=>/^\* /.test(l)).map(l=>{const m=l.match(/^\* \*\*(.+?):?\*\*:?\s*(.*)/);return m?acc(`<b>${E(m[1].replace(/:$/,''))}</b>`,'<p>'+inl(m[2])+'</p>'):''}).join('')}
   // research output (annex), minus referees

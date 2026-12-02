@@ -1,4 +1,4 @@
-- group: Riding
+- group: Cycling
   logos:
   - image: images/tools/road.svg
     name: Road cycling
@@ -16,9 +16,9 @@
     name: Piano
 - group: Cycling clubs
   logos:
-  - image: images/tools/spartaan.svg
+  - image: images/logos/de-spartaan.png
     name: De Spartaan (2026–present)
-  - image: images/tools/ahoy.svg
+  - image: images/logos/rwc-ahoy.png
     name: RWC Ahoy (2023–present)
   - image: images/logos/wtos.png
     name: WTOS Delft (2018–2026)
