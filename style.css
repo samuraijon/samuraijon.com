@@ -839,3 +839,6 @@ main>section.band+section.band::before,.pf>section.band+section.band::before{dis
 .scene{position:relative}.scene.dim::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/.5);pointer-events:none}
 .edulogo{border-radius:10px}
 .tile .cap .count{display:none!important}
+/* homepage About me photo: a tile like the Startup one, not a circle */
+.aboutp .photo,.aboutp .photo.portrait{border-radius:var(--r)!important;aspect-ratio:16/10!important;max-width:none!important;width:100%;justify-self:stretch;border:0!important;overflow:hidden}
+.aboutp .photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
