@@ -809,3 +809,13 @@ details[open]::details-content{height:auto}
 .tools .logos .tl{display:contents}
 #gal.gallery{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}#gal .gi{margin:0;width:100%}@media(max-width:760px){#gal.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .mini{margin:0!important}.mwrap>.minis{margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px;padding-bottom:4px}
+/* CV reproduced on About */
+.cvacc{max-width:100%}
+.cvacc details summary{font-weight:300!important;font-size:19px!important;line-height:1.35}
+.cvacc details summary b{font-weight:700}
+.cvorg{font-size:15px;margin:0 0 12px}
+.cvl{margin:0 0 8px;padding-left:20px}.cvl li{margin:6px 0;line-height:1.6}.cvl .cvl{margin-top:4px}
+.cvacc .pubs{padding-left:24px}.cvacc .pubs li{margin:8px 0;line-height:1.55}
+.cvskills .cvl{columns:2 420px;column-gap:var(--gap,18px)}.cvskills .cvl li{break-inside:avoid;margin:0 0 14px}
+.edu .cvl{margin-top:8px}
+.cvorg{max-width:none!important}
