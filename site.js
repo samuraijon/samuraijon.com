@@ -195,7 +195,7 @@ if(dEl){
  addEventListener('hashchange',show);show();
 }
 const tg=document.getElementById('toolgrid');
-if(tg){tg.innerHTML=(D.tools||[]).map(g=>`<div class="tg"><h3>${esc(g.group)}</h3><div class="logos">${(g.logos||[]).map(x=>img(x,'')).join('')}</div></div>`).join('')}
+if(tg){tg.innerHTML=(D.tools||[]).map(g=>`<div class="tg"><h3>${esc(g.group)}</h3><div class="logos">${(g.logos||[]).map(x=>typeof x==='string'?img(x,''):`<span class="tl" title="${esc(x.name||'')}">${img(x.image,x.name||'')}</span>`).join('')}</div></div>`).join('')}
 /* simple photo viewer for any page gallery */
 (()=>{const d=document.createElement('dialog');d.className='lb pv';d.innerHTML='<div class="lbin"><button class="lbx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="lbnav prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lbstage"><div class="lbm" style="--ar:3/2"></div></div><button class="lbnav next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lbcap"><span class="lbn"></span></div></div>';document.body.appendChild(d);
  let L=[],k=0;const m=d.querySelector('.lbm'),n=d.querySelector('.lbn');const show=()=>{m.innerHTML=img(L[k]);n.textContent=(k+1)+' / '+L.length};
@@ -273,3 +273,13 @@ if(comp&&D.model){
  comp.querySelectorAll('[data-scene]').forEach(el=>{const [v,sd,rd]=el.dataset.scene.split(',');el.innerHTML=rd==='bp'?blueprint(sd):scene(v,+sd,rd!=='0')});
 }
 }
+/* publications: live from ORCID (public API, no key); static list stays if it fails */
+(()=>{const ol=document.getElementById('publist');if(!ol)return;
+ fetch('https://pub.orcid.org/v3.0/0000-0003-0222-5425/works',{headers:{Accept:'application/json'}}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+  const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const w=(j.group||[]).map(g=>{const s=g['work-summary'][0];const doi=(g['external-ids']?.['external-id']||[]).find(x=>x['external-id-type']==='doi');
+   return{t:s.title?.title?.value,j:s['journal-title']?.value,y:+(s['publication-date']?.year?.value||0),type:s.type,u:doi?(doi['external-id-url']?.value||'https://doi.org/'+doi['external-id-value']):(s.url?.value||'')}}).filter(x=>x.t);
+  if(w.length<5)return;w.sort((a,b)=>b.y-a.y);
+  ol.innerHTML=w.map(x=>`<li>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`:esc(x.t)}.${x.j?` <i>${esc(x.j)}</i>,`:''} ${x.y||''}</li>`).join('');
+  const n=document.getElementById('pubsrc');if(n)n.innerHTML=`${w.length} works, live from <a href="https://orcid.org/0000-0003-0222-5425">ORCID</a>. Citations on <a href="https://scholar.google.com/citations?user=X6t1rS8AAAAJ">Google Scholar</a>.`;
+ }).catch(()=>{})})();

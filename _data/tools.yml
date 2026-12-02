@@ -1,39 +1,98 @@
 - group: Research and data
   logos:
-  - images/old/research-25.png
-  - images/old/research-26.png
-  - images/old/research-27.png
-  - images/old/research-28.png
-  - images/old/research-29.png
+  - image: images/old/research-25.png
+    name: ''
+  - image: images/old/research-26.png
+    name: ''
+  - image: images/old/research-27.png
+    name: ''
+  - image: images/old/research-28.png
+    name: ''
+  - image: images/old/research-29.png
+    name: ''
+  - image: images/tools/sap.svg
+    name: SAP
+  - image: images/tools/office.svg
+    name: Microsoft Office
+- group: AI and machine learning
+  logos:
+  - image: images/old/research-25.png
+    name: MATLAB (deep learning, image segmentation)
+  - image: images/old/research-29.png
+    name: Python (machine learning)
+  - image: images/tools/chatgpt.svg
+    name: ChatGPT
+  - image: images/tools/claude.svg
+    name: Claude
+  - image: images/tools/deepseek.svg
+    name: DeepSeek
+  - image: images/tools/copilot.svg
+    name: GitHub Copilot
+  - image: images/tools/opencode.svg
+    name: OpenCode
+  - image: images/tools/ollama.svg
+    name: Ollama (local LLMs)
 - group: Photo and video
   logos:
-  - images/old/behind-the-lens-30.png
-  - images/old/behind-the-lens-31.png
-  - images/old/behind-the-lens-32.png
-  - images/old/behind-the-lens-33.png
-  - images/old/behind-the-lens-34.png
-  - images/old/behind-the-lens-35.jpg
-  - images/old/behind-the-lens-36.png
+  - image: images/old/behind-the-lens-30.png
+    name: ''
+  - image: images/old/behind-the-lens-31.png
+    name: ''
+  - image: images/old/behind-the-lens-32.png
+    name: ''
+  - image: images/old/behind-the-lens-33.png
+    name: ''
+  - image: images/old/behind-the-lens-34.png
+    name: ''
+  - image: images/old/behind-the-lens-35.jpg
+    name: ''
+  - image: images/old/behind-the-lens-36.png
+    name: ''
 - group: Graphic design
   logos:
-  - images/old/graphic-design-10.png
-  - images/old/graphic-design-11.png
+  - image: images/old/graphic-design-10.png
+    name: ''
+  - image: images/old/graphic-design-11.png
+    name: ''
 - group: 3D modelling, FEA and printing
   logos:
-  - images/old/3d-modelling-33.png
-  - images/old/3d-modelling-34.png
+  - image: images/old/3d-modelling-33.png
+    name: ''
+  - image: images/old/3d-modelling-34.png
+    name: ''
+  - image: images/tools/solidworks.svg
+    name: SolidWorks
+  - image: images/tools/ansys.svg
+    name: ANSYS
 - group: Content and web
   logos:
-  - images/old/content-creation-01.png
-  - images/old/content-creation-02.png
-  - images/old/content-creation-03.png
-  - images/old/content-creation-04.png
-  - images/old/content-creation-05.png
-  - images/old/content-creation-07.png
-  - images/old/content-creation-08.png
-  - images/old/content-creation-09.png
-  - images/old/content-creation-10.png
+  - image: images/old/content-creation-01.png
+    name: ''
+  - image: images/old/content-creation-02.png
+    name: ''
+  - image: images/old/content-creation-03.png
+    name: ''
+  - image: images/old/content-creation-04.png
+    name: ''
+  - image: images/old/content-creation-05.png
+    name: ''
+  - image: images/old/content-creation-07.png
+    name: ''
+  - image: images/old/content-creation-08.png
+    name: ''
+  - image: images/old/content-creation-09.png
+    name: ''
+  - image: images/old/content-creation-10.png
+    name: ''
+  - image: images/tools/edits.svg
+    name: Edits by Instagram
+  - image: images/tools/html5.svg
+    name: HTML
+  - image: images/tools/github.svg
+    name: GitHub
 - group: Effects post-processing
   logos:
-  - images/old/special-effects-05.png
-  - images/old/special-effects-06.png
+  - image: images/old/special-effects-05.png
+    name: ''
+  - image: images/old/special-effects-06.png
+    name: ''

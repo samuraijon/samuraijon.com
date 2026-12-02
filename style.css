@@ -803,3 +803,7 @@ details[open]::details-content{height:auto}
 .chips span:hover{border-color:var(--frame)!important}
 .minis{gap:18px!important}.mwrap.open>.minis{padding-top:18px!important}
 
+/* career list: role bold, rest light; smaller than section heads */
+.half:has(#cvbox) details summary{font-weight:300!important;font-size:19px!important;line-height:1.35}
+.half:has(#cvbox) details summary b{font-weight:700}
+.tools .logos .tl{display:contents}
