@@ -807,3 +807,5 @@ details[open]::details-content{height:auto}
 .half:has(#cvbox) details summary{font-weight:300!important;font-size:19px!important;line-height:1.35}
 .half:has(#cvbox) details summary b{font-weight:700}
 .tools .logos .tl{display:contents}
+#gal.gallery{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}#gal .gi{margin:0;width:100%}@media(max-width:760px){#gal.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mini{margin:0!important}.mwrap>.minis{margin-left:-4px;margin-right:-4px;padding-left:4px;padding-right:4px;padding-bottom:4px}
