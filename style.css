@@ -634,3 +634,17 @@ a.mini:hover svg{color:var(--blue)}
 .top .dd.open>a.nl{background:var(--glow) padding-box,var(--glow) border-box}
 .slot{text-align:right}
 .reel>span{margin-left:auto}
+/* dropdown: bridge the gap so it doesn't close on the way down */
+.top .dd{position:relative}
+.top .sub::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.top .dd:hover .sub{display:flex}
+/* teaser button: outline, gradient frame on hover, full gradient when open */
+.tmore{background:transparent;color:var(--blue);border:2px solid #b9d4f2;padding:6px 14px}
+.teasecard:hover .tmore,.teasecard:focus-visible .tmore{background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow) border-box;border-color:transparent;color:var(--deep)}
+.teasecard[aria-expanded=true] .tmore{background:var(--glow) padding-box,var(--glow) border-box;border-color:transparent;color:#fff}
+/* intro photos: two card-widths, centred; photos one card wide, clip one card wide */
+.hshots{width:calc((100% - 36px) * 2 / 3 + 18px);margin:36px auto 0;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.hcol{gap:18px}
+.hvid{height:auto;aspect-ratio:auto;position:relative}
+.hvid video{position:absolute;inset:0}
+@media(max-width:860px){.hshots{width:100%}}
