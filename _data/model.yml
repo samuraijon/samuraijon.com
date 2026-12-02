@@ -37,7 +37,7 @@ available_for:
 - Video, presenting and short-form content
 - Product launches and events
 skills:
-- Races A grade: holds a line, rides close to camera vehicles safely
+- 'Races A grade: holds a line, rides close to camera vehicles safely'
 - Comfortable on camera and presenting
 - English, Mandarin, Dutch and French
 - Certified EU A1/A3 drone pilot
@@ -48,7 +48,19 @@ photos:
 - label: Back view
   image: images/old/in-front-of-the-lens-02.jpg
   scene: ''
-- label: Jersey detail
-  image: images/old/in-front-of-the-lens-03.jpg
+- label: Down parka
+  image: images/old/in-front-of-the-lens-11.jpg
+  scene: ''
+- label: Down vest
+  image: images/old/in-front-of-the-lens-09.jpg
+  scene: ''
+- label: Winter kit
+  image: images/old/in-front-of-the-lens-07.jpg
+  scene: ''
+- label: Down jacket
+  image: images/old/behind-the-lens-24.jpg
+  scene: ''
+- label: Triclimate jacket
+  image: images/old/behind-the-lens-26.jpg
   scene: ''
 comp_card_pdf: ''
