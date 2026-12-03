@@ -1141,3 +1141,6 @@ summary::after{transition:rotate .45s cubic-bezier(.2,.8,.2,1),background-color 
 @media(max-width:700px){.hstab tr,.hstab.hsdo tr{grid-template-columns:1fr}.hstab th{padding-bottom:0!important;border-bottom:0!important}}
 .hstab.hsdo tr{column-gap:0!important}.hstab.hsdo td{padding-right:24px!important}
 .hsbrands td:not(:nth-child(2)){white-space:nowrap!important}.hsbrands tbody th{font-weight:700;color:var(--ink)}
+/* Header tint: bottom-up gradient, 25% black at the bottom fading to 0 at the top of the title. Never on the home page. */
+.hero .scene.dim::after{background:linear-gradient(to top,rgb(0 0 0/.25),rgb(0 0 0/0) var(--tt,60%))!important}
+body[data-page=home] .hero .scene.dim::after{display:none}
