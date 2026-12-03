@@ -996,3 +996,7 @@ section .more{--tw:calc((100cqw - 36px) / 6 - 17px)}
 @media(max-width:860px){.cards.cardz>.p:first-child .art{flex:none!important;aspect-ratio:16/10!important}}
 /* the outgoing preview slides left but is clipped by the bar's frame */
 .teasecard{overflow:hidden;position:relative}
+/* row-ordered masonry for galleries */
+#gal.gallery.masonry:not(.grouped){columns:auto!important;display:flex!important;gap:var(--gap,18px);align-items:flex-start}
+#gal.masonry .mcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--gap,18px)}
+#gal.masonry .mcol .gi{margin:0!important}
