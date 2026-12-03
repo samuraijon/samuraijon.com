@@ -907,3 +907,7 @@ main .stats{display:none!important}
 html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px;height:44px;border-radius:50%;padding:0;margin:0!important;display:grid!important;place-items:center;z-index:2}
 @media(max-width:760px){html body .fold .fclose{top:-40px}}
 .top.scrolled::after{height:3px!important;opacity:1!important}
+/* galleries: masonry so 16:10 and 10:16 tiles sit together without gaps */
+#gal.gallery{display:block!important;columns:3;column-gap:var(--gap,18px)}
+#gal .gi{break-inside:avoid;margin:0 0 var(--gap,18px)!important;width:100%}
+@media(max-width:860px){#gal.gallery{columns:2}}@media(max-width:560px){#gal.gallery{columns:1}}
