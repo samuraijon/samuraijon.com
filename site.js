@@ -102,12 +102,12 @@ if(pf){
 }
 const ifeat=document.getElementById('ifeat');
 if(ifeat){
- const feat=interests.filter(p=>p.featured).slice(0,6),rest=interests.filter(p=>!feat.includes(p));
+ const feat=interests.filter(p=>p.featured).slice(0,3),rest=interests.filter(p=>!feat.includes(p));
  ifeat.innerHTML=feat.map((p,i)=>`<a class="tile${i===0?' big':''}" href="project#${esc(p.id)}"><div class="scene">${pic(p.illustration,p.image,p.title)}</div><div class="cap">${(p.stats||[]).length?`<span class="count">${esc(p.stats[0])}</span>`:''}<h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div></a>`).join('');
  more(document.getElementById('imore'),rest,p=>p.body?`project#${esc(p.id)}`:'',()=>'',p=>pic(p.illustration,p.image,''));
 }
 const cb=document.getElementById('cbento');
-if(cb){cb.innerHTML=cols.map((c,i)=>{const n=c.unit?(c.items||[]).length:0;return `<a class="tile${i===0?' big':''}" href="${esc(c.link||'collection#'+c.id)}"><div class="scene">${pic(c.illustration,c.image,c.title)}</div><div class="cap">${n?`<span class="count">${n} ${esc(c.unit)}</span>`:''}<h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`}).join('');}
+if(cb){const cf=cols.slice(0,3),cr=cols.slice(3);cb.innerHTML=cf.map((c,i)=>{const n=c.unit?(c.items||[]).length:0;return `<a class="tile${i===0?' big':''}" href="${esc(c.link||'collection#'+c.id)}"><div class="scene">${pic(c.illustration,c.image,c.title)}</div><div class="cap">${n?`<span class="count">${n} ${esc(c.unit)}</span>`:''}<h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`}).join('');more(document.getElementById('cmore'),cr,c=>c.link||'collection#'+c.id,()=>'',c=>pic(c.illustration,c.image,''));}
 
 /* collection gallery with a viewer that opens over the page */
 const gal=document.getElementById('gal');
