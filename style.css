@@ -858,3 +858,5 @@ main>section.band+section.band::before,.pf>section.band+section.band::before{dis
 @media(max-width:760px){.kine2{grid-template-columns:1fr}}
 .kine2 .kine>div:not(.photo){padding:0!important;margin:0!important;max-width:none!important}
 .kine2 .kine{align-items:stretch!important}.kine2 .kine>div:not(.photo){width:100%!important;align-self:stretch!important}
+.cards.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap,18px)}@media(max-width:760px){.cards.two{grid-template-columns:1fr}}.cards.two .art{aspect-ratio:16/10}.cards.two .art>.scene{position:absolute;inset:0}
+.band.deep .cards .p h3{color:var(--ink)!important}
