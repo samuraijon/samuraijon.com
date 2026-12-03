@@ -965,3 +965,12 @@ html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px
 /* expanded small cards: thumbnail takes half the card */
 .minis .mini{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 .minis .mini b,.minis .mini strong,.minis .mini .mtxt>*:first-child{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+/* expanded small cards: larger text */
+.minis .mini .mtxt{line-height:1.3;gap:4px}
+.minis .mini .mtxt b{font-size:18px!important}
+.minis .mini .mtxt small{font-size:15px!important;line-height:1.4;-webkit-line-clamp:4!important}
+/* collapsed bar thumbnails = expanded card thumbnails (half a small card) */
+section .more{container-type:inline-size}
+.tthumbs{max-width:62%}
+.tthumbs .mthumb{width:calc((100cqw - 36px) / 6 - 17px)!important}
+@media(max-width:900px){.tthumbs .mthumb{width:calc((100cqw - 18px) / 4 - 17px)!important}}
