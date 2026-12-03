@@ -869,3 +869,9 @@ main>section.band+section.band::before,.pf>section.band+section.band::before{dis
 #gal .gi:hover,#gal .gi:focus-visible{border-color:transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow-d,var(--glow)) border-box;box-shadow:0 10px 30px -12px rgb(142 92 240/.45);outline:none}
 #gal .gi:hover .gimg{background:none!important}
 #gal .gi>:last-child{padding-bottom:16px!important}
+/* kit supplier logos: same tile size as the bike logos (48 px) */
+#glogos .logos{display:flex!important;flex-wrap:wrap;gap:14px}
+#glogos .lg{width:48px!important;height:48px!important;aspect-ratio:1;padding:5px!important;border-radius:10px!important}
+#glogos .lg img{position:static!important;inset:auto!important;width:100%!important;height:100%!important}
+.dmeta .stats,.dhead .stats,.detail .stats{display:none!important}
+main .stats{display:none!important}
