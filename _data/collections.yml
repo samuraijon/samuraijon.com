@@ -228,7 +228,7 @@
     scene: x,Creative,bp
     body: ''
     links: []
-    link: frametag/
+    link: frametag
   - id: posters
     title: Scientific posters
     caption: Conference posters in Illustrator and Photoshop, in each institution’s house style.

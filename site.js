@@ -188,7 +188,7 @@ if(dEl){
  const kitsOf=()=>cols.flatMap(c=>(c.items||[]).filter(x=>x.id&&x.body).map(x=>({...x,summary:x.caption,kind:'k',col:c})));
  const show=()=>{
   const all=projects.map(p=>({...p,kind:'p'})).concat(interests.map(p=>({...p,kind:'i'})),kitsOf(),svcOf());
-  const p=all.find(x=>x.id===location.hash.slice(1))||all[0],isI=p.kind==='i',isK=p.kind==='k';
+  const pid=window.PAGE_ID||location.hash.slice(1),p=all.find(x=>x.id===pid)||all[0],isI=p.kind==='i',isK=p.kind==='k';
   const imgs=(p.images||[]).filter(Boolean),cover=p.image||imgs[0]||'';
   document.getElementById('dtitle').textContent=p.title;document.title=p.title+' | Dr Jonathan Wei';
   document.getElementById('dlead').textContent=p.summary||'';

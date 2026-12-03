@@ -1,0 +1,30 @@
+[
+  {
+    "label": "Standard hourly rate",
+    "value": "€85 / hour"
+  },
+  {
+    "label": "Non-profit clubs and associations",
+    "value": "−15%"
+  },
+  {
+    "label": "Day rate (8 hours)",
+    "value": "€640 / day"
+  },
+  {
+    "label": "Rush jobs, under 5 working days",
+    "value": "+50%"
+  },
+  {
+    "label": "Weekends and public holidays",
+    "value": "+100%"
+  },
+  {
+    "label": "Monthly block",
+    "value": "from €600 / month"
+  },
+  {
+    "label": "Projects",
+    "value": "fixed quote"
+  }
+]
