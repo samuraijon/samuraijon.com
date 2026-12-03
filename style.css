@@ -1051,3 +1051,5 @@ ul.cvl{column-gap:48px!important}ul.cvl>li{break-inside:avoid}
 :root{--colgap:48px}
 .wrap.two,.wrap.svc,.sec-head,.hello,.half,ul.cvl{column-gap:var(--colgap)!important}
 @media(max-width:860px){:root{--colgap:32px}}
+ul.cvl{padding-left:0!important}ul.cvl>li{padding-left:22px;margin-left:0}
+ul.cvl{list-style:none!important}ul.cvl>li{position:relative;padding-left:22px!important}ul.cvl>li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:currentColor}
