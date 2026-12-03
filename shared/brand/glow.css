@@ -10,8 +10,8 @@
   --glow-purple:#8e5cf0;  /* ≈ PMS 2665 C */
   --glow-pink:#ff6fae;    /* ≈ PMS 211 C */
   --glow-orange:#FF8A3D;  /* ≈ PMS 1575 C */
-  --glow:linear-gradient(90deg,var(--glow-blue),var(--glow-purple) 38%,var(--glow-pink) 68%,var(--glow-orange));
-  --glow-d:linear-gradient(135deg,var(--glow-blue),var(--glow-purple) 38%,var(--glow-pink) 68%,var(--glow-orange));
+  --glow:linear-gradient(to bottom right,var(--glow-blue),var(--glow-purple) 38%,var(--glow-pink) 68%,var(--glow-orange));
+  --glow-d:linear-gradient(to bottom right,var(--glow-blue),var(--glow-purple) 38%,var(--glow-pink) 68%,var(--glow-orange));
   --glow-warm:linear-gradient(135deg,var(--glow-pink),var(--glow-orange));
   --glow-cool:linear-gradient(135deg,var(--glow-blue),var(--glow-purple));
   --glow-frame:var(--glow-purple);

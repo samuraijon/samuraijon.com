@@ -10,20 +10,17 @@ hero_image: ''
 hero_short: true
 dynamic_heading: false
 ---
-<section class="band">
-  <div class="wrap">
-    <div class="sec-head"><h2>At a glance</h2><p>I designed this house style for my cycling design studio, Ronin Design, the same way I build one for a club: a cheat sheet first, then the details. The web rules below are shared by all my sites from one file, so a change here reaches every site.</p></div>
-    <div class="grid hs3">
-      <div class="p hsbox"><h3>Blue leads</h3><p>Baby blue 279 C is the primary colour. White or soft-blue grounds, Delft blue for deep bands.</p></div>
-      <div class="p hsbox"><h3>The glow is a highlight</h3><p>Blue, purple, pink, orange. On hover frames, pressed buttons, lines and a few words. Never a whole page.</p></div>
-      <div class="p hsbox"><h3>Everything on the grid</h3><p>Thirds, two-thirds or full width. Concentric corners. One frame and one pill style everywhere.</p></div>
-    </div>
-  </div>
-</section>
-<section class="band soft"><div class="wrap"><div class="sec-head"><h2>Colour</h2><p>Pantone for print, CMYK for paper, RGB and HEX for screens. Values marked ≈ are nearest matches.</p></div><div class="grid" id="hscol"></div></div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>The glow</h2><p id="hsglowuse"></p></div><div class="hsglow"></div><div class="hsstops" id="hsstops"></div></div></section>
-<section class="band soft"><div class="wrap"><div class="sec-head"><h2>Type</h2><p id="hsfam"></p></div><div id="hstype"></div></div></section>
-<section class="band"><div class="wrap"><div class="sec-head"><h2>Grid and layout</h2><p id="hsgrid"></p></div>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>At a glance</h2><p>The whole house style on one page. I built it for my design studio, Ronin Design, the same way I build one for a club: a cheat sheet first, then the details. If you only read one thing, read this.</p></div>
+  <div class="grid hs3" id="hsgolden"></div>
+  <div class="grid hs3" style="margin-top:18px"><div class="p hsbox"><h3>Logo</h3><p class="hslogo-demo"><span class="logo">Dr Jonathan <span>Wei</span></span></p><p>Wordmark in DINish, icon is the road-sign bicycle. Never stretch, recolour or add effects.</p></div><div class="p hsbox"><h3>Colour</h3><p class="hsbal"><i style="flex:6;background:#fff;border:1px solid var(--frame)"></i><i style="flex:3;background:#418FDE"></i><i style="flex:1;background:var(--glow)"></i></p><p>White or soft blue 60%, baby blue 30%, glow and orange 10%.</p></div><div class="p hsbox"><h3>Type and voice</h3><p style="font:800 30px/1 DINish,sans-serif">Aa</p><p>DINish only. First person, plain words, Australian/British spelling.</p></div></div>
+</div></section>
+<section class="band soft"><div class="wrap"><div class="sec-head"><h2>1 · Story</h2><p id="hsconcept"></p></div><div class="half"><div class="p hsbox"><h3>Heritage</h3><p id="hsheritage"></p></div><div class="p hsbox"><h3>Modern</h3><p id="hsmodern"></p></div></div><p class="hsperso" id="hsperso"></p></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>2 · Logo and icon</h2><p id="hslogotxt"></p></div><div class="ddgrid" id="hslogodd"></div><table class="cstats hstab" id="hslogotab" style="margin-top:24px"></table></div></section>
+
+<section class="band soft"><div class="wrap"><div class="sec-head"><h2>3 · Colour</h2><p>Pantone for print, CMYK for paper, RGB and HEX for screens. Values marked ≈ are nearest matches.</p></div><div class="grid" id="hscol"></div><p style="margin-top:24px" id="hsbalrule"></p><div class="ddgrid" id="hsbaldd"></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>4 · The glow</h2><p id="hsglowuse"></p></div><div class="hsglow"></div><div class="hsstops" id="hsstops"></div><p style="margin-top:18px" id="hsglowdir"></p><div class="ddgrid" id="hsglowdd"></div></div></section>
+<section class="band soft"><div class="wrap"><div class="sec-head"><h2>5 · Type</h2><p id="hsfam"></p></div><div id="hstype"></div><h3 style="margin-top:24px">Minimum sizes</h3><ul class="cvl" id="hsmin"></ul></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>6 · Grid and layout</h2><p id="hsgrid"></p></div>
   <div class="hsgrid"><span style="grid-column:1/-1">Full</span><span style="grid-column:span 8">2/3</span><span style="grid-column:span 4">1/3</span><span style="grid-column:span 6">1/2</span><span style="grid-column:span 6">1/2</span><span style="grid-column:span 4">1/3</span><span style="grid-column:span 4">1/3</span><span style="grid-column:span 4">1/3</span><span style="grid-column:span 3">1/4</span><span style="grid-column:span 3">1/4</span><span style="grid-column:span 3">1/4</span><span style="grid-column:span 3">1/4</span></div><ul class="ticks" id="hsrules"></ul></div></section>
 <section class="band soft"><div class="wrap"><div class="sec-head"><h2>Frames</h2><p>Every card, tile and photo uses the same frame. Hover any card on this page.</p></div>
   <div class="grid hs3"><a class="mini hsmini" href="#"><span class="mthumb"></span><span><b>Frame</b><br>2px pale blue at rest</span></a><a class="mini hsmini" href="#"><span class="mthumb"></span><span><b>Hover me</b><br>The frame turns into the glow</span></a><a class="mini hsmini" href="#"><span class="mthumb"></span><span><b>Thumbnail</b><br>8px in, corners 16 − 8 − 2 = 6px</span></a></div>
@@ -39,6 +36,10 @@ dynamic_heading: false
 <section class="band soft"><div class="wrap"><div class="sec-head"><h2>Location pills</h2><p>Where a photo was taken, on the photo itself.</p></div><table class="cstats hstab" id="hsloc"></table></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>Fold-outs, menu and forms</h2><p>Small parts that behave the same everywhere.</p></div><table class="cstats hstab" id="hsparts"></table></div></section>
 <section class="band soft"><div class="wrap"><div class="sec-head"><h2>Homepage</h2><p id="hshome"></p></div></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>Photography</h2><p id="hsphoto"></p></div><div class="grid hs3" id="hsphkinds"></div><div class="ddgrid" id="hsphdd" style="margin-top:24px"></div></div></section>
+<section class="band soft"><div class="wrap"><div class="sec-head"><h2>Tone of voice</h2><p id="hsvoice"></p></div><table class="cstats hstab hsdo" id="hsvoicetab"></table></div></section>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>Do's and don'ts</h2><p>The parts people get wrong most. ✓ do, ✕ don't.</p></div><table class="cstats hstab hsdo" id="hsdos"></table></div></section>
+<section class="band soft"><div class="wrap"><div class="sec-head"><h2>Across my brands</h2><p>Each business keeps its own colours and fonts. These things stay the same on every site.</p></div><ul class="cvl" id="hsacross"></ul><div style="overflow:auto;margin-top:24px"><table class="cstats hsbrands" id="hsbrands"></table></div></div></section>
 <section class="band"><div class="wrap"><div class="sec-head"><h2>Site rules</h2><p>Not style, logic: how the sites link to each other and behave. These apply to every site.</p></div><ol class="cvl" id="hsrules2"></ol></div></section>
 <section class="band soft"><div class="wrap"><div class="sec-head"><h2>One backend</h2><p>Every site loads the same two files. Edit them here and all sites update.</p></div>
   <div class="half"><div class="p hsbox"><h3>shared/brand/tokens.json</h3><p>The spec on this page: colours, glow, type, grid, frames, pills and motion.</p></div><div class="p hsbox"><h3>shared/brand/ui.css</h3><p>The same values as CSS, plus the frame and pill system. Loaded after each site's own stylesheet.</p></div></div>
@@ -54,6 +55,7 @@ dynamic_heading: false
 .hstab{margin-top:28px;width:100%;table-layout:fixed}.hstab th{width:33.333%}.hstab td{padding-left:calc(var(--gap) / 3)!important}
 @media(max-width:760px){.hs3{grid-template-columns:1fr}.hsrow{grid-template-columns:1fr}}
 </style>
+<section class="band"><div class="wrap"><div class="sec-head"><h2>Assets and versions</h2><p>Where the files live, and what changed when.</p></div><div class="half"><table class="cstats hstab" id="hsassets"></table><table class="cstats hstab" id="hsversions"></table></div></div></section>
 <script>
 fetch('shared/brand/tokens.json').then(r=>r.json()).then(T=>{
  const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),$=id=>document.getElementById(id),rows=a=>'<tbody>'+a.map(([k,v])=>`<tr><th scope="row">${e(k)}</th><td>${e(v)}</td></tr>`).join('')+'</tbody>';
@@ -71,6 +73,23 @@ fetch('shared/brand/tokens.json').then(r=>r.json()).then(T=>{
  if(T.location_pills)$('hsloc').innerHTML=rows(Object.entries(T.location_pills).map(cap));
  $('hsparts').innerHTML=rows([...Object.entries(T.fold_outs||{}).map(([k,v])=>['Fold-out '+k,v]),...Object.entries(T.menu||{}).map(([k,v])=>['Menu '+k,v]),...Object.entries(T.forms||{}).map(([k,v])=>['Form '+k,v])]);
  if(T.homepage)$('hshome').textContent=T.homepage;
+ const dd=(ok,no,vis)=>[...ok.map(t=>`<figure class="ddc ok">${vis?vis(t,1):''}<figcaption>✓ ${e(t)}</figcaption></figure>`),...no.map(t=>`<figure class="ddc no">${vis?vis(t,0):''}<figcaption>✕ ${e(t)}</figcaption></figure>`)].join('');
+ if(T.golden_rules)$('hsgolden').innerHTML=T.golden_rules.map(([h,t],i)=>`<div class="p hsbox"><h3>${i+1} · ${e(h)}</h3><p>${e(t)}</p></div>`).join('');
+ if(T.story){$('hsconcept').textContent=T.story.concept;$('hsheritage').textContent=T.story.heritage;$('hsmodern').textContent=T.story.modern;$('hsperso').innerHTML=T.story.personality.map(w=>`<span class="tmore">${e(w)}</span>`).join(' ')}
+ if(T.logo){const L=T.logo;$('hslogotxt').textContent=L.wordmark+'. Icon: '+L.icon+'.';const fx={'Rotate':'transform:rotate(-12deg)','Stretch or squash':'transform:scaleX(1.5)','Add shadows or effects':'text-shadow:3px 3px 0 #ff6fae,6px 6px 0 #418FDE','Recolour outside the glow':'color:#3c9b3c','Put on a busy photo without the tint':'','Add a box or border':'outline:2px solid #fff;outline-offset:6px','Low contrast':'color:#7f9cc4','Add words':''};
+  const vis=(t,ok)=>`<div class="ddv${t.includes('busy')?' busy':''}${t.startsWith('Ink on')?' light':''}"><span class="logo" style="${fx[t]||''}">Dr Jonathan <span>Wei</span>${t==='Add words'?' <small style="font-size:12px">since 1990!</small>':''}</span></div>`;
+  $('hslogodd').innerHTML=dd(L.dos,L.donts,vis);$('hslogotab').innerHTML=rows([['Wordmark',L.wordmark],['Icon',L.icon],['Clear space and size',L['clear space']]])}
+ if(T.colour_balance){const B=T.colour_balance;$('hsbalrule').textContent=B.rule;const cv={'White ground, blue lead, glow on the frame you hover':'background:#fff;box-shadow:inset 0 0 0 3px #418FDE','Ink band with white type and one glow line':'background:#0E1D33;border-bottom:4px solid #FF8A3D','Glow as a background':'background:var(--glow)','Orange takes over a section':'background:#FF8A3D','Grey text on blue (low contrast)':'background:#418FDE;color:#8fb4e0'};$('hsbaldd').innerHTML=dd(B.dos,B.donts,t=>`<div class="ddv" style="${cv[t]||''}"><b style="font:800 20px DINish,sans-serif;color:inherit">Kit launch</b></div>`)}
+ if(T.glow_rules){$('hsglowdir').textContent='Direction: '+T.glow.direction+'.';const g='#418FDE,#8e5cf0 38%,#ff6fae 68%,#FF8A3D',gv={'Top left to bottom right on frames, pills, rings and arrows':`linear-gradient(to bottom right,${g})`,'Bottom right to top left (reversed)':`linear-gradient(to top left,${g})`,'Straight left to right on a frame or pill':`linear-gradient(90deg,${g})`,'A stop skipped':'linear-gradient(to bottom right,#418FDE,#FF8A3D)','Other colours added':'linear-gradient(to bottom right,#418FDE,#3c9b3c,#ff6fae,#FF8A3D)','Whole page or body text':`linear-gradient(to bottom right,${g})`};
+  $('hsglowdd').innerHTML=dd(T.glow_rules.dos,T.glow_rules.donts,t=>gv[t]?`<div class="ddv"><span class="ddring" style="background:linear-gradient(#fff,#fff) padding-box,${gv[t]} border-box${t.startsWith('Whole')?';background:'+gv[t]:''}">${t.startsWith('Whole')?'Body text':'Pill'}</span></div>`:`<div class="ddv"><span class="ddring" style="background:linear-gradient(#fff,#fff) padding-box,linear-gradient(to bottom right,${g}) border-box">Pill</span></div>`)}
+ if(T.type&&T.type.minimums)$('hsmin').innerHTML=T.type.minimums.map(m=>`<li>${e(m)}</li>`).join('');
+ if(T.photography){const P=T.photography;$('hsphoto').textContent=P.style;$('hsphkinds').innerHTML=P.kinds.map(([k,t])=>`<div class="p hsbox"><h3>${e(k)}</h3><p>${e(t)}</p></div>`).join('');$('hsphdd').innerHTML=dd(P.dos,P.donts)}
+ if(T.voice){$('hsvoice').textContent=T.voice.summary;$('hsvoicetab').innerHTML='<thead><tr><th></th><td><b>✓ Do</b></td><td><b>✕ Don\'t</b></td></tr></thead><tbody>'+T.voice.examples.map(([k,a,b])=>`<tr><th scope="row">${e(k)}</th><td>“${e(a)}”</td><td>“${e(b)}”</td></tr>`).join('')+'</tbody>'}
+ if(T.components_dos)$('hsdos').innerHTML='<thead><tr><th></th><td><b>✓ Do</b></td><td><b>✕ Don\'t</b></td></tr></thead><tbody>'+T.components_dos.map(([k,a,b])=>`<tr><th scope="row">${e(k)}</th><td>${e(a)}</td><td>${e(b)}</td></tr>`).join('')+'</tbody>';
+ if(T.across_brands)$('hsacross').innerHTML=T.across_brands.map(r=>`<li>${e(r)}</li>`).join('');
+ if(T.brands)$('hsbrands').innerHTML='<thead><tr><th>Brand</th><th>What</th><th>Primary</th><th>Accent</th><th>Type</th><th>Theme</th></tr></thead><tbody>'+T.brands.map(r=>'<tr>'+r.map((c,i)=>i?`<td>${e(c)}</td>`:`<th scope="row">${e(c)}</th>`).join('')+'</tr>').join('')+'</tbody>';
+ if(T.assets)$('hsassets').innerHTML=rows(T.assets);
+ if(T.versions)$('hsversions').innerHTML=rows(T.versions.map(([v,dt,t])=>[v+' · '+dt,t]));
  $('hsrules2').innerHTML=(T.rules||[]).map(r=>`<li>${e(r)}</li>`).join('');$('hsver').textContent=`Version ${T.version}, ${T.updated}. Shared from ${T.shared_url}`;
 }).catch(()=>{});
 document.querySelectorAll('.hsmini,.btns a[href="#"],.icons a[href="#"]').forEach(a=>a.addEventListener('click',ev=>ev.preventDefault()));
