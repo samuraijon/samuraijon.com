@@ -1,4 +1,5 @@
 - id: stickers
+  hero: images/banners/custom-bike-name-stickers.jpg
   title: Bike name stickers
   summary: I'd been making name stickers for my own bikes for a while, and so many people at the club asked for one that I built a little shop for it.
   image: images/old/graphic-design-05.jpg
@@ -13,6 +14,7 @@
   - Club colours for WTOS Delft, RWC Ahoy and De Spartaan
   site_url: sites/frametag/
 - id: consulting
+  hero: images/banners/consulting.jpg
   title: Scientific & engineering consulting
   summary: Data, statistics, medical device R&D and regulatory, from a biomedical engineer and former notified body auditor.
   image: images/old/consulting-03.jpg
@@ -32,6 +34,7 @@
   - images/old/research-05.jpg
   thumb: images/services/consulting.jpg
 - id: studio
+  hero: images/banners/cycling-team-kit-design.jpg
   title: Cycling design studio
   summary: Cycling kits, team identities, photo days, websites and bike name stickers.
   image: images/old/graphic-design-01.jpg
@@ -52,6 +55,7 @@
   - images/old/graphic-design-02.jpg
   thumb: images/services/studio.jpg
 - id: film
+  hero: images/banners/special-effects.jpg
   title: Special effects engineering
   summary: Custom-engineered practical effects for film, practical first and enhanced digitally.
   image: images/old/special-effects-02.jpg
@@ -70,6 +74,7 @@
   - images/old/in-front-of-the-lens-15.jpg
   thumb: images/services/film.jpg
 - id: experiences
+  hero: images/banners/wanderlust.jpg
   title: Boutique cycling experiences
   summary: Curated cycling trips through Europe and Australia, with routes, stays and guided riding.
   image: images/old/consulting-04.jpg

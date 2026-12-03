@@ -1,4 +1,5 @@
 - id: graphic-design
+  hero: images/banners/graphic-and-digital-design.jpg
   title: Graphic and digital design
   summary: Cycling kits, house styles, bike name stickers and scientific posters.
   unit: designs
@@ -264,6 +265,7 @@
     Stickers: 'Name stickers for bikes: your name and flag, clean type and tough materials. Simple on purpose, so it''s readable at a glance and doesn''t clutter the frame.'
     Posters: Conferences are my excuse to go all out in Illustrator and Photoshop. People still remember my slides for being pretty, which I'll take. I usually work within the institution's house style and graphics, and just make them look better.
 - id: photography
+  hero: images/banners/behind-the-lens.jpg
   title: Photography
   summary: Mountain passes and places my bike takes me, and studio photoshoots.
   unit: photos
@@ -531,6 +533,7 @@
   group_sections: true
   default_filter: Outdoors
 - id: videos
+  hero: images/banners/content-creation.jpg
   title: Videos & reels
   summary: Reels, talks and videos I’ve shot, edited and presented.
   unit: videos
@@ -609,6 +612,7 @@
     vertical: false
     scene: dawn,61
 - id: film-effects
+  hero: images/banners/special-effects.jpg
   title: Film effects & stunts
   summary: Practical blood squibs and arrow hits, engineered and performed.
   unit: effects
@@ -650,6 +654,7 @@
     scene: x,Effects,bp
     body: '<p>A practical arrow hit: the arrow appears in the costume on cue, with blood, without anything being fired at the actor. Built and rigged into a down vest so it can be reset quickly between takes.</p>'
 - id: social-media
+  hero: images/banners/content-creation.jpg
   title: Social media & community
   summary: Brand ambassador, subreddit moderator, Wikipedia editor and content creator.
   unit: ''
@@ -673,6 +678,7 @@
     scene: day,47
     body: '<p>What happens to all the photos and videos: curated, edited and published, from Instagram reels to YouTube. I also give back to the communities I learn from.</p><h3>Canyon and Specialized brand ambassador</h3><p>Representing two of the bike brands I ride, on the road and online.</p><h3>Reddit moderator</h3><p>I help moderate the Canyon and Specialized subreddits and r/Delft, and answer questions on cycling, life abroad, research and pets.</p><h3>Wikipedia editor</h3><p>I wrote the articles on cycling kit, cycling jersey, bullet hit squibs and dead character costumes, and modelled and shot open-source photos for them.</p><h3>Instagram</h3><p>Holiday spam highlights, mostly bikes, travel and cats.</p><p>Find me as <a href="https://www.reddit.com/user/samuraijon">u/samuraijon</a> on Reddit and <a href="https://instagram.com/mecharoo">@mecharoo</a> on Instagram and YouTube.</p>'
 - id: comp-card
+  hero: images/banners/in-front-of-the-lens.jpg
   title: Model comp card
   summary: 'Sports and cycling modelling: measurements and bookings.'
   unit: ''
