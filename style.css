@@ -1004,9 +1004,17 @@ section .more{--tw:calc((100cqw - 36px) / 6 - 17px)}
 #gal .gi .gt,#gal .gi .gc{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 /* close button in the top menu on phones and tablets */
 html body .top .hclose{display:none!important}
-@media(max-width:860px){
+@media(max-width:600px){
  html body.fold-open .top .hclose{display:inline-grid!important;place-items:center;position:static!important;width:44px;height:44px;flex:none;margin-left:10px;border-radius:50%}
  html body .fold .fclose{display:none!important}
 }
 html body .top .hcli{display:none}
-@media(max-width:860px){html body.fold-open .top .hcli{display:flex;align-items:center}html body.fold-open .top .hclose{margin-left:0!important}}
+@media(max-width:600px){html body.fold-open .top .hcli{display:flex;align-items:center}html body.fold-open .top .hclose{margin-left:0!important}}
+
+/* menu pills that wrap onto a second line get a little breathing room */
+.top ul{row-gap:10px!important;flex-wrap:wrap}
+/* expanded small cards: picture fills the left half, flush to the frame like the main cards */
+.minis .mini{padding:0!important;gap:0!important;overflow:hidden}
+.minis .mini .mthumb{border-radius:0!important;height:auto!important;aspect-ratio:16/10!important;align-self:start;margin:0!important;border:0!important}
+.minis .mini .mthumb img,.minis .mini .mthumb .scene{border-radius:0!important;width:100%;height:100%!important;object-fit:cover}
+.minis .mini .mtxt{padding:12px 14px}

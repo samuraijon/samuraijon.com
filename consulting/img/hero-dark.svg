@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1320"/><stop offset="1" stop-color="#0f1d33"/></linearGradient>
+<radialGradient id="glow" cx="0.74" cy="0.45" r="0.5"><stop offset="0" stop-color="#8e5cf0" stop-opacity="0.16"/><stop offset="1" stop-color="#8e5cf0" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="720" fill="url(#b)"/><rect width="1600" height="720" fill="url(#glow)"/>
+<path d="M0 0V720" stroke="#15233a" stroke-width="1.2"/>
+<path d="M40 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M80 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M120 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M160 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M200 0V720" stroke="#15233a" stroke-width="1.2"/>
+<path d="M240 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M280 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M320 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M360 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M400 0V720" stroke="#15233a" stroke-width="1.2"/>
+<path d="M440 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M480 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M520 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M560 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M600 0V720" stroke="#15233a" stroke-width="1.2"/>
+<path d="M640 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M680 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M720 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M760 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M800 0V720" stroke="#15233a" stroke-width="1.2"/>
+<path d="M840 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M880 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M920 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M960 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1000 0V720" stroke="#15233a" stroke-width="1.2"/>
+<path d="M1040 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1080 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1120 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1160 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1200 0V720" stroke="#15233a" stroke-width="1.2"/>
+<path d="M1240 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1280 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1320 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1360 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1400 0V720" stroke="#15233a" stroke-width="1.2"/>
+<path d="M1440 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1480 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1520 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M1560 0V720" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 0H1600" stroke="#15233a" stroke-width="1.2"/>
+<path d="M0 40H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 80H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 120H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 160H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 200H1600" stroke="#15233a" stroke-width="1.2"/>
+<path d="M0 240H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 280H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 320H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 360H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 400H1600" stroke="#15233a" stroke-width="1.2"/>
+<path d="M0 440H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 480H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 520H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 560H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 600H1600" stroke="#15233a" stroke-width="1.2"/>
+<path d="M0 640H1600" stroke="#15233a" stroke-width="0.6"/>
+<path d="M0 680H1600" stroke="#15233a" stroke-width="0.6"/>
+<polyline points="0,600 30,600 38,592 46,600 60,600 66,614 74,510 82,630 90,600 120,600 140,582 160,600 200,600 200,600 230,600 238,592 246,600 260,600 266,614 274,510 282,630 290,600 320,600 340,582 360,600 400,600 400,600 430,600 438,592 446,600 460,600 466,614 474,510 482,630 490,600 520,600 540,582 560,600 600,600 600,600 630,600 638,592 646,600 660,600 666,614 674,510 682,630 690,600 720,600 740,582 760,600 800,600 800,600 830,600 838,592 846,600 860,600 866,614 874,510 882,630 890,600 920,600 940,582 960,600 1000,600 1000,600 1030,600 1038,592 1046,600 1060,600 1066,614 1074,510 1082,630 1090,600 1120,600 1140,582 1160,600 1200,600 1200,600 1230,600 1238,592 1246,600 1260,600 1266,614 1274,510 1282,630 1290,600 1320,600 1340,582 1360,600 1400,600 1400,600 1430,600 1438,592 1446,600 1460,600 1466,614 1474,510 1482,630 1490,600 1520,600 1540,582 1560,600 1600,600" fill="none" stroke="#8e5cf0" stroke-opacity="0.35" stroke-width="2.5" stroke-linejoin="round"/>
+<g fill="none" stroke="#9fb3cc" stroke-opacity="0.55" stroke-width="2"><circle cx="1210" cy="230" r="62"/><circle cx="1210" cy="230" r="44" stroke-dasharray="4 6"/><path d="M1238 280 L1280 350 C1300 390 1302 460 1288 660 L1262 660 C1268 490 1260 400 1230 360 Z"/></g>
+<rect x="1274" y="430" width="14" height="22" rx="2" fill="#ff6fae" fill-opacity="0.6"/>
+<rect x="1280" y="500" width="14" height="22" rx="2" fill="#ff6fae" fill-opacity="0.6"/>
+<rect x="1276" y="570" width="14" height="22" rx="2" fill="#ff6fae" fill-opacity="0.6"/>
+<path d="M1302 441 H1360 M1308 511 H1360" stroke="#9fb3cc" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="3 5"/>
+<text x="1370" y="446" font-family="IBM Plex Mono,monospace" font-size="15" fill="#9fb3cc" fill-opacity="0.65">strain gauge</text>
+<text x="1370" y="516" font-family="IBM Plex Mono,monospace" font-size="15" fill="#9fb3cc" fill-opacity="0.65">IMU</text>
+<path d="M1148 148 H1272 M1148 142 v12 M1272 142 v12" stroke="#9fb3cc" stroke-opacity="0.45" stroke-width="1.5"/>
+<text x="1210" y="136" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#9fb3cc" fill-opacity="0.65">Ø 36 mm</text>
+<g fill="none" stroke="#9fb3cc" stroke-opacity="0.5" stroke-width="2"><rect x="1330" y="96" width="170" height="96" rx="40"/><rect x="1350" y="116" width="130" height="56" rx="26" stroke-dasharray="4 5"/></g>
+<circle cx="1375" cy="144" r="6" fill="#8e5cf0" fill-opacity="0.5"/>
+<circle cx="1402" cy="144" r="6" fill="#8e5cf0" fill-opacity="0.5"/>
+<circle cx="1429" cy="144" r="6" fill="#8e5cf0" fill-opacity="0.5"/>
+<circle cx="1456" cy="144" r="6" fill="#8e5cf0" fill-opacity="0.5"/>
+<text x="1415" y="226" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" fill="#9fb3cc" fill-opacity="0.65">ECG · HR · RR</text>
+<path d="M48 60h24M60 48v24" stroke="#9fb3cc" stroke-opacity="0.4" stroke-width="1.5"/>
+<path d="M1528 60h24M1540 48v24" stroke="#9fb3cc" stroke-opacity="0.4" stroke-width="1.5"/>
+<path d="M48 660h24M60 648v24" stroke="#9fb3cc" stroke-opacity="0.4" stroke-width="1.5"/>
+<path d="M1528 660h24M1540 648v24" stroke="#9fb3cc" stroke-opacity="0.4" stroke-width="1.5"/>
+</svg>

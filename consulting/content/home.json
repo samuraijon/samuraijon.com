@@ -1,0 +1,177 @@
+{
+ "hero": {
+  "label": "Science & engineering · Data analytics · Quality & regulatory",
+  "title": "Engineering, data and regulatory consulting for medtech",
+  "lead": "One senior consultant from idea to market: design and test your device, make sense of your data, and get it certified.",
+  "facts": [
+   {
+    "big": "Remote or on-site",
+    "small": "Worldwide"
+   },
+   {
+    "big": "EN · 中文 · NL",
+    "small": "Native English & Mandarin, professional Dutch"
+   }
+  ]
+ },
+ "pillars": [
+  {
+   "href": "engineering.html",
+   "label": "Science & engineering",
+   "title": "From idea to launch",
+   "text": "Biomedical science and engineering R&D: concept, design, CAD, prototyping, testing and design transfer for medical devices.",
+   "points": [
+    "Idea & concept development",
+    "CAD, simulation & rapid prototyping",
+    "Biomechanical testing & imaging",
+    "Design transfer & launch"
+   ],
+   "icon": "cube"
+  },
+  {
+   "href": "data.html",
+   "label": "Data analytics",
+   "title": "From raw data to clear answers",
+   "text": "Modelling, statistics and AI for physiology, images, immunology, populations and sports.",
+   "points": [
+    "Predictive modelling & AI",
+    "Physiological signals & images",
+    "Cycling & sports performance",
+    "Medtech & clinical statistics"
+   ],
+   "icon": "brain"
+  },
+  {
+   "href": "qara.html",
+   "label": "Quality & regulatory",
+   "title": "From QMS to certificate",
+   "text": "ISO 13485, EU MDR, MDSAP, FDA and TGA, for medtech startups and SMEs.",
+   "points": [
+    "QMS & eQMS set-up",
+    "Audits & gap assessments",
+    "Regulatory strategy & launch",
+    "Technical & clinical documentation"
+   ],
+   "icon": "shield"
+  }
+ ],
+ "journey": {
+  "title": "One partner, from idea to market",
+  "lead": "Most medtech projects need all three. With one consultant, nothing gets lost between design, evidence and regulatory work.",
+  "steps": [
+   {
+    "t": "Idea",
+    "d": "A clinical question or a concept.",
+    "href": "engineering.html"
+   },
+   {
+    "t": "Science & engineering",
+    "d": "Design, prototype and test.",
+    "href": "engineering.html"
+   },
+   {
+    "t": "Data & evidence",
+    "d": "Statistics, validation and clinical data.",
+    "href": "data.html"
+   },
+   {
+    "t": "Quality & regulatory",
+    "d": "QMS, technical file and certification.",
+    "href": "qara.html"
+   },
+   {
+    "t": "Market",
+    "d": "Launch, post-market data and improvement.",
+    "href": "qara.html"
+   }
+  ]
+ },
+ "who": {
+  "title": "Who I work with",
+  "items": [
+   {
+    "t": "Clinicians",
+    "d": "Turn an everyday clinical question into a device, or make clinical sense of your data.",
+    "icon": "steth"
+   },
+   {
+    "t": "Startups & SMEs",
+    "d": "Senior capacity without a full-time hire.",
+    "icon": "rocket"
+   },
+   {
+    "t": "Scientists & researchers",
+    "d": "From results to a product or spin-out.",
+    "icon": "flask"
+   },
+   {
+    "t": "Engineers & R&D teams",
+    "d": "An extra pair of hands, or a second opinion.",
+    "icon": "tool"
+   },
+   {
+    "t": "Athletes & teams",
+    "d": "Performance, pacing and recovery from your data.",
+    "icon": "bike"
+   },
+   {
+    "t": "Brands",
+    "d": "Product testing and data-driven stories.",
+    "icon": "briefcase"
+   },
+   {
+    "t": "Universities & incubators",
+    "d": "Translation, due diligence and grant support.",
+    "icon": "users"
+   },
+   {
+    "t": "Government & public health",
+    "d": "Population models and scenario analysis.",
+    "icon": "globe"
+   }
+  ]
+ },
+ "budget": {
+  "label": "Startups welcome",
+  "title": "One-person startup or growing SME, I'll work with your budget.",
+  "lead": "Tell me what you can spend and we'll plan what gets you furthest. Start early: good design records, clean data and a lean QMS cost far less now than catching up later."
+ },
+ "why": {
+  "title": "Engineer, scientist, auditor, founder: I've sat in every chair",
+  "lead": "PhD in biomedical engineering, qualified medical device auditor, and now a medtech founder myself.",
+  "points": [
+   {
+    "t": "Implant R&D",
+    "d": "Class III instrumented hip implants at TU Delft.",
+    "icon": "bone"
+   },
+   {
+    "t": "Wearable algorithms",
+    "d": "ECG, heart rate and respiration at TNO.",
+    "icon": "pulse"
+   },
+   {
+    "t": "Qualified auditor",
+    "d": "ISO 13485, EU MDR and MDSAP lead auditor.",
+    "icon": "shield"
+   },
+   {
+    "t": "Founder",
+    "d": "Spin-off, startups and patent filings.",
+    "icon": "rocket"
+   }
+  ]
+ },
+ "pricing": {
+  "title": "Clear, simple, flexible rates",
+  "lead": "One transparent rate for engineering, data and regulatory work. Pay per project, by the hour or day, or as a monthly block: whatever suits your budget."
+ },
+ "cta": {
+  "title": "Tell me what you're working on.",
+  "lead": "A short, free call is usually enough to know whether I can help, and how much it would involve."
+ },
+ "examples": {
+  "title": "A taste of the work",
+  "lead": "Illustrative sample data and real datasets, each labelled. Hover a chart to read the values."
+ }
+}

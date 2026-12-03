@@ -11,7 +11,7 @@
   - Road-sign fonts, your colours and a proper outline
   - Plotter-cut and shipped from Delft
   - Club colours for WTOS Delft, RWC Ahoy and De Spartaan
-  site_url: ''
+  site_url: frametag/
 - id: consulting
   title: Scientific & engineering consulting
   summary: Data, statistics, medical device R&D and regulatory, from a biomedical engineer and former notified body auditor.
@@ -22,7 +22,7 @@
   - Regulatory strategy and quality systems
   - 'Engineering analysis: CAD, FEA and prototyping'
   - Technical writing and proofreading
-  site_url: ''
+  site_url: consulting/
   images:
   - images/old/consulting-03.jpg
   - images/old/research-24.jpg

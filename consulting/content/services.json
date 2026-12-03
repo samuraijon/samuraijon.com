@@ -1,0 +1,52 @@
+{
+  "startingPoints": [
+    {
+      "title": "MDR & ISO 13485 crash course",
+      "text": "The regulations, your device and your route, explained in half a day."
+    },
+    {
+      "title": "Regulatory scoping",
+      "text": "Intended purpose, classification, route, timeline and cost estimate."
+    },
+    {
+      "title": "QMS health check",
+      "text": "A quick, graded look at your QMS against ISO 13485, MDR or QMSR."
+    },
+    {
+      "title": "Internal or supplier audit",
+      "text": "An independent ISO 13485 internal audit, or an audit of a critical supplier, on your behalf."
+    },
+    {
+      "title": "Start-up QMS foundation",
+      "text": "A right-sized ISO 13485 QMS and eQMS, set up with your team."
+    },
+    {
+      "title": "Design file review",
+      "text": "A check of your design history file, medical device file, DMR and DHR for gaps and traceability."
+    },
+    {
+      "title": "Technical documentation",
+      "text": "Your MDR technical file structured, written or reviewed."
+    },
+    {
+      "title": "Clinical evaluation support",
+      "text": "Literature search and review, CEP and CER drafting or review."
+    },
+    {
+      "title": "Certification readiness",
+      "text": "Notified body selection, audit planning and a full mock audit."
+    },
+    {
+      "title": "PMS & vigilance set-up",
+      "text": "PMS and PMCF plans, PSUR or PMSR, complaint and vigilance flows."
+    },
+    {
+      "title": "SaMD compliance",
+      "text": "Rule 11 classification, IEC 62304 lifecycle, software risk, cybersecurity, and a review of your dev toolchain."
+    },
+    {
+      "title": "Outsourced QA/RA or PRRC",
+      "text": "A named, part-time head of quality and regulatory, on a retainer."
+    }
+  ]
+}

@@ -1,0 +1,937 @@
+{
+ "name": "Colour of the peloton",
+ "version": "2026-11-19",
+ "owner": "Shared resources (samuraijon)",
+ "description": "Dominant jersey colour per WorldTour team lineage and season. Sourced seasons cite a kit launch; editorial seasons still need a source.",
+ "families": {
+  "Navy": "Navy",
+  "Blue": "Blue",
+  "Light blue": "Light blue & turquoise",
+  "Turquoise": "Light blue & turquoise",
+  "White": "White & silver",
+  "Silver": "White & silver",
+  "Red": "Red",
+  "Pink": "Pink",
+  "Purple": "Purple",
+  "Orange": "Orange",
+  "Yellow": "Yellow",
+  "Green": "Green",
+  "Black": "Black"
+ },
+ "palette": {
+  "Navy": "#2f4fa8",
+  "Blue": "#418FDE",
+  "Light blue & turquoise": "#5fd0e6",
+  "White & silver": "#e8edf4",
+  "Red": "#e5484d",
+  "Pink": "#ff6fae",
+  "Purple": "#8e5cf0",
+  "Orange": "#FF8A3D",
+  "Yellow": "#FFD60A",
+  "Green": "#30a46c",
+  "Black": "#4b5466"
+ },
+ "men": {
+  "Ineos Grenadiers": [
+   {
+    "from": 2010,
+    "to": 2018,
+    "colour": "Black",
+    "source": null
+   },
+   {
+    "from": 2019,
+    "to": 2023,
+    "colour": "Navy",
+    "source": null
+   },
+   {
+    "from": 2024,
+    "to": 2024,
+    "colour": "Orange",
+    "source": "cngob"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Orange",
+    "source": "tm26"
+   }
+  ],
+  "UAE Team Emirates-XRG": [
+   {
+    "from": 2017,
+    "to": 2026,
+    "colour": "White",
+    "source": "uaew"
+   }
+  ],
+  "Visma-Lease a Bike": [
+   {
+    "from": 2003,
+    "to": 2009,
+    "colour": "Orange",
+    "source": null,
+    "editorial": true
+   },
+   {
+    "from": 2010,
+    "to": 2011,
+    "colour": "Orange",
+    "source": null
+   },
+   {
+    "from": 2012,
+    "to": 2012,
+    "colour": "Orange",
+    "source": "blanco"
+   },
+   {
+    "from": 2013,
+    "to": 2013,
+    "colour": "Blue",
+    "source": "wf23"
+   },
+   {
+    "from": 2014,
+    "to": 2014,
+    "colour": "Green",
+    "source": "wf23"
+   },
+   {
+    "from": 2015,
+    "to": 2015,
+    "colour": "Yellow",
+    "source": "lnj15"
+   },
+   {
+    "from": 2016,
+    "to": 2016,
+    "colour": "Yellow",
+    "source": null
+   },
+   {
+    "from": 2017,
+    "to": 2018,
+    "colour": "Yellow",
+    "source": "lnj18"
+   },
+   {
+    "from": 2019,
+    "to": 2025,
+    "colour": "Yellow",
+    "source": null
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Yellow",
+    "source": "brj26"
+   }
+  ],
+  "EF Education-EasyPost": [
+   {
+    "from": 2015,
+    "to": 2015,
+    "colour": "Green",
+    "source": "efc"
+   },
+   {
+    "from": 2016,
+    "to": 2017,
+    "colour": "Green",
+    "source": null
+   },
+   {
+    "from": 2019,
+    "to": 2025,
+    "colour": "Pink",
+    "source": "efr"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Pink",
+    "source": "assosEF"
+   }
+  ],
+  "Bahrain Victorious": [
+   {
+    "from": 2017,
+    "to": 2018,
+    "colour": "Red",
+    "source": "bah"
+   },
+   {
+    "from": 2019,
+    "to": 2023,
+    "colour": "Red",
+    "source": null
+   },
+   {
+    "from": 2024,
+    "to": 2024,
+    "colour": "White",
+    "source": "bahw"
+   }
+  ],
+  "Groupama-FDJ United": [
+   {
+    "from": 2010,
+    "to": 2025,
+    "colour": "Blue",
+    "source": null
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Blue",
+    "source": "fdj9"
+   }
+  ],
+  "Lidl-Trek": [
+   {
+    "from": 2014,
+    "to": 2014,
+    "colour": "Black",
+    "source": "tfr14"
+   },
+   {
+    "from": 2015,
+    "to": 2015,
+    "colour": "Black",
+    "source": "tfr15"
+   },
+   {
+    "from": 2018,
+    "to": 2019,
+    "colour": "Red",
+    "source": "trk"
+   },
+   {
+    "from": 2022,
+    "to": 2022,
+    "colour": "White",
+    "source": "trk22"
+   },
+   {
+    "from": 2024,
+    "to": 2025,
+    "colour": "Navy",
+    "source": null
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Navy",
+    "source": "lt26"
+   }
+  ],
+  "Movistar": [
+   {
+    "from": 2011,
+    "to": 2021,
+    "colour": "Navy",
+    "source": null
+   },
+   {
+    "from": 2022,
+    "to": 2022,
+    "colour": "Navy",
+    "source": "rou22"
+   },
+   {
+    "from": 2023,
+    "to": 2024,
+    "colour": "Navy",
+    "source": null
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "White",
+    "source": "cw25"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "White",
+    "source": "tdu26"
+   }
+  ],
+  "Soudal Quick-Step": [
+   {
+    "from": 2003,
+    "to": 2009,
+    "colour": "Blue",
+    "source": null,
+    "editorial": true
+   },
+   {
+    "from": 2010,
+    "to": 2022,
+    "colour": "Blue",
+    "source": null
+   },
+   {
+    "from": 2023,
+    "to": 2023,
+    "colour": "White",
+    "source": "qs23"
+   },
+   {
+    "from": 2024,
+    "to": 2024,
+    "colour": "White",
+    "source": null
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "Navy",
+    "source": "qs25"
+   }
+  ],
+  "Red Bull-Bora-Hansgrohe": [
+   {
+    "from": 2018,
+    "to": 2023,
+    "colour": "Green",
+    "source": null
+   },
+   {
+    "from": 2024,
+    "to": 2024,
+    "colour": "Green",
+    "source": "bora2"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "Navy",
+    "source": "cw25"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "White",
+    "source": "rb26"
+   }
+  ],
+  "Jayco AlUla": [
+   {
+    "from": 2012,
+    "to": 2016,
+    "colour": "Navy",
+    "source": null
+   },
+   {
+    "from": 2017,
+    "to": 2017,
+    "colour": "Navy",
+    "source": "ge2"
+   },
+   {
+    "from": 2018,
+    "to": 2018,
+    "colour": "Black",
+    "source": "ge3"
+   },
+   {
+    "from": 2019,
+    "to": 2020,
+    "colour": "Black",
+    "source": null
+   },
+   {
+    "from": 2021,
+    "to": 2021,
+    "colour": "White",
+    "source": "bexW21"
+   },
+   {
+    "from": 2022,
+    "to": 2022,
+    "colour": "Light blue",
+    "source": "bexCol"
+   }
+  ],
+  "XDS Astana": [
+   {
+    "from": 2007,
+    "to": 2009,
+    "colour": "Turquoise",
+    "source": null,
+    "editorial": true
+   },
+   {
+    "from": 2010,
+    "to": 2024,
+    "colour": "Turquoise",
+    "source": "sbsast"
+   }
+  ],
+  "Decathlon CMA CGM": [
+   {
+    "from": 2003,
+    "to": 2009,
+    "colour": "White",
+    "source": null,
+    "editorial": true
+   },
+   {
+    "from": 2010,
+    "to": 2016,
+    "colour": "White",
+    "source": null
+   },
+   {
+    "from": 2017,
+    "to": 2017,
+    "colour": "White",
+    "source": "cn17ag"
+   },
+   {
+    "from": 2018,
+    "to": 2020,
+    "colour": "White",
+    "source": null
+   },
+   {
+    "from": 2021,
+    "to": 2021,
+    "colour": "White",
+    "source": "ag21"
+   },
+   {
+    "from": 2022,
+    "to": 2023,
+    "colour": "White",
+    "source": null
+   },
+   {
+    "from": 2024,
+    "to": 2024,
+    "colour": "Light blue",
+    "source": "dec24b"
+   },
+   {
+    "from": 2025,
+    "to": 2026,
+    "colour": "Blue",
+    "source": null
+   }
+  ],
+  "Lotto Intermarché": [
+   {
+    "from": 2003,
+    "to": 2011,
+    "colour": "Red",
+    "source": null,
+    "editorial": true
+   },
+   {
+    "from": 2012,
+    "to": 2016,
+    "colour": "Red",
+    "source": null
+   },
+   {
+    "from": 2017,
+    "to": 2017,
+    "colour": "Red",
+    "source": "cn17"
+   },
+   {
+    "from": 2018,
+    "to": 2025,
+    "colour": "Red",
+    "source": null
+   }
+  ],
+  "Picnic PostNL": [
+   {
+    "from": 2024,
+    "to": 2024,
+    "colour": "Light blue",
+    "source": "dsm24"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "Purple",
+    "source": "pic25"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Purple",
+    "source": "dom26"
+   }
+  ],
+  "NSN Cycling Team": [
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Light blue",
+    "source": "nsn"
+   }
+  ],
+  "Alpecin-Premier Tech": [
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "Silver",
+    "source": "tm25"
+   }
+  ],
+  "Intermarché-Wanty": [
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "Red",
+    "source": "tm25"
+   }
+  ],
+  "Cofidis": [
+   {
+    "from": 2003,
+    "to": 2009,
+    "colour": "Red",
+    "source": null,
+    "editorial": true
+   },
+   {
+    "from": 2010,
+    "to": 2019,
+    "colour": "Red",
+    "source": null
+   },
+   {
+    "from": 2020,
+    "to": 2020,
+    "colour": "Red",
+    "source": "nalCof"
+   },
+   {
+    "from": 2021,
+    "to": 2022,
+    "colour": "Red",
+    "source": null
+   },
+   {
+    "from": 2023,
+    "to": 2023,
+    "colour": "Red",
+    "source": "vrCof"
+   },
+   {
+    "from": 2024,
+    "to": 2026,
+    "colour": "Red",
+    "source": null
+   }
+  ],
+  "Arkéa-B&B Hotels": [
+   {
+    "from": 2023,
+    "to": 2023,
+    "colour": "Red",
+    "source": "gcn24"
+   }
+  ],
+  "Caja Rural-Seguros RGA": [
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Green",
+    "source": "caja26"
+   }
+  ]
+ },
+ "women": {
+  "SD Worx-Protime": [
+   {
+    "from": 2016,
+    "to": 2016,
+    "colour": "Orange",
+    "source": null
+   },
+   {
+    "from": 2017,
+    "to": 2017,
+    "colour": "Navy",
+    "source": "sdwSan"
+   },
+   {
+    "from": 2018,
+    "to": 2020,
+    "colour": "Orange",
+    "source": "sdwO"
+   },
+   {
+    "from": 2021,
+    "to": 2021,
+    "colour": "Purple",
+    "source": "sdw21"
+   },
+   {
+    "from": 2022,
+    "to": 2022,
+    "colour": "Pink",
+    "source": "sdw22"
+   }
+  ],
+  "Canyon//SRAM zondacrypto": [
+   {
+    "from": 2016,
+    "to": 2016,
+    "colour": "Black",
+    "source": "cs16"
+   },
+   {
+    "from": 2017,
+    "to": 2020,
+    "colour": "Purple",
+    "source": null
+   },
+   {
+    "from": 2021,
+    "to": 2021,
+    "colour": "Navy",
+    "source": "cs21"
+   },
+   {
+    "from": 2022,
+    "to": 2022,
+    "colour": "Pink",
+    "source": "cs22"
+   }
+  ],
+  "Lidl-Trek women": [
+   {
+    "from": 2019,
+    "to": 2019,
+    "colour": "Navy",
+    "source": "trkW"
+   },
+   {
+    "from": 2020,
+    "to": 2020,
+    "colour": "Navy",
+    "source": "trk20"
+   },
+   {
+    "from": 2021,
+    "to": 2021,
+    "colour": "Blue",
+    "source": null
+   },
+   {
+    "from": 2024,
+    "to": 2026,
+    "colour": "Navy",
+    "source": null
+   }
+  ],
+  "FDJ United-SUEZ": [
+   {
+    "from": 2021,
+    "to": 2021,
+    "colour": "White",
+    "source": "fdjW"
+   },
+   {
+    "from": 2022,
+    "to": 2022,
+    "colour": "Navy",
+    "source": "fdjW"
+   },
+   {
+    "from": 2023,
+    "to": 2026,
+    "colour": "Blue",
+    "source": null
+   }
+  ],
+  "Movistar women": [
+   {
+    "from": 2018,
+    "to": 2021,
+    "colour": "Navy",
+    "source": null
+   },
+   {
+    "from": 2022,
+    "to": 2022,
+    "colour": "Navy",
+    "source": "rou22"
+   },
+   {
+    "from": 2023,
+    "to": 2024,
+    "colour": "Navy",
+    "source": null
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "White",
+    "source": "cw25"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "White",
+    "source": "tdu26"
+   }
+  ],
+  "UAE Team ADQ": [
+   {
+    "from": 2022,
+    "to": 2022,
+    "colour": "Pink",
+    "source": "adq22"
+   },
+   {
+    "from": 2023,
+    "to": 2024,
+    "colour": "Pink",
+    "source": null
+   }
+  ],
+  "Liv AlUla Jayco": [
+   {
+    "from": 2017,
+    "to": 2017,
+    "colour": "Navy",
+    "source": null
+   },
+   {
+    "from": 2018,
+    "to": 2018,
+    "colour": "Black",
+    "source": "geW"
+   },
+   {
+    "from": 2019,
+    "to": 2020,
+    "colour": "Black",
+    "source": null
+   },
+   {
+    "from": 2022,
+    "to": 2022,
+    "colour": "Purple",
+    "source": "bexCol"
+   },
+   {
+    "from": 2023,
+    "to": 2023,
+    "colour": "White",
+    "source": "gcn24"
+   },
+   {
+    "from": 2024,
+    "to": 2024,
+    "colour": "Purple",
+    "source": "gcn24"
+   },
+   {
+    "from": 2025,
+    "to": 2026,
+    "colour": "Purple",
+    "source": null
+   }
+  ],
+  "Picnic PostNL women": [
+   {
+    "from": 2024,
+    "to": 2024,
+    "colour": "Light blue",
+    "source": "dsm24"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "Purple",
+    "source": "pic25"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Purple",
+    "source": "dom26"
+   }
+  ],
+  "Visma-Lease a Bike women": [
+   {
+    "from": 2021,
+    "to": 2024,
+    "colour": "Yellow",
+    "source": null
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "Yellow",
+    "source": "cw25"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Yellow",
+    "source": "brj26"
+   }
+  ],
+  "EF Education-Oatly": [
+   {
+    "from": 2024,
+    "to": 2024,
+    "colour": "Pink",
+    "source": null
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "Pink",
+    "source": "cw25"
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Pink",
+    "source": "assosEF"
+   }
+  ],
+  "Fenix-Premier Tech": [
+   {
+    "from": 2023,
+    "to": 2023,
+    "colour": "Blue",
+    "source": "cn23"
+   },
+   {
+    "from": 2024,
+    "to": 2024,
+    "colour": "Orange",
+    "source": "cw24"
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "Orange",
+    "source": null
+   },
+   {
+    "from": 2026,
+    "to": 2026,
+    "colour": "Orange",
+    "source": "dom26"
+   }
+  ],
+  "Uno-X Mobility women": [
+   {
+    "from": 2022,
+    "to": 2026,
+    "colour": "Red",
+    "source": null
+   }
+  ],
+  "Human Powered Health": [
+   {
+    "from": 2022,
+    "to": 2022,
+    "colour": "Orange",
+    "source": "hph22"
+   },
+   {
+    "from": 2023,
+    "to": 2024,
+    "colour": "Orange",
+    "source": null
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "Orange",
+    "source": "cw25"
+   }
+  ],
+  "AG Insurance-Soudal": [
+   {
+    "from": 2024,
+    "to": 2024,
+    "colour": "Navy",
+    "source": null
+   },
+   {
+    "from": 2025,
+    "to": 2025,
+    "colour": "Navy",
+    "source": "cw25"
+   }
+  ]
+ },
+ "sources": {
+  "dom26": "https://www.domestiquecycling.com/en/features/2026-worldtour-jerseys-full-overview/",
+  "tdu26": "https://www.inkl.com/news/a-first-look-at-the-2026-pro-jerseys-from-the-tour-down-under",
+  "sdw22": "https://www.cyclingnews.com/news/sd-worx-unveil-2022-kit-with-added-pink-and-yellow-shades",
+  "nsn": "https://socalcycling.com/2025/12/15/2026-worldtour-cycling-team-kits-new-jerseys-from-the-pro-peloton",
+  "tm25": "https://www.tour-magazin.de/en/professional-cycling/latest-news/the-top-teams-new-jerseys-for-2025/",
+  "gcn24": "https://www.globalcyclingnetwork.com/racing/features/pro-cycling-kits-2024-what-the-worldtour-teams-are-wearing",
+  "qs25": "https://www.cyclingnews.com/news/a-new-look-for-a-new-era-soudal-quick-step-reveal-updated-2025-castelli-kit",
+  "sdwO": "https://www.cyclingnews.com/features/new-s-works-tarmac-sl7-bikes-for-renamed-sd-worx-team-in-2021",
+  "dsm24": "https://www.cyclingnews.com/news/dsm-firmenich-become-picnic-postnl-for-2025-with-new-sponsor-and-a-new-look",
+  "bora2": "https://www.globalcyclingnetwork.com/tech/news/bora-hansgrohe-reveal-new-colours-in-return-to-sportful-kit",
+  "sbsast": "https://www.sbs.com.au/sport/article/astana-reveal-new-2017-kit/pkh82roby",
+  "uaew": "https://www.globalcyclingnetwork.com/racing/news/uae-team-emirates-make-subtle-changes-for-2024-team-kit",
+  "adq22": "https://cyclingweekly.com/news/uci-begin-2022-by-banning-more-womens-team-jerseys-due-to-colour-clashes",
+  "lt26": "https://veloracycling.com/news/lidl-trek-unveil-new-2026-cycling-team-kit",
+  "brj26": "https://en.brujulabike.com/the-yellow-continues-to-lead-this-is-the-new-2026-kit-of-visma-lease-a-bike/",
+  "assosEF": "https://www.cyclingnews.com/pro-cycling/teams-riders/pushing-boundaries-together-ef-education-easypost-and-ef-education-oatly-partners-with-new-kitmaker-assos-following-split-with-rapha",
+  "fdj9": "https://www.cyclingnews.com/pro-cycling/teams-riders/first-new-kits-of-2026-revealed-as-teams-warm-up-for-the-start-of-the-season",
+  "fdjW": "https://www.cyclingnews.com/news/fdj-nouvelle-aquitaine-futuroscope-go-blue-for-2022",
+  "trk22": "https://cycling-passion.com/santini-trek-segafredo-kit-2022/",
+  "trkW": "https://www.cyclingnews.com/news/degenkolb-deignan-reveal-trek-segafredo-2019-team-kit-in-london",
+  "cn23": "https://www.cyclingnews.com/features/these-are-the-2023-team-kits",
+  "qs23": "https://www.tour-magazin.de/profi-radsport/aktuelles/soudal-quick-step-trikot-fur-2023-prasentiert-or-das-outfit-von-evenepoel-and-co/",
+  "cw25": "https://cyclingweekly.com/racing/all-the-pro-cycling-kits-for-2025",
+  "ge2": "https://www.cyclingnews.com/news/greenedge-teams-become-orica-scott-as-new-kits-unveiled-gallery",
+  "cs21": "https://www.cyclingnews.com/news/canyon-sram-reveal-new-galaxy-inspired-jersey-for-2021",
+  "efr": "https://www.cyclingweekly.com/racing/rapha-is-leaving-the-worldtour-rapha-and-ef-end-partnership-after-seven-years",
+  "geW": "https://www.sbs.com.au/sport/article/mitchelton-scott-new-name-and-colours-for-2018/v0mgd2gkh",
+  "ge3": "https://www.cyclingnews.com/news/orica-scott-teams-become-mitchelton-scott-in-2018",
+  "trk": "https://cyclingweekly.com/news/racing/trek-segafredo-reveal-new-mens-womens-team-kits-2019-season-399027",
+  "tm26": "https://www.tour-magazin.de/en/professional-cycling/latest-news/professional-cycling-2026-the-top-teams-new-jerseys-for-2026/",
+  "wf23": "https://www.wielerflits.nl/update/jumbo-visma-brengt-roots-in-herinnering-met-tenue-voor-2023/",
+  "cngob": "https://www.cyclingnews.com/news/ineos-grenadiers-reveal-2024-kit",
+  "rou22": "https://rouleur.cc/blogs/desire-journal/worldtour-cycling-team-kits-2022-the-new-the-slightly-updated-and-the-unchanged",
+  "cn17": "https://www.cyclingnews.com/features/worldtour-team-jersey-and-accessories-guide",
+  "trk20": "https://cyclingweekly.com/news/racing/trek-segafredo-unveil-eco-friendly-recycled-santini-kit-2020-441665",
+  "cw24": "https://cyclingweekly.com/racing/all-the-team-kits-for-2024",
+  "rb26": "https://www.domestiquecycling.com/en/features/2026-worldtour-jerseys-full-overview/",
+  "hph22": "https://www.cyclingweekly.com/news/womens-peloton-moves-away-from-purple-but-converges-on-new-theme",
+  "bahw": "https://www.globalcyclingnetwork.com/racing/features/pro-cycling-kits-2024-what-the-worldtour-teams-are-wearing",
+  "efc": "https://cyclingweekly.com/news/latest-news/cannondale-garmin-reveals-green-argyle-kit-team-launch-151517",
+  "caja26": "https://www.ondavasca.com/rumbo-al-sueno-amarillo/",
+  "sdw21": "https://www.cyclingnews.com/news/sd-worx-reveal-new-purple-and-red-jersey",
+  "bah": "https://www.cyclingnews.com/news/a-closer-look-at-nibalis-bahrain-merida-2017-kit",
+  "cs22": "https://cyclingweekly.com/news/canyon-sram-unveil-bold-new-kit-as-they-depart-from-purple-and-rapha",
+  "pic25": "https://www.cyclingnews.com/news/dsm-firmenich-become-picnic-postnl-for-2025-with-new-sponsor-and-a-new-look",
+  "cs16": "https://www.bikeworldnews.com/2015/12/18/rapha-reveals-canyonsram-kit-for-2016",
+  "sdwSan": "https://www.santinicycling.com/de/news/santini-boels1-b95",
+  "cn17ag": "https://www.cyclingnews.com/news/ag2r-la-mondiale-reveal-new-kit-design-for-2018",
+  "bexW21": "https://www.wielerflits.nl/nieuws/wielertenues-2022-bikeexchange-jayco-in-het-blauw/",
+  "bexCol": "https://www.cyclingnews.com/news/bikeexchange-jayco-go-blue-aubergine-and-white-for-2022-gallery",
+  "tfr14": "https://roadcyclinguk.com/gear/trek-factory-racing-unveil-2014-team-bikes.html",
+  "lnj15": "https://www.cyclingweekly.com/news/latest-news/team-lottonl-jumbo-unveil-new-kit-2015-season-141124",
+  "ag21": "https://www.cyclingnews.com/news/ag2r-citroen-unveil-2021-jersey",
+  "dec24b": "https://www.cyclingnews.com/news/sam-bennett-and-victor-lafay-sign-for-revamped-decathlon-ag2r-la-mondiale-team",
+  "nalCof": "https://www.nalini.com/en/experience/198/nalini-and-team-cofidis-at-the-uci-world-tour-2020",
+  "vrCof": "https://www.cyclingnews.com/news/cofidis-reveal-new-2023-team-kit",
+  "blanco": "https://cyclingweekly.com/news/goodbye-rabobank-hello-blanco-pro-cycling-36059",
+  "lnj18": "https://www.cyclingnews.com/news/lottonl-jumbo-unveil-2018-kit",
+  "tfr15": "https://www.cyclingnews.com/news/trek-factory-racing-reveal-2015-team-jersey"
+ }
+}
