@@ -528,6 +528,7 @@
     video: ''
     vertical: false
     scene: day,31
+  group_sections: true
 - id: videos
   title: Videos & reels
   summary: Reels, talks and videos I’ve shot, edited and presented.
