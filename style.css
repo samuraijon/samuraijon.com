@@ -962,3 +962,6 @@ html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px
 /* expanded small cards: text aligned to the top of the thumbnail */
 .minis .mini{align-items:start!important}
 .minis .mini .mtxt{align-self:start;padding-top:2px}
+/* expanded small cards: thumbnail takes half the card */
+.minis .mini{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.minis .mini b,.minis .mini strong,.minis .mini .mtxt>*:first-child{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
