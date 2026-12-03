@@ -1024,3 +1024,4 @@ html body .top .hcli{display:none}
 /* location pill in the bottom corner of the closing photo */
 .pxband .locpill{position:absolute;right:max(5vw,16px);bottom:24px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:7px 14px 7px 11px;border-radius:999px;background:rgb(255 255 255/.16);border:1.5px solid rgb(255 255 255/.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:600 14px/1 "DINish",sans-serif;letter-spacing:.01em}
 .pxband .locpill svg{flex:none}
+.pxband .locpill{font-size:17px;padding:8px 16px 8px 12px;gap:8px}.pxband .locpill svg{width:18px;height:18px}
