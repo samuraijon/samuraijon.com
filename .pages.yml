@@ -16,6 +16,7 @@ content:
       - { name: heading, label: Big heading, type: string }
       - { name: lead, label: Line under the heading, type: string }
       - { name: hero_image, label: Header photo (leave empty for the illustration), type: image }
+      - { name: hero_location, label: "Where the header photo was taken (optional, shown in a pill)", type: string }
       - { name: hero_scene, label: Illustration used when there is no photo, type: string, hidden: true }
       - { name: layout, type: string, hidden: true }
       - { name: page_key, type: string, hidden: true }
