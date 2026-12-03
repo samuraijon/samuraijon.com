@@ -29,8 +29,8 @@ photos:
 
     </div>
     <div class="hshots">
-      <div class="hcol">{% for ph in page.photos limit:2 %}<div class="photo"><img src="{{ ph.image | remove_first: "/" }}" alt="{{ ph.alt }}" loading="lazy"></div>{% endfor %}</div>
-      <div class="hvid"><video src="{{ page.hello_video | remove_first: "/" }}" poster="{{ page.hello_poster | remove_first: "/" }}" autoplay muted loop playsinline aria-label="Riding clip"></video></div>
+      <div class="hcol">{% for ph in page.photos limit:2 %}<div class="photo"><img src="{{ ph.image | prepend: "^" | replace: "^/", "" | remove_first: "^" }}" alt="{{ ph.alt }}" loading="lazy"></div>{% endfor %}</div>
+      <div class="hvid"><video src="{{ page.hello_video | prepend: "^" | replace: "^/", "" | remove_first: "^" }}" poster="{{ page.hello_poster | prepend: "^" | replace: "^/", "" | remove_first: "^" }}" autoplay muted loop playsinline aria-label="Riding clip"></video></div>
     </div>
       </div>
 </section>
