@@ -994,3 +994,5 @@ section .more{--tw:calc((100cqw - 36px) / 6 - 17px)}
 .minis .mini .mtxt small.clamp{-webkit-line-clamp:var(--cl)!important;display:-webkit-box!important;-webkit-box-orient:vertical;overflow:hidden}
 /* phone/tablet: the feature card's picture keeps 16:10 instead of collapsing */
 @media(max-width:860px){.cards.cardz>.p:first-child .art{flex:none!important;aspect-ratio:16/10!important}}
+/* the outgoing preview slides left but is clipped by the bar's frame */
+.teasecard{overflow:hidden;position:relative}
