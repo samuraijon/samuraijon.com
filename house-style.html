@@ -60,7 +60,7 @@ dynamic_heading: false
 fetch('shared/brand/tokens.json').then(r=>r.json()).then(T=>{
  const e=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),$=id=>document.getElementById(id),rows=a=>'<tbody>'+a.map(([k,v])=>`<tr><th scope="row">${e(k)}</th><td>${e(v)}</td></tr>`).join('')+'</tbody>';
  $('hscol').innerHTML=T.colours.map(c=>`<div class="p hssw"><i style="background:${c.hex}"></i><b>${e(c.name)}</b><small>${e(c.role)}<br>HEX ${c.hex} · RGB ${c.rgb}<br>CMYK ${c.cmyk} · Pantone ${e(c.pantone)}</small></div>`).join('');
- $('hsglowuse').textContent=T.glow.use;$('hsstops').innerHTML=T.glow.stops.map(([h,p])=>`<span>${h} · ${p}%</span>`).join('');
+ $('hsglowuse').textContent=T.glow.use;$('hsstops').innerHTML=T.glow.stops.map(([h,p])=>`<span style="left:${p}%;transform:translateX(-${p}%)">${h} · ${Math.round(p)}%</span>`).join('');
  $('hsfam').textContent=T.type.family+'. Weights: '+T.type.weights+'.';
  $('hstype').innerHTML=T.type.scale.map(([n,s,w])=>`<div class="hsrow"><span><b>${e(n)}</b><br><small>${e(s)}, weight ${e(w)}</small></span><span style="grid-column:span 2;font-weight:${w.split('–')[0]};font-size:${n==='Hero'?'56px':n==='Section title'?'40px':n==='Card title'?'21px':n==='Small'?'14px':'18px'};line-height:1.15">${n==='Body'?'Engineer, maker, cyclist, creator, explorer.':e(n)}</span></div>`).join('');
  $('hsgrid').textContent=`Content width ${T.grid.content_width}. Columns: ${T.grid.columns}. Gap: ${T.grid.gap}.`;$('hsrules').innerHTML=T.grid.rules.map(r=>`<li>${e(r)}</li>`).join('');

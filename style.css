@@ -1123,3 +1123,4 @@ summary::after{transition:rotate .45s cubic-bezier(.2,.8,.2,1),background-color 
 .hsglance{grid-auto-rows:1fr}.hsglance+.hsglance{grid-auto-rows:auto}
 /* cards side by side keep the 18px tile gutter; the 48px gap is only for plain text columns */
 .half:has(>.p),.half:has(>.hsbox),.half:has(>table){column-gap:18px!important}
+.hsstops{position:relative!important;display:block!important;height:28px;margin-top:10px}.hsstops span{position:absolute;top:0;white-space:nowrap}
