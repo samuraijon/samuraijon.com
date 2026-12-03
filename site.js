@@ -383,3 +383,16 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   b.classList.remove('bento');b.classList.add('cards','cardz')};
  const run=()=>['cbento','ifeat'].forEach(id=>conv(document.getElementById(id)));
  run();['cbento','ifeat'].forEach(id=>{const b=document.getElementById(id);b&&new MutationObserver(run).observe(b,{childList:true})})})();
+/* gallery masonry that keeps reading order left-to-right: each tile goes to the shortest column, in order */
+(()=>{const g=document.getElementById('gal');if(!g)return;let busy=false,t;
+ const ncol=()=>innerWidth<=560?1:innerWidth<=860?2:3;
+ const lay=()=>{if(g.classList.contains('grouped'))return;const tiles=[...g.querySelectorAll('.gi')].sort((a,b)=>a.dataset.i-b.dataset.i);if(!tiles.length)return;busy=true;
+  const n=ncol(),w=(g.clientWidth-(n-1)*18)/n;
+  const hOf=el=>{const b=el.querySelector('.gimg');const ar=(b&&b.style.aspectRatio)||'16/10';const [a,c]=ar.split('/').map(Number);return w*(c/a)+(el.offsetHeight-(b?b.offsetHeight:0))};
+  const hs=tiles.map(hOf),cols=Array.from({length:n},()=>{const d=document.createElement('div');d.className='mcol';return d}),acc=new Array(n).fill(0);
+  tiles.forEach((el,i)=>{let k=0;for(let j=1;j<n;j++)if(acc[j]<acc[k]-1)k=j;cols[k].appendChild(el);acc[k]+=hs[i]+18});
+  g.classList.add('masonry');g.replaceChildren(...cols);busy=false};
+ const later=()=>{clearTimeout(t);t=setTimeout(lay,60)};
+ new MutationObserver(()=>{if(!busy&&[...g.children].some(c=>c.classList.contains('gi')))later()}).observe(g,{childList:true});
+ g.addEventListener('load',later,true);addEventListener('resize',later);later();
+})();
