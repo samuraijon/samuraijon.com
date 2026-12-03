@@ -364,13 +364,18 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   // shut any other open section instantly so this one's position doesn't move while it opens
   folds.forEach(x=>{if(x!==f&&x.classList.contains('open')){x.classList.add('instant');x.classList.remove('open');void x.offsetHeight;x.classList.remove('instant')}});
   f.classList.add('open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===id));
-  history.replaceState(null,'','#'+id);go(topOf(f))};
- const close=f=>{f.classList.remove('open');tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);go(topOf(hub))};
+  history.replaceState(null,'','#'+id);go(topOf(f));sync()};
+ const close=f=>{f.classList.remove('open');tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);go(topOf(hub));sync()};
+ /* phones and tablets: the close button sits in the top menu, next to Contact */
+ const nv=document.getElementById('nav'),hc=document.createElement('button');hc.type='button';hc.className='hclose lbx';hc.setAttribute('aria-label','Close section');hc.innerHTML=document.querySelector('.fold .fclose')?.innerHTML||'×';
+ if(nv){const ul=nv.querySelector('ul'),li=document.createElement('li');li.className='hcli';li.appendChild(hc);(ul||nv).appendChild(li)}
+ const sync=()=>document.body.classList.toggle('fold-open',folds.some(f=>f.classList.contains('open')));
+ hc.addEventListener('click',()=>{const f=folds.find(x=>x.classList.contains('open'));if(f)close(f)});
  document.addEventListener('click',e=>{const c=e.target.closest('.fclose');if(c){e.preventDefault();close(c.closest('.fold'));return}
   const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
   const m=h.match(/^(?:\.\/|index(?:\.html)?)?#(projects|creative|interests|services|startup)$/);
   if(m){e.preventDefault();open(m[1])}else if(/^(?:\.\/|index(?:\.html)?)?#portfolio$/.test(h)){e.preventDefault();go(topOf(hub))}});
- const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h)){const f=folds.find(x=>x.dataset.fold===h);f.classList.add('instant','open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===h));requestAnimationFrame(()=>{f.classList.remove('instant');window.scrollTo(0,topOf(f))});window.addEventListener('load',()=>window.scrollTo(0,topOf(f)),{once:true});setTimeout(()=>window.scrollTo(0,topOf(f)),600)}
+ const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h)){const f=folds.find(x=>x.dataset.fold===h);f.classList.add('instant','open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===h));sync();requestAnimationFrame(()=>{f.classList.remove('instant');window.scrollTo(0,topOf(f))});window.addEventListener('load',()=>window.scrollTo(0,topOf(f)),{once:true});setTimeout(()=>window.scrollTo(0,topOf(f)),600)}
 })();
 
 /* gallery tiles take the shape of their photo: 16:10 landscape or square, 10:16 portrait */

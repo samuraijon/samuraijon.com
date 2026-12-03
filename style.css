@@ -1002,3 +1002,11 @@ section .more{--tw:calc((100cqw - 36px) / 6 - 17px)}
 #gal.masonry .mcol .gi{margin:0!important}
 /* gallery tiles: one-line title and category, cut with … so tiles stay aligned */
 #gal .gi .gt,#gal .gi .gc{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* close button in the top menu on phones and tablets */
+html body .top .hclose{display:none!important}
+@media(max-width:860px){
+ html body.fold-open .top .hclose{display:inline-grid!important;place-items:center;position:static!important;width:44px;height:44px;flex:none;margin-left:10px;border-radius:50%}
+ html body .fold .fclose{display:none!important}
+}
+html body .top .hcli{display:none}
+@media(max-width:860px){html body.fold-open .top .hcli{display:flex;align-items:center}html body.fold-open .top .hclose{margin-left:0!important}}
