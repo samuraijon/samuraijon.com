@@ -955,3 +955,7 @@ html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px
 .minis .mini .tag{grid-column:2;justify-self:start}
 .cmore,#cmore{margin-top:var(--gap,18px)}
 .minis .mini small{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip}
+/* collapsed bar thumbnails match the expanded small-card thumbnails */
+.tthumbs .mthumb{height:auto!important;width:112px!important;aspect-ratio:16/10;flex:none}
+.tthumbs{gap:10px!important}
+@media(max-width:900px){.tthumbs .mthumb{width:88px!important}}
