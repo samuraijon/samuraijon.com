@@ -1,0 +1,319 @@
+{
+  "hero": {
+    "label": "Medical device quality & regulatory",
+    "title": "Quality and regulatory affairs consulting for medtech startups and SMEs",
+    "lead": "Quality systems that pass audit, and help you build better devices, including software as a medical device (SaMD). ISO 13485, EU MDR, MDSAP, FDA and TGA, from first idea to certificate.",
+    "facts": [
+      {
+        "big": "Remote or on-site",
+        "small": "Worldwide"
+      }
+    ],
+    "titleZh": "醫療科技新創與中小企業的品質與法規事務顧問",
+    "titleNl": "Advies over kwaliteit en regelgeving voor medtech-startups en het mkb"
+  },
+  "standards": [
+    "ISO 13485:2016",
+    "ISO 14971:2019",
+    "ISO 9001:2015",
+    "21 CFR 820 (QMSR)",
+    "EU MDR 2017/745",
+    "EU IVDR 2017/746",
+    "MDSAP",
+    "TGA",
+    "Taiwan TFDA",
+    "UK MDR 2002",
+    "IEC 62304",
+    "IEC 82304-1",
+    "IEC 62366-1",
+    "IEC 60601-1",
+    "IEC 81001-5-1",
+    "ISO 10993-1",
+    "ISO/IEC 42001"
+  ],
+  "stats": [
+    {
+      "n": "90%+",
+      "text": "Positive feedback from audited organisations, consistently, across my audits."
+    },
+    {
+      "n": "Class I–III",
+      "text": "Every device class, from self-declared Class I to implantable Class III."
+    },
+    {
+      "n": "EN · 中文 · NL",
+      "text": "Set up QMS in English / 用中文建立品質管理系統 / Kwaliteitsmanagementsysteem in het Nederlands opzetten"
+    },
+    {
+      "n": "PhD",
+      "text": "Biomedical engineering, with R&D in implantable sensing and wearables."
+    }
+  ],
+  "services": {
+    "title": "Quality and regulatory, end to end.",
+    "lead": "Take a single service, or combine several into one package scoped to your device, your markets and your deadline.",
+    "items": [
+      {
+        "id": "qms",
+        "title": "QMS & eQMS set-up",
+        "text": "Custom-built ISO 13485 / QMSR quality systems, and help choosing and setting up an eQMS."
+      },
+      {
+        "id": "audit",
+        "title": "Audits & gap assessments",
+        "text": "Mock certification and MDSAP audits, internal audit programmes, supplier audits and gap analyses."
+      },
+      {
+        "id": "reg",
+        "title": "Regulatory strategy & launch",
+        "text": "Scoping, classification, certification pathways and launch sequencing for the EU, Australia, US and beyond."
+      },
+      {
+        "id": "risk",
+        "title": "Risk & design controls",
+        "text": "ISO 14971 risk management, design files (DHF, DMR, DHR, medical device file), V&V planning and usability engineering."
+      },
+      {
+        "id": "software",
+        "title": "Software & SaMD",
+        "text": "IEC 62304 lifecycle, software risk, cybersecurity, and a review of how you build: repositories, code reviews, approvals and tickets."
+      },
+      {
+        "id": "active",
+        "title": "Active & implantable devices",
+        "text": "IEC 60601-1 and EMC, active implants, electronics assembly and electrical safety evidence."
+      },
+      {
+        "id": "mfg",
+        "title": "Manufacturing & materials",
+        "text": "Process validation and supplier controls for plastics, metals, ceramics, textiles and biomaterials."
+      },
+      {
+        "id": "pms",
+        "title": "Clinical, post-market & statistics",
+        "text": "Literature reviews, CEP and CER, PMS plans and reports, PSURs, PMCF, vigilance and V&V statistics."
+      },
+      {
+        "id": "fractional",
+        "title": "Fractional QA/RA & PRRC",
+        "text": "Part-time head of quality and regulatory, external PRRC, management review and audit hosting."
+      }
+    ]
+  },
+  "levels": {
+    "title": "Guidance, co-writing, or the whole thing.",
+    "lead": "Every service comes at the level of involvement you need, and each level has a natural way to bill it. Mix and match: done-for-you where you lack time, guidance where you want to build skills.",
+    "items": [
+      {
+        "title": "Guide",
+        "text": "Advice, reviews and answers. Your team writes; I check, explain and point the way.",
+        "billing": "Hourly, or a small fixed fee"
+      },
+      {
+        "title": "Co-write",
+        "text": "I draft the structure and the hard parts; your process owners complete them with me.",
+        "billing": "Per project, or hourly"
+      },
+      {
+        "title": "Done-for-you",
+        "text": "I write the documents and set up the system; your team reviews and approves.",
+        "billing": "Fixed project quote"
+      },
+      {
+        "title": "Outsourced QA/RA",
+        "text": "I run your quality and regulatory function, and can act as your PRRC.",
+        "billing": "Monthly retainer"
+      }
+    ]
+  },
+  "lifecycle": {
+    "title": "I've been through every stage gate. I'll take you through them too.",
+    "lead": "Getting a device to market takes time. I've done this work as an engineer and assessed it as an auditor, and I'll be with you for the whole journey, or for as much of it as you need.",
+    "stages": [
+      {
+        "title": "Concept & feasibility",
+        "gate": "G0",
+        "items": [
+          "Intended purpose",
+          "Qualification & classification",
+          "Regulatory strategy & route",
+          "Early hazard analysis"
+        ]
+      },
+      {
+        "title": "Design inputs",
+        "gate": "G1",
+        "items": [
+          "User needs & requirements",
+          "Applicable standards list",
+          "D&D and risk plans",
+          "Usability & software plans"
+        ]
+      },
+      {
+        "title": "Design & prototyping",
+        "gate": "G2",
+        "items": [
+          "Design outputs & reviews",
+          "FMEA & risk controls",
+          "Software architecture",
+          "Supplier selection"
+        ]
+      },
+      {
+        "title": "Verification & validation",
+        "gate": "G3",
+        "items": [
+          "V&V plans & statistics",
+          "Biocomp, electrical, EMC",
+          "Usability summative",
+          "Clinical evaluation"
+        ]
+      },
+      {
+        "title": "Transfer & certification",
+        "gate": "G4",
+        "items": [
+          "Process validation",
+          "Technical documentation",
+          "Mock audit",
+          "Notified body / FDA / TGA"
+        ]
+      },
+      {
+        "title": "Launch",
+        "gate": "G5",
+        "items": [
+          "DoC & CE marking",
+          "UDI & EUDAMED",
+          "Labels & IFU",
+          "PMS system live"
+        ]
+      },
+      {
+        "title": "Post-market",
+        "gate": "",
+        "items": [
+          "PMS, PSUR / PMSR",
+          "PMCF & CER updates",
+          "Vigilance & CAPA",
+          "Changes & recertification"
+        ]
+      }
+    ]
+  },
+  "expertise": {
+    "title": "Active, implantable, non-active and software.",
+    "lead": "Trained and audited across the main device technologies and manufacturing processes, with hands-on R&D in implantable sensing, wearables and drug-delivery devices.",
+    "items": [
+      {
+        "title": "Active devices",
+        "text": "Electromedical equipment, monitoring, wearables and battery-powered devices."
+      },
+      {
+        "title": "Active implantables",
+        "text": "Implantable sensing and stimulating devices and their programmers."
+      },
+      {
+        "title": "Non-active devices",
+        "text": "General non-active, wound care and dental devices and accessories."
+      },
+      {
+        "title": "Non-active implants",
+        "text": "Orthopaedic and other passive implants, Class IIb and III."
+      },
+      {
+        "title": "Software & SaMD",
+        "text": "Software in a device, standalone software and health apps."
+      },
+      {
+        "title": "Special substances",
+        "text": "Devices with medicinal substances, animal tissue, nanomaterials or micromechanics."
+      },
+      {
+        "title": "IVD",
+        "text": "In vitro diagnostic devices under the IVDD and IVDR."
+      },
+      {
+        "title": "Materials & processes",
+        "text": "Plastics, metals, ceramics, textiles, electronics, and parts and services."
+      }
+    ],
+    "reach": [
+      {
+        "label": "Markets",
+        "title": "EU and Australia first, worldwide where you need it",
+        "text": "Main focus on the Netherlands, the EU and Australia (TGA). Also the US, UK, Canada and other MDSAP markets, Taiwan (TFDA, incl. the EU–Taiwan TCP), and Egypt, South Africa, Singapore and India schemes."
+      },
+      {
+        "label": "Delivery",
+        "title": "Remote, on-site or hybrid",
+        "text": "Document reviews and most consulting run remotely. Audits and workshops can be on-site anywhere, or hybrid."
+      },
+      {
+        "label": "Languages",
+        "title": "English, 中文 and Nederlands",
+        "text": "I operate in native English and Mandarin, and professional Dutch. Documents and SOPs can be written in English, Chinese or Dutch."
+      }
+    ]
+  },
+  "why": {
+    "title": "An auditor's eye, an engineer's hands.",
+    "lead": "I've audited medical device quality systems, and I've built the devices those systems are meant to control.",
+    "credentials": [
+      "Former BSI notified body QMS auditor: ISO 13485, EU MDR and MDSAP, Class I to III",
+      "Class III implant R&D at TU Delft; wearable algorithms at TNO",
+      "PhD in biomedical engineering; mechanical & aerospace engineer"
+    ],
+    "points": [
+      "I know what auditors sample, trace and escalate, so there are no surprises on audit day.",
+      "Built for startups and SMEs: procedures your team will actually follow, never template-dumped.",
+      "Knowledge stays with you: your team can run the system without me.",
+      "Direct, senior attention from the first call to the final report."
+    ]
+  },
+  "qmsmap": {
+    "title": "One quality system, every process connected.",
+    "lead": "Requirements flow in, a compliant device flows out, and post-market data feeds back. ISO 14971 risk management runs through every stage."
+  },
+  "calendar": {
+    "title": "The dates shaping quality and regulatory work right now.",
+    "lead": "Transitions are where audit findings cluster. If one of these affects you, a gap assessment now is far cheaper than a major nonconformity later.",
+    "items": [
+      {
+        "date": "2021 / 2022",
+        "past": true,
+        "text": "MDR and IVDR apply, replacing the MDD and IVDD."
+      },
+      {
+        "date": "2 Feb 2026",
+        "past": true,
+        "text": "FDA QMSR in force, built on ISO 13485."
+      },
+      {
+        "date": "31 Dec 2027",
+        "past": false,
+        "text": "MDR transition ends for Class III and implantable IIb; IVDR for Class D."
+      },
+      {
+        "date": "31 Dec 2028",
+        "past": false,
+        "text": "MDR transition ends for other legacy devices; IVDR for Class C."
+      },
+      {
+        "date": "31 Dec 2029",
+        "past": false,
+        "text": "IVDR transition ends for Class B and sterile Class A."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Tell me where you are, and where you need to be.",
+    "lead": "A short, free call is usually enough to know whether I can help, and how much it would involve."
+  },
+  "budget": {
+    "label": "Startups welcome",
+    "title": "One-person startup or growing SME, I'll work with your budget.",
+    "lead": "I know startups, incubator teams and scale-ups run lean, and every euro counts. Tell me what you have to spend, and we'll work out together what gets you furthest. Start your QMS early: every form, record and decision needs a procedure behind it and full traceability, and building that while you're small costs far less time and money than catching up later."
+  }
+}
