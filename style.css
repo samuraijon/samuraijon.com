@@ -1061,3 +1061,4 @@ ul.cvl{list-style:none!important}ul.cvl>li{position:relative;padding-left:22px!i
 .edulogo{width:60px!important;height:60px!important;border-radius:14px;object-fit:cover}
 summary::after{content:""!important;flex:none;width:11px;height:11px;margin:0 6px 6px 16px;border-right:2.4px solid var(--blue);border-bottom:2.4px solid var(--blue);transform:rotate(45deg);transition:transform .35s cubic-bezier(.65,0,.35,1)}
 details[open]>summary::after{content:""!important;transform:rotate(225deg);margin-bottom:-4px}
+.hero .scene.dim::after{background:rgb(0 0 0/.75)!important}
