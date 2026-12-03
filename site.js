@@ -363,3 +363,10 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
 /* gallery tiles take the shape of their photo: 16:10 landscape or square, 10:16 portrait */
 (()=>{const g=document.getElementById('gal');if(!g)return;const fit=()=>g.querySelectorAll('.gi').forEach(t=>{const i=t.querySelector('.gimg img'),box=t.querySelector('.gimg');if(!i||!box||t.querySelector('.play'))return;const set=()=>{box.style.aspectRatio=i.naturalHeight>i.naturalWidth*1.05?'10/16':'16/10'};i.complete&&i.naturalWidth?set():i.addEventListener('load',set,{once:true})});
  fit();new MutationObserver(fit).observe(g,{childList:true})})();
+/* Creative media + interests: same cards as Services (picture on top, text below, one frame) */
+(()=>{const conv=b=>{if(!b)return;const ts=[...b.querySelectorAll(':scope > a.tile')];if(!ts.length)return;ts.forEach(t=>{const sc=t.querySelector('.scene'),cap=t.querySelector('.cap');const a=document.createElement('a');a.className='p';a.href=t.getAttribute('href');
+  const art=document.createElement('div');art.className='art';if(sc)art.appendChild(sc);const body=document.createElement('div');body.className='body';
+  if(cap){cap.querySelector('.count')?.remove();[...cap.children].forEach(c=>body.appendChild(c))}a.append(art,body);t.replaceWith(a)});
+  b.classList.remove('bento');b.classList.add('cards','cardz')};
+ const run=()=>['cbento','ifeat'].forEach(id=>conv(document.getElementById(id)));
+ run();['cbento','ifeat'].forEach(id=>{const b=document.getElementById(id);b&&new MutationObserver(run).observe(b,{childList:true})})})();
