@@ -22,28 +22,42 @@
     name: OpenCode
   - image: images/tools/ollama.svg
     name: Ollama (local LLMs)
-- group: Photo and video
-  logos:
-  - image: images/old/behind-the-lens-30.png
-    name: ''
-  - image: images/old/behind-the-lens-31.png
-    name: ''
-  - image: images/old/behind-the-lens-32.png
-    name: ''
-  - image: images/old/behind-the-lens-33.png
-    name: ''
-  - image: images/old/behind-the-lens-34.png
-    name: ''
-  - image: images/old/behind-the-lens-35.jpg
-    name: ''
-  - image: images/old/behind-the-lens-36.png
-    name: ''
-- group: Graphic design
+- group: Photo, video and design
   logos:
   - image: images/old/graphic-design-10.png
-    name: ''
+    name: Adobe Photoshop
   - image: images/old/graphic-design-11.png
-    name: ''
+    name: Adobe Illustrator
+  - image: images/old/behind-the-lens-30.png
+    name: Adobe Lightroom Classic
+  - image: images/old/behind-the-lens-33.png
+    name: Adobe Premiere Pro
+  - image: images/old/behind-the-lens-32.png
+    name: Adobe After Effects (also for effects post-processing)
+  - image: images/old/behind-the-lens-34.png
+    name: Adobe Premiere Rush
+  - image: images/old/content-creation-04.png
+    name: Adobe Audition
+  - image: images/old/content-creation-07.png
+    name: Adobe Dreamweaver
+  - image: images/old/behind-the-lens-35.jpg
+    name: Sony Alpha camera
+  - image: images/old/behind-the-lens-36.png
+    name: iPhone
+- group: Social media and web
+  logos:
+  - image: images/old/content-creation-10.png
+    name: Instagram
+  - image: images/tools/edits.svg
+    name: Edits by Instagram
+  - image: images/old/content-creation-08.png
+    name: YouTube
+  - image: images/old/content-creation-09.png
+    name: Reddit
+  - image: images/tools/html5.svg
+    name: HTML
+  - image: images/tools/github.svg
+    name: GitHub
 - group: 3D modelling, FEA and printing
   logos:
   - image: images/old/3d-modelling-33.png
@@ -54,38 +68,6 @@
     name: SolidWorks
   - image: images/tools/ansys.svg
     name: ANSYS
-- group: Content and web
-  logos:
-  - image: images/old/content-creation-01.png
-    name: ''
-  - image: images/old/content-creation-02.png
-    name: ''
-  - image: images/old/content-creation-03.png
-    name: ''
-  - image: images/old/content-creation-04.png
-    name: ''
-  - image: images/old/content-creation-05.png
-    name: ''
-  - image: images/old/content-creation-07.png
-    name: ''
-  - image: images/old/content-creation-08.png
-    name: ''
-  - image: images/old/content-creation-09.png
-    name: ''
-  - image: images/old/content-creation-10.png
-    name: ''
-  - image: images/tools/edits.svg
-    name: Edits by Instagram
-  - image: images/tools/html5.svg
-    name: HTML
-  - image: images/tools/github.svg
-    name: GitHub
-- group: Effects post-processing
-  logos:
-  - image: images/old/special-effects-05.png
-    name: ''
-  - image: images/old/special-effects-06.png
-    name: ''
 - group: Office, Google and business
   logos:
   - image: images/logos/word.png
