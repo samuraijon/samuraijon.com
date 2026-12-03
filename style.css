@@ -1032,3 +1032,8 @@ html body .top .hcli{display:none}
 .locpill.sm>span{position:static!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .locpill.sm{max-width:calc(100% - 20px)}
 @media(max-width:600px){.locpill.sm{font-size:11px;padding:5px 9px 5px 7px;right:7px;bottom:7px}}
+
+/* hero location pill: bottom right, clear of the scroll arrow */
+.hero>.locpill.sm{right:max(5vw,16px);bottom:24px;font-size:15px;padding:7px 13px 7px 10px}
+@media(max-width:600px){.hero>.locpill.sm{font-size:12px;bottom:14px}}
+.hero>.locpill.sm{font-size:17px;padding:8px 16px 8px 12px;gap:8px}.hero>.locpill.sm svg{width:18px!important;height:18px!important}@media(max-width:600px){.hero>.locpill.sm{font-size:13px;padding:6px 11px 6px 9px}}
