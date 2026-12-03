@@ -184,7 +184,7 @@ if(dEl){
   const text=body?`<div class="prose" style="margin-top:14px">${body}</div>`:isI||isK?`<p style="margin-top:14px">${esc(p.summary)}</p>`:`<p style="margin-top:14px">${esc(p.summary)} The full write-up, photos and video go here.</p>`;
   const links=(p.links||[]).length?`<ul class="ticks">${p.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>`:'';
   const gal=imgs.length>1?`<div class="dgal">${imgs.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Open photo ${k+1} of ${imgs.length}">${img(x)}</button>`).join('')}</div>`:'';window.__dimgs=imgs;
-  const lg=(p.logos||[]).length?`<div class="logos" style="margin-top:18px">${p.logos.map(x=>img(x,'')).join('')}</div>`:'';
+  const lg=(p.logos||[]).length?`${p.logos_title?`<h3 class="lt" style="margin:28px 0 10px">${esc(p.logos_title)}</h3>`:''}<div class="logos" style="margin-top:18px">${p.logos.map(x=>img(x,'')).join('')}</div>`:'';
   dEl.innerHTML=`<div>${meta}<h2>${isI?'The story':isK?(p.col&&p.col.id==='graphic-design'?'The design':'Overview'):isS?'What I offer':'Overview'}</h2>${text}${lg}${links}${extra}</div><div class="photo">${pic(sc,cover,p.title)}</div>`;
   {const ev=u=>{let m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)return 'https://drive.google.com/file/d/'+m[1]+'/preview';m=u.match(/docs\.google\.com\/presentation\/d\/([^/]+)/);if(m)return 'https://docs.google.com/presentation/d/'+m[1]+'/embed';return ''};
    const es=(p.links||[]).map(l=>[l,ev(l.url||'')]).filter(x=>x[1]);document.querySelectorAll('.dembed').forEach(x=>x.remove());
