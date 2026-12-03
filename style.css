@@ -976,10 +976,15 @@ section .more{--tw:calc((100cqw - 36px) / 6 - 17px)}
 .tthumbs .mthumb{width:var(--tw)!important}
 
 /* collapsed bar: big previews that shrink to pill height when the section opens */
-.tthumbs{display:flex!important;gap:10px!important;flex:none}
-.tthumbs .mthumb{transition:width .6s cubic-bezier(.65,0,.35,1)}
-.teasecard[aria-expanded=true] .tthumbs .mthumb{width:64px!important}
-@media(prefers-reduced-motion:reduce){.tthumbs .mthumb{transition:none}}
+/* collapsed bar: stacked preview deck, edges of the pictures behind peek out to the right */
+.tthumbs.deck{display:block!important;position:relative;flex:none;width:calc(var(--tw) + 32px);aspect-ratio:auto;height:calc(var(--tw) * 10 / 16)}
+.deck .mthumb{position:absolute!important;left:0;top:0;width:var(--tw)!important;margin:0!important;transform-origin:right center;box-shadow:-6px 0 14px -6px rgb(14 29 51/.35);transition:transform .8s cubic-bezier(.65,0,.35,1),opacity .8s cubic-bezier(.65,0,.35,1)}
+.deck .mthumb[data-pos="0"]{z-index:4;transform:none;opacity:1}
+.deck .mthumb[data-pos="1"]{z-index:3;transform:translateX(16px) scale(.92);opacity:1}
+.deck .mthumb[data-pos="2"]{z-index:2;transform:translateX(32px) scale(.84);opacity:1}
+.deck .mthumb[data-pos="3"]{z-index:1;transform:translateX(32px) scale(.84);opacity:0}
+.deck .mthumb[data-pos="out"]{z-index:5;transform:translateX(-24px);opacity:0}
+@media(prefers-reduced-motion:reduce){.deck .mthumb{transition:none}}
 /* small cards: fixed to the picture height, text shrinks to fit */
 .minis .mini{align-items:start!important}
 .minis .mini .mtxt{max-height:100%;overflow:hidden}
@@ -987,3 +992,5 @@ section .more{--tw:calc((100cqw - 36px) / 6 - 17px)}
 .minis .mini .mtxt small{font-size:var(--sf,15px)!important;display:block!important}
 .minis .mini .mtxt .tag{align-self:flex-start;margin-top:6px;grid-column:auto}
 .minis .mini .mtxt small.clamp{-webkit-line-clamp:var(--cl)!important;display:-webkit-box!important;-webkit-box-orient:vertical;overflow:hidden}
+/* phone/tablet: the feature card's picture keeps 16:10 instead of collapsing */
+@media(max-width:860px){.cards.cardz>.p:first-child .art{flex:none!important;aspect-ratio:16/10!important}}
