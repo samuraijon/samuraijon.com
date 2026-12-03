@@ -192,7 +192,12 @@ content:
       - { name: summary, label: One-line summary, type: text }
       - { name: image, label: Photo, type: image }
       - { name: bullets, label: Bullet points, type: string, list: true }
-      - { name: site_url, label: "Website address (shows the Visit site button)", type: string }
+      - { name: anchor, label: "Section name on the Services page (samuraijon.com/services#…)", type: string }
+      - { name: site_name, label: "Website name (shown on the Visit button)", type: string }
+      - { name: site_slug, label: "Website address on samuraijon.com (e.g. annex → samuraijon.com/annex). Change it and the site moves there automatically; the old address keeps forwarding.", type: string }
+      - { name: site_url, label: "Other website address (only if the site is not hosted here)", type: string }
+      - { name: thumb, type: string, hidden: true }
+      - { name: images, type: image, list: true, hidden: true }
   - name: interests
     label: Interests & adventures
     type: file
