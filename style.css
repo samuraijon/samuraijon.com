@@ -911,3 +911,15 @@ html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px
 #gal.gallery{display:block!important;columns:3;column-gap:var(--gap,18px)}
 #gal .gi{break-inside:avoid;margin:0 0 var(--gap,18px)!important;width:100%}
 @media(max-width:860px){#gal.gallery{columns:2}}@media(max-width:560px){#gal.gallery{columns:1}}
+/* grouped gallery (photography): each category its own block */
+#gal.gallery.grouped{columns:auto!important;display:block!important}
+#gal.grouped .ggh{margin:8px 0 14px}#gal.grouped .ggh:not(:first-child){margin-top:40px}
+#gal.grouped .ggrid{columns:3;column-gap:var(--gap,18px)}
+#gal.grouped .g-photo-shoots{columns:4}
+@media(max-width:860px){#gal.grouped .ggrid{columns:2}}@media(max-width:560px){#gal.grouped .ggrid{columns:1}}
+#gal.grouped .ggrid{columns:auto!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap,18px);align-items:start}
+#gal.grouped .ggrid .gi{margin:0!important}
+#gal.grouped .g-photo-shoots{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){#gal.grouped .ggrid,#gal.grouped .g-photo-shoots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#gal.grouped .ggrid,#gal.grouped .g-photo-shoots{grid-template-columns:1fr}}
+#hub{background:linear-gradient(180deg,#f3f7fd,#e6effa)}
+#hub{background:#dbe8f7}

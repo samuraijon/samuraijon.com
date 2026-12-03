@@ -120,7 +120,10 @@ if(gal){
  const yt=u=>{const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
  const render=()=>{
   list=(col.items||[]).filter(it=>cur==='All'||it.category===cur);
-  gal.innerHTML=list.map((it,i)=>`<button type="button" class="gi" data-i="${i}"><span class="gimg" style="aspect-ratio:${ar(it)}">${pic(it.scene,(it.images||[])[0],it.title)}${isVid(it)?'<span class="play" aria-hidden="true"></span>':''}${(it.images||[]).length>1?`<span class="gn">${it.images.length} photos</span>`:''}</span><span class="gt">${esc(it.title)}</span>${it.category?`<span class="gc">${esc(it.category)}</span>`:''}</button>`).join('');
+  const card=(it,i)=>`<button type="button" class="gi" data-i="${i}"><span class="gimg" style="aspect-ratio:${ar(it)}">${pic(it.scene,(it.images||[])[0],it.title)}${isVid(it)?'<span class="play" aria-hidden="true"></span>':''}${(it.images||[]).length>1?`<span class="gn">${it.images.length} photos</span>`:''}</span><span class="gt">${esc(it.title)}</span>${it.category?`<span class="gc">${esc(it.category)}</span>`:''}</button>`;
+  const groups=col.group_sections&&cur==='All'?(col.filters||[]):null;
+  if(groups){list=[];gal.classList.add('grouped');gal.innerHTML=groups.map(g=>{const its=(col.items||[]).filter(it=>it.category===g);if(!its.length)return'';const start=list.length;list.push(...its);const slug=g.toLowerCase().replace(/[^a-z]+/g,'-');return `<h3 class="ggh">${esc(g)}</h3><div class="ggrid g-${slug}">${its.map((it,k)=>card(it,start+k)).join('')}</div>`}).join('')}
+  else{gal.classList.remove('grouped');gal.innerHTML=list.map(card).join('')}
   if(fEl)fEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
  };
  const load=()=>{
