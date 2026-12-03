@@ -857,3 +857,4 @@ main>section.band+section.band::before,.pf>section.band+section.band::before{dis
 .kine2 .kine h3{font-size:34px}
 @media(max-width:760px){.kine2{grid-template-columns:1fr}}
 .kine2 .kine>div:not(.photo){padding:0!important;margin:0!important;max-width:none!important}
+.kine2 .kine{align-items:stretch!important}.kine2 .kine>div:not(.photo){width:100%!important;align-self:stretch!important}
