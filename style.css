@@ -959,3 +959,6 @@ html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px
 .tthumbs .mthumb{height:auto!important;width:112px!important;aspect-ratio:16/10;flex:none}
 .tthumbs{gap:10px!important}
 @media(max-width:900px){.tthumbs .mthumb{width:88px!important}}
+/* expanded small cards: text aligned to the top of the thumbnail */
+.minis .mini{align-items:start!important}
+.minis .mini .mtxt{align-self:start;padding-top:2px}
