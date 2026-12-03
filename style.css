@@ -1076,3 +1076,13 @@ details[open]>summary:hover::after{background:url("data:image/svg+xml,%3Csvg xml
 select{background-position:right 18px center!important;padding-right:48px!important}
 #cvbox summary,.cvacc summary,.half details summary,#cvcareer summary,details>summary{min-height:71px!important;padding-top:5.5px!important;padding-bottom:5.5px!important}
 .orglogos{gap:12px!important}
+/* every logo tile on the site (kit suppliers, bikes, clubs, apps, future ones): 60px square, 12px apart, 14px corners */
+:root{--logo:60px;--logo-gap:12px}
+.logos,#glogos .logos{display:flex!important;flex-wrap:wrap;gap:var(--logo-gap)!important;grid-template-columns:none!important}
+html body .lg,html body #glogos .lg,html body #glogos .lg:hover{box-sizing:border-box;width:var(--logo)!important;height:var(--logo)!important;aspect-ratio:1!important;padding:8px!important;border-radius:14px!important;background:#fff!important;display:grid;place-items:center;flex:none}
+html body .lg img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain}
+html body .logos>img{box-sizing:border-box;width:var(--logo)!important;height:var(--logo)!important;max-width:none!important;padding:8px;object-fit:contain;border-radius:14px!important}
+html body .lg{grid-template:100%/100%!important}
+html body .lg img{min-height:0;min-width:0}
+/* one look for every location pill: same dark tint, white ring and blur */
+.locpill,.locpill.sm,.pxband .locpill,.hero>.locpill.sm{background:rgb(10 20 40/.28)!important;border:1.5px solid rgb(255 255 255/.6)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;color:#fff!important}
