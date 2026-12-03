@@ -25,8 +25,8 @@ photos:
   <div class="wrap">
     <div class="hello">
       <h2>G'day, and thanks for visiting</h2>
-      <p>I'm a biomedical engineer. I grew up in Taiwan, South Africa and Australia, and now I live in Delft. I love racing and riding my bike in beautiful places, learning languages and getting to know new cultures. Travel ties all of that together nicely.</p>
-      <p>Being this active has shaped my work too. My research has always been about health and movement: wearables, implants, biomechanics and the data behind them. Outside work I'm usually designing or building something, whether that's a cycling kit, a website or a part on the 3D printer. <a href="about">More about me</a></p>
+      <p>I'm a biomedical engineer. I grew up in Taiwan, South Africa and Australia, and now I live in Delft. I love racing and riding my bike in beautiful places, learning languages and getting to know new cultures. <a href="about">More about me</a></p>
+
     </div>
     <div class="hshots">
       <div class="hcol">{% for ph in page.photos limit:2 %}<div class="photo"><img src="{{ ph.image | remove_first: "/" }}" alt="{{ ph.alt }}" loading="lazy"></div>{% endfor %}</div>
@@ -37,7 +37,7 @@ photos:
 <div class="pf" id="portfolio">
 <section class="band" id="projects">
   <div class="wrap">
-    <div class="sec-head"><h2>Projects &amp; experiments</h2><p>Things I've drawn, analysed, made and built, from research devices to bike parts, plus the code and apps I'm working on. I find CAD weirdly relaxing.</p></div>
+    <div class="sec-head"><h2>Projects &amp; experiments</h2><p>Things I've drawn, analysed, made and built, from research devices to bike parts, plus the code and apps I'm working on. Drawing and building things is my kind of therapy.</p></div>
     <div class="cards" id="pfeat"></div>
     <div class="more" id="pmore"></div>
   </div>
@@ -58,9 +58,10 @@ photos:
 <section class="band soft" id="services">
   <div class="wrap">
     <div class="sec-head"><h2>Services &amp; consulting</h2><p>Liked something here? I also do it for clients. Engineering, design and a lifetime on the bike, all in one place.</p></div>
+    <a class="p wide" href="project#stickers"><div class="art"><img src="images/old/graphic-design-05.jpg" alt="Bike name stickers" style="object-position:50% 60%" loading="lazy"></div><div class="body"><h3>Bike name stickers</h3><p>Your name and flag on your frame, like the pros. I made these for my own bikes, people kept asking, so now there's a shop.</p></div></a>
     <div class="cards four">
       <a class="p" href="project#consulting"><div class="art"><img src="images/services/consulting.jpg" alt="Consulting website" loading="lazy"></div><div class="body"><h3>Scientific &amp; engineering consulting</h3><p>Data, statistics, medical device R&amp;D and regulatory.</p></div></a>
-      <a class="p" href="project#studio"><div class="art"><img src="images/services/studio.jpg" alt="Ronin Design website" loading="lazy"></div><div class="body"><h3>Cycling design studio</h3><p>Kits, team identities, websites and the sticker shop.</p></div></a>
+      <a class="p" href="project#studio"><div class="art"><img src="images/services/studio.jpg" alt="Ronin Design website" loading="lazy"></div><div class="body"><h3>Cycling design studio</h3><p>Kits, team identities and websites for clubs.</p></div></a>
       <a class="p" href="project#film"><div class="art"><img src="images/services/film.jpg" alt="Mecharoo FX website" loading="lazy"></div><div class="body"><h3>Special effects engineering</h3><p>Custom-engineered practical effects for film.</p></div></a>
       <a class="p" href="project#experiences"><div class="art"><img src="images/services/experiences.jpg" alt="Échappée website" loading="lazy"></div><div class="body"><h3>Boutique cycling experiences</h3><p>Curated rides through Europe and Australia.</p></div></a>
     </div>

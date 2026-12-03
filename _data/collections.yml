@@ -1,6 +1,6 @@
 - id: graphic-design
-  title: Cycling kits & graphic design
-  summary: Cycling team kits, house styles, bike name stickers and scientific posters.
+  title: Graphic and digital design
+  summary: Cycling kits, house styles, bike name stickers and scientific posters.
   unit: designs
   shape: portrait
   illustration: x,Creative,bp
@@ -8,9 +8,13 @@
   link: ''
   filters:
   - Cycling kits
-  - Identities
+  - House styles
+  - Stickers
   - Posters
-  intro: 'I love blue, baby blue to be exact, and big, clean sans-serif type. Left to my own devices, everything I design would look like this website. With clients it''s their brief and their house style first, and I sweat the details: PMS colours for kit, CMYK for print, RGB for screens. I''ve designed kits from Brisbane to Delft, from the first sketch through iterations and colour specs to placement guides for the factory, plus house styles, bike name stickers and conference posters.'
+  intro: 'I love blue. Baby blue, to be exact. And big, clean sans-serif type with plenty of room around it. If nobody gave me a brief, everything I design would look a lot like this website.
+
+
+    These days I use it at work and for fun: scientific posters, slides, YouTube thumbnails, kits for the clubs I ride with. The goal is always the same, get the message across and make it look good. With clients, their house style and rules come first, and I''m fussy about the details: PMS colours for kit, CMYK for print and RGB for screens.'
   items:
   - id: wtos-hvo-jersey
     title: WTOS Delft Hans van Os Trophy leader's jersey
@@ -188,7 +192,7 @@
   - id: house-style
     title: My own house style
     caption: 'The house style behind Ronin Design and all my websites: colours, glow, type, grid, frames and buttons.'
-    category: Identities
+    category: House styles
     images:
     - images/house-style.jpg
     video: ''
@@ -198,7 +202,7 @@
   - id: wtos-house-style
     title: WTOS Delft house style guide
     caption: 'A draft house style for the club: logos, colours, typography, tone of voice and templates.'
-    category: Identities
+    category: House styles
     images:
     - images/old/graphic-design-03.jpg
     - images/old/graphic-design-04.jpg
@@ -215,7 +219,7 @@
   - id: bike-name-stickers
     title: Bike name stickers
     caption: Simple graphics, clean type and durable materials, for maximum prominence on the frame.
-    category: Identities
+    category: Stickers
     images:
     - images/old/graphic-design-05.jpg
     - images/old/custom-bike-name-stickers-00.jpg
@@ -224,6 +228,7 @@
     scene: x,Creative,bp
     body: ''
     links: []
+    link: project#stickers
   - id: posters
     title: Scientific posters
     caption: Conference posters in Illustrator and Photoshop, in each institution’s house style.
@@ -235,7 +240,7 @@
     video: ''
     vertical: false
     scene: x,Creative,bp
-    body: ''
+    body: <p>I love presenting at conferences, partly because it's an excuse to make proper slides and posters in Illustrator and Photoshop. A good-looking poster gets people to stop and read, and I still remember people telling me how pretty my slides were.</p><p>Most of the time I work within the house style and graphics of the institution I'm at, from UQ to TU Delft, and just push them as far as they'll go.</p>
     links:
     - label: ESB 2022 poster
       url: https://drive.google.com/file/d/1QEnSHkIlggRnFlPd2LJ76PMuI1oVtdjv/view
@@ -248,8 +253,16 @@
   - images/old/kit-design-02.png
   - images/old/kit-design-03.png
   - images/old/kit-design-04.jpg
-  note: Every design here is my own, drawn in Photoshop and Illustrator. Some images are AI-assisted mock-ups, used only to visualise the designs on riders and in real settings.
+  note: Every design here is mine, drawn in Illustrator and finished in Photoshop. Some of the images are AI-assisted mock-ups, only to show the design on riders and in real settings. The raw design files are on each kit's page.
   logos_title: Kit suppliers I've worked with
+  cat_intros:
+    Cycling kits: 'My love of cycling spilled over into kit design pretty quickly. I''ve designed kits for UQCC and the University of Queensland corporate team, updated TNO''s corporate kit when their new house style came out, and most recently the leader''s jersey for WTOS Delft''s Hans van Os Trophy, which meant a lot to me because it''s my club.
+
+
+      I keep up with what the pros are wearing, but I aim for kits that still look good in ten years: simple graphics, a considered palette and proportions that work at 40 km/h. I take each kit from the brief through concepts and rounds of changes to the production files for the factory: colour specs, dimensions and placement guides, so it comes out exactly as designed.'
+    House styles: 'A club looks more professional when everything matches. I drafted a house style guide for WTOS Delft with feedback from the members: logos, colours, fonts and tone, kept simple enough that anyone in the club can follow it. I also wrote my own, which all my websites now share.'
+    Stickers: 'Name stickers for bikes: your name and flag, clean type and tough materials. Simple on purpose, so it''s readable at a glance and doesn''t clutter the frame.'
+    Posters: Conferences are my excuse to go all out in Illustrator and Photoshop. People still remember my slides for being pretty, which I'll take. I usually work within the institution's house style and graphics, and just make them look better.
 - id: photography
   title: Photography
   summary: Mountain passes and places my bike takes me, and studio photoshoots.

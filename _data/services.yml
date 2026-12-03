@@ -1,3 +1,17 @@
+- id: stickers
+  title: Bike name stickers
+  summary: I'd been making name stickers for my own bikes for a while, and so many people at the club asked for one that I built a little shop for it.
+  image: images/old/graphic-design-05.jpg
+  thumb: images/old/graphic-design-05.jpg
+  images:
+  - images/old/graphic-design-05.jpg
+  bullets:
+  - Your name and flag, the way the pros have them on their frames and helmets
+  - Simple graphics and clean type, so it reads at a glance and doesn't clutter the bike
+  - Road-sign fonts, your colours and a proper outline
+  - Plotter-cut and shipped from Delft
+  - Club colours for WTOS Delft, RWC Ahoy and De Spartaan
+  site_url: ''
 - id: consulting
   title: Scientific & engineering consulting
   summary: Data, statistics, medical device R&D and regulatory, from a biomedical engineer and former notified body auditor.

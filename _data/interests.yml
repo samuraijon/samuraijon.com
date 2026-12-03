@@ -1,7 +1,7 @@
 - id: racing
   title: Racing and club riding
   featured: true
-  summary: From an old blue Giant to A grade crits with UQCC, and now WTOS Delft and RWC Ahoy.
+  summary: 'My excuse for owning a dozen bikes: racing, commuting, club rides and everything in between.'
   stats:
   - A grade with UQCC
   - WTOS Delft
@@ -294,7 +294,7 @@
 - id: wanderlust
   title: Wanderlust
   featured: false
-  summary: Every coloured-in country, every ride and every flight path is a memory.
+  summary: Some of the most underrated places I've been, usually with my bike.
   stats: []
   illustration: dawn,23
   image: images/old/wanderlust-19.jpg
