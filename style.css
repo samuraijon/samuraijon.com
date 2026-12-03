@@ -860,3 +860,12 @@ main>section.band+section.band::before,.pf>section.band+section.band::before{dis
 .kine2 .kine{align-items:stretch!important}.kine2 .kine>div:not(.photo){width:100%!important;align-self:stretch!important}
 .cards.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap,18px)}@media(max-width:760px){.cards.two{grid-template-columns:1fr}}.cards.two .art{aspect-ratio:16/10}.cards.two .art>.scene{position:absolute;inset:0}
 .band.deep .cards .p h3{color:var(--ink)!important}
+/* gallery tiles: one frame around picture and caption, like the homepage cards */
+#gal .gi{background:var(--card);border:var(--frame-w,2px) solid var(--frame)!important;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+#gal .gi .gimg{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0;background:none!important}
+#gal .gi .gimg img,#gal .gi .gimg .scene{border-radius:0!important}
+#gal .gi>.gt,#gal .gi>.gc,#gal .gi>span:not(.gimg){padding:0 16px}
+#gal .gi>.gt{padding-top:12px;font-weight:700}#gal .gi>:last-child{padding-bottom:14px}
+#gal .gi:hover,#gal .gi:focus-visible{border-color:transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow-d,var(--glow)) border-box;box-shadow:0 10px 30px -12px rgb(142 92 240/.45);outline:none}
+#gal .gi:hover .gimg{background:none!important}
+#gal .gi>:last-child{padding-bottom:16px!important}
