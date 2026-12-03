@@ -14,7 +14,9 @@ if(nav){nav.innerHTML=`<a class="logo" href="./">Dr Jonathan <span>Wei</span></a
   dd.querySelectorAll('.sub a').forEach(a=>a.addEventListener('click',close));
   addEventListener('scroll',()=>{if(dd.classList.contains('open'))close()},{passive:true});
   document.addEventListener('click',e=>{if(!dd.contains(e.target))close()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+   /* mouse: leaving the menu always closes it and drops focus, so nothing keeps it stuck open */
+   dd.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches){close();if(dd.contains(document.activeElement))document.activeElement.blur()}});}
  /* the Portfolio label rolls to the section you're reading, like a fruit machine */
  const reel=nav.querySelector('.reel');
  if(reel&&page==='home'){const ids=['projects','creative','interests','services','startup'].map(i=>document.getElementById(i));const spans=[...reel.children];const slot=reel.parentElement;let last=-1;

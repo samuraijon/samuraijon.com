@@ -188,7 +188,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:15p
 .top .sub{display:none;position:absolute;top:100%;left:-12px;flex-direction:column;gap:0;min-width:260px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(8,30,70,.18);z-index:20}
 .top .sub a{color:var(--ink)!important;padding:10px 12px;display:block;border-radius:8px;font-weight:500}
 .top .sub a:hover{background:var(--soft);text-decoration:none}
-.top .dd:hover .sub,.top .dd:focus-within .sub{display:flex}
+.top .dd:hover .sub,.top .dd:has(:focus-visible) .sub{display:flex}
 @media(max-width:600px){.top .sub{display:none!important}}
 a.p{text-decoration:none;color:inherit}
 a.p:hover{border-color:var(--blue)}
@@ -1043,3 +1043,6 @@ html body .top .hcli{display:none}
 .hshots .photo .locpill.sm{right:10px!important;bottom:10px!important}   /* +2px frame = 12px from the outer edge */
 .hshots .hvid .locpill.sm{right:12px!important;bottom:12px!important}
 @media(max-width:600px){.hero>.locpill.sm,.pxband .locpill{right:16px!important;bottom:16px!important}.hshots .photo .locpill.sm{right:7px!important;bottom:7px!important}.hshots .hvid .locpill.sm{right:9px!important;bottom:9px!important}}
+
+/* invisible bridge across the 8px gap so the menu doesn't flicker shut on the way down */
+.top .sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
