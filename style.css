@@ -1053,3 +1053,11 @@ ul.cvl{column-gap:48px!important}ul.cvl>li{break-inside:avoid}
 @media(max-width:860px){:root{--colgap:32px}}
 ul.cvl{padding-left:0!important}ul.cvl>li{padding-left:22px;margin-left:0}
 ul.cvl{list-style:none!important}ul.cvl>li{position:relative;padding-left:22px!important}ul.cvl>li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* career: organisation logos (same 60px tiles as the app logos) and a v arrow to expand */
+#cvcareer summary>span:first-child{display:flex;align-items:center;gap:16px}
+.orglogo{width:60px;height:60px;flex:none;border-radius:14px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.orglogo.none{box-shadow:none;background:transparent}
+.edulogo{width:60px!important;height:60px!important;border-radius:14px;object-fit:cover}
+summary::after{content:""!important;flex:none;width:11px;height:11px;margin:0 6px 6px 16px;border-right:2.4px solid var(--blue);border-bottom:2.4px solid var(--blue);transform:rotate(45deg);transition:transform .35s cubic-bezier(.65,0,.35,1)}
+details[open]>summary::after{content:""!important;transform:rotate(225deg);margin-bottom:-4px}

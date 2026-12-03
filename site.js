@@ -330,8 +330,9 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
      let k=j;while(k<ls.length&&!/^\*\*.+\*\*\s*$/.test(ls[k].trim()))k++;
      const orgShort=org?strip(ls[i+1]).split('|')[0].split(' – ')[0].trim():'';
      const key=Object.keys(photos).find(p=>(title+orgShort).includes(p));
-     html+=acc(`<b>${E(title)}</b>${orgShort?', '+E(orgShort):''}`,(org?`<p class="mute cvorg">${org.replace(/<\/?b>/g,'')}</p>`:'')+(key?photos[key]:'')+block(ls.slice(j,k)));i=k}else i++}}
-  for(const k of ['FREELANCE','CREATIVE']){const s=S(k);if(s)html+=acc(`<b>${E(nice(s.t))}</b>`,block(s.lines))}
+     const lg=[['Kinematisch','org-kinematisch'],['BSI','org-bsi'],['TNO','org-tno'],['Delft','org-tud'],['Queensland','uq-purple']].find(([k])=>(title+' '+orgShort).includes(k));
+     html+=acc(`${lg?`<img class="orglogo" src="images/logos/${lg[1]}.png" alt="">`:'<span class="orglogo none"></span>'}<span class="orgtxt"><b>${E(title)}</b>${orgShort?', '+E(orgShort):''}</span>`,(org?`<p class="mute cvorg">${(()=>{let t=org.replace(/<\/?b>/g,'').trim();if(orgShort&&t.startsWith(orgShort))t=t.slice(orgShort.length).replace(/^\s*[–-]\s*/,'').replace(/^\s*,\s*/,'');return t})()}</p>`:'')+(key?photos[key]:'')+block(ls.slice(j,k)));i=k}else i++}}
+  for(const k of ['FREELANCE','CREATIVE']){const s=S(k);if(s)html+=acc(`<span class="orglogo none"></span><span class="orgtxt"><b>${E(nice(s.t))}</b></span>`,block(s.lines))}
   document.getElementById('cvcareer').innerHTML=html;
   // education
   const ed=S('EDUCATION');if(ed){const ls=ed.lines;let o='',i=0;while(i<ls.length){const l=ls[i].trim();if(/^\*\*.+\*\*$/.test(l)){const t=strip(l),[deg,...rest]=t.split(' – ');let k=i+1;while(k<ls.length&&!/^\*\*.+\*\*\s*$/.test(ls[k].trim()))k++;
