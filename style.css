@@ -902,3 +902,7 @@ main .stats{display:none!important}
 .fold>.fin>section{scroll-margin-top:0}
 @media(max-width:860px){.hub6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.hub6{grid-template-columns:1fr}}
 .hub6 .art{height:auto!important}
+/* close (x) for an opened section: top right of the section */
+.fold .wrap{position:relative}
+html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px;height:44px;border-radius:50%;padding:0;margin:0!important;display:grid!important;place-items:center;z-index:2}
+@media(max-width:760px){html body .fold .fclose{top:-40px}}
