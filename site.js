@@ -339,15 +339,20 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
 (()=>{const b=document.getElementById('cvdl'),id=(window.SITE_CONFIG||{}).cv_public_doc_id;if(b&&id){b.querySelector('a').href=`https://docs.google.com/document/d/${id}/export?format=pdf`;b.hidden=false}})();
 /* ===== homepage hub: open one section at a time, close again ===== */
 (()=>{const folds=[...document.querySelectorAll('.fold')];if(!folds.length)return;
- const tiles=[...document.querySelectorAll('[data-open]')];
- const open=(id,scroll=true)=>{let hit=null;folds.forEach(f=>{const on=f.dataset.fold===id;f.classList.toggle('open',on);if(on)hit=f});
-  tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===id));
-  if(hit){history.replaceState(null,'','#'+id);if(scroll)setTimeout(()=>hit.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),60)}};
- const close=f=>{f.classList.remove('open');tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);document.getElementById('hub').scrollIntoView({behavior:'smooth',block:'start'})};
- document.addEventListener('click',e=>{const a=e.target.closest('a[href]');const c=e.target.closest('.fclose');
-  if(c){e.preventDefault();close(c.closest('.fold'));return}
-  if(!a)return;const h=a.getAttribute('href');const m=h.match(/^(?:\.\/|index(?:\.html)?)?#(projects|creative|interests|services|startup)$/);
-  if(m){e.preventDefault();open(m[1])}else if(/^(?:\.\/|index(?:\.html)?)?#portfolio$/.test(h)){e.preventDefault();document.getElementById('hub').scrollIntoView({behavior:'smooth'})}});
- const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h))open(h);
- window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===k))open(k)});
+ const tiles=[...document.querySelectorAll('[data-open]')],hub=document.getElementById('hub');
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const go=y=>window.scrollTo({top:y,behavior:rm?'auto':'smooth'});
+ const topOf=el=>el.getBoundingClientRect().top+scrollY-(document.querySelector('.top')?.offsetHeight||0);
+ const open=id=>{const f=folds.find(x=>x.dataset.fold===id);if(!f)return;
+  if(f.classList.contains('open')){close(f);return}
+  // shut any other open section instantly so this one's position doesn't move while it opens
+  folds.forEach(x=>{if(x!==f&&x.classList.contains('open')){x.classList.add('instant');x.classList.remove('open');void x.offsetHeight;x.classList.remove('instant')}});
+  f.classList.add('open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===id));
+  history.replaceState(null,'','#'+id);go(topOf(f))};
+ const close=f=>{f.classList.remove('open');tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);go(topOf(hub))};
+ document.addEventListener('click',e=>{const c=e.target.closest('.fclose');if(c){e.preventDefault();close(c.closest('.fold'));return}
+  const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  const m=h.match(/^(?:\.\/|index(?:\.html)?)?#(projects|creative|interests|services|startup)$/);
+  if(m){e.preventDefault();open(m[1])}else if(/^(?:\.\/|index(?:\.html)?)?#portfolio$/.test(h)){e.preventDefault();go(topOf(hub))}});
+ const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h)){const f=folds.find(x=>x.dataset.fold===h);f.classList.add('instant','open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===h));requestAnimationFrame(()=>{f.classList.remove('instant');window.scrollTo(0,topOf(f))})}
 })();

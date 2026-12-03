@@ -890,3 +890,15 @@ main .stats{display:none!important}
 @media(max-width:760px){.hub3,.hub2{grid-template-columns:1fr}.fclose{position:static;margin-top:12px}}
 .fclose{position:static!important;margin-top:16px}
 .shl{display:flex;flex-direction:column;align-items:flex-start}
+/* hub: 3 x 2, all 16:10 */
+.hub6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap,18px)}
+.hub6 .art{aspect-ratio:16/10!important}
+.hub6 .body{position:relative;padding-right:64px}
+.harr{position:absolute;right:18px;top:50%;translate:0 -50%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--frame);color:var(--deep);transition:rotate .55s cubic-bezier(.65,0,.35,1)}
+.hub6 a.p:hover .harr{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--glow) border-box}
+.hub6 a.p.on .harr{rotate:180deg;background:var(--glow) border-box;border-color:transparent;color:#fff}
+.fold{transition:grid-template-rows .6s cubic-bezier(.65,0,.35,1)!important}
+.fold.instant{transition:none!important}
+.fold>.fin>section{scroll-margin-top:0}
+@media(max-width:860px){.hub6{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.hub6{grid-template-columns:1fr}}
+.hub6 .art{height:auto!important}
