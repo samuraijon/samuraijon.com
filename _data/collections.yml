@@ -529,6 +529,7 @@
     vertical: false
     scene: day,31
   group_sections: true
+  default_filter: Outdoors
 - id: videos
   title: Videos & reels
   summary: Reels, talks and videos I’ve shot, edited and presented.

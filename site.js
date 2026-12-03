@@ -134,7 +134,7 @@ if(gal){
   const gi=document.getElementById('gintro');const paras=t=>String(t||'').split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('');window.__gcat=()=>{if(!gi)return;const ci=(col.cat_intros||{})[cur];gi.innerHTML=paras(ci||col.intro);gi.hidden=!(ci||col.intro)};window.__gcat();
   const an=document.getElementById('gainote');if(an){an.textContent=col.note||'';an.hidden=!col.note}
   const gl=document.getElementById('glogos');if(gl)gl.innerHTML=(col.logos||[]).length?`<h3 class="lt">${esc(col.logos_title||'')}</h3><div class="logos">${col.logos.map(x=>`<span class="lg">${img(x,'')}</span>`).join('')}</div>`:'';
-  const fs=col.filters||[];cur='All';
+  const fs=col.filters||[];cur=col.default_filter&&fs.includes(col.default_filter)?col.default_filter:'All';
   fEl.innerHTML=fs.length?['All',...fs].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join(''):'';fEl.hidden=!fs.length;
   render();
   const ph=(col.items||[]).some(it=>!(it.images||[]).length&&!it.video);
