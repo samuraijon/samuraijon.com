@@ -12,13 +12,16 @@ dynamic_heading: false
 placeholder_note: false
 hello_video: images/hello.mp4
 hello_poster: images/hello-poster.jpg
+hello_location: 'Oiz, Spain'
 permalink: /
 photos:
 - image: images/old/home-01.jpg
   alt: 'Jon riding'
+  location: 'Rijswijk, the Netherlands'
   scene: day,31
 - image: images/old/home-02.jpg
   alt: 'Jon riding'
+  location: 'Tenerife, Spain'
   scene: dawn,61
 ---
 <section class="band deep" id="explore">
@@ -29,8 +32,8 @@ photos:
 
     </div>
     <div class="hshots">
-      <div class="hcol">{% for ph in page.photos limit:2 %}<div class="photo"><img src="{{ ph.image | prepend: "^" | replace: "^/", "" | remove_first: "^" }}" alt="{{ ph.alt }}" loading="lazy"></div>{% endfor %}</div>
-      <div class="hvid"><video src="{{ page.hello_video | prepend: "^" | replace: "^/", "" | remove_first: "^" }}" poster="{{ page.hello_poster | prepend: "^" | replace: "^/", "" | remove_first: "^" }}" autoplay muted loop playsinline aria-label="Riding clip"></video></div>
+      <div class="hcol">{% for ph in page.photos limit:2 %}<div class="photo" data-loc="{{ ph.location }}"><img src="{{ ph.image | prepend: "^" | replace: "^/", "" | remove_first: "^" }}" alt="{{ ph.alt }}" loading="lazy"></div>{% endfor %}</div>
+      <div class="hvid" data-loc="{{ page.hello_location }}"><video src="{{ page.hello_video | prepend: "^" | replace: "^/", "" | remove_first: "^" }}" poster="{{ page.hello_poster | prepend: "^" | replace: "^/", "" | remove_first: "^" }}" autoplay muted loop playsinline aria-label="Riding clip"></video></div>
     </div>
       </div>
 </section>
