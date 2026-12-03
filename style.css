@@ -1046,3 +1046,4 @@ html body .top .hcli{display:none}
 
 /* invisible bridge across the 8px gap so the menu doesn't flicker shut on the way down */
 .top .sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+ul.cvl{column-gap:48px!important}ul.cvl>li{break-inside:avoid}
