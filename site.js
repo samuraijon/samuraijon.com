@@ -357,7 +357,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
   const m=h.match(/^(?:\.\/|index(?:\.html)?)?#(projects|creative|interests|services|startup)$/);
   if(m){e.preventDefault();open(m[1])}else if(/^(?:\.\/|index(?:\.html)?)?#portfolio$/.test(h)){e.preventDefault();go(topOf(hub))}});
- const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h)){const f=folds.find(x=>x.dataset.fold===h);f.classList.add('instant','open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===h));requestAnimationFrame(()=>{f.classList.remove('instant');window.scrollTo(0,topOf(f))})}
+ const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h)){const f=folds.find(x=>x.dataset.fold===h);f.classList.add('instant','open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===h));requestAnimationFrame(()=>{f.classList.remove('instant');window.scrollTo(0,topOf(f))});window.addEventListener('load',()=>window.scrollTo(0,topOf(f)),{once:true});setTimeout(()=>window.scrollTo(0,topOf(f)),600)}
 })();
 
 /* gallery tiles take the shape of their photo: 16:10 landscape or square, 10:16 portrait */
