@@ -1,0 +1,7 @@
+/* Shared resources: brand gradient (master lives in the Shared resources repo, samuraijon/shared).
+   Copied here for the preview only. Do not edit this copy; edit the master. */
+:root{
+  --brand-blue:#418FDE;--brand-purple:#8e5cf0;--brand-pink:#ff6fae;--brand-orange:#FF8A3D;
+  --grad:linear-gradient(90deg,#418FDE,#8e5cf0 38%,#ff6fae 68%,#FF8A3D);
+  --grad-d:linear-gradient(135deg,#418FDE,#8e5cf0 38%,#ff6fae 68%,#FF8A3D);
+}

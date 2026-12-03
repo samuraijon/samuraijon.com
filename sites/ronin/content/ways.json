@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Advise",
+    "level": 1,
+    "description": "We advise, you do it: the steps, suppliers and pitfalls, in a call or a few hours of advice."
+  },
+  {
+    "name": "Review",
+    "level": 3,
+    "description": "You design, we refine: colours, proportions and placement, ready to produce."
+  },
+  {
+    "name": "Full service",
+    "level": 5,
+    "description": "We do the whole thing, from the first call to launch day."
+  }
+]
