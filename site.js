@@ -70,7 +70,7 @@ document.querySelectorAll('[data-scene]').forEach((el,i)=>{const [v,seed,road]=e
 const pxEls=[...document.querySelectorAll('[data-px]')];
 if(pxEls.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  let busy=false;
- const upd=()=>{pxEls.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el.style.transform=`translate3d(0,${(-r.top*.3).toFixed(1)}px,0)`});busy=false};
+ const upd=()=>{pxEls.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el.style.transform=`translate3d(0,${(-r.top*(el.closest('.pxband')?.1:.3)).toFixed(1)}px,0)`});busy=false};
  addEventListener('scroll',()=>{if(!busy){busy=true;requestAnimationFrame(upd)}},{passive:true});
  addEventListener('resize',upd);upd();
 }
@@ -188,12 +188,12 @@ if(dEl){
  const kitsOf=()=>cols.flatMap(c=>(c.items||[]).filter(x=>x.id&&x.body).map(x=>({...x,summary:x.caption,kind:'k',col:c})));
  const show=()=>{
   const all=projects.map(p=>({...p,kind:'p'})).concat(interests.map(p=>({...p,kind:'i'})),kitsOf(),svcOf());
-  const pid=window.PAGE_ID||location.hash.slice(1),p=all.find(x=>x.id===pid)||all[0],isI=p.kind==='i',isK=p.kind==='k';
+  const pid=window.PAGE_ID||location.hash.slice(1),p=all.find(x=>x.id===pid)||all[0];isI=p.kind==='i',isK=p.kind==='k';if(!window.PAGE_ID&&p.anchor){location.replace('services#'+p.anchor);return}
   const imgs=(p.images||[]).filter(Boolean),cover=p.image||imgs[0]||'';
   document.getElementById('dtitle').textContent=p.title;document.title=p.title+' | Dr Jonathan Wei';
   document.getElementById('dlead').textContent=p.summary||'';
   const sc=p.kind==='s'?'day,31':isI?p.illustration:isK?'x,Creative,bp':bpOf(p),hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=pic(sc,cover);
-  const isS=p.kind==='s';const body=isS?`<ul class="ticks">${(p.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${p.site_url?`<div class="btns"><a class="btn" href="${esc(p.site_url)}" target="_blank" rel="noopener">Visit site</a></div>`:'<p class="note">Website coming soon.</p>'}`:(BODIES[p.id]||p.body);
+  const isS=p.kind==='s';const body=isS?`<ul class="ticks">${(p.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${(p.site_url||(p.site_slug&&p.site_slug+'/'))?`<div class="btns"><a class="btn" href="${esc(p.site_url||p.site_slug+'/')}" target="_blank" rel="noopener">Visit site</a></div>`:'<p class="note">Website coming soon.</p>'}`:(BODIES[p.id]||p.body);
   const extra=p.id==='tripoints'?`<ul class="cross">${crossHtml()}</ul>`:p.id==='wanderlust'?'<div class="mapbox" style="margin-top:20px">Interactive map of rides, countries and flights</div>':p.id==='languages'?`<div class="langs" style="margin-top:20px">${langsHtml()}</div>`:'';
   const back=isI?'<a href="./#interests">Back to interests and adventures</a>':isK?`<a href="collection#${esc(p.col.id)}">Back to ${esc(p.col.title.toLowerCase())}</a>`:'<a href="./#projects">Back to projects and experiments</a>';
   const meta=isS?'':isI?((p.stats||[]).length?`<div class="stats">${p.stats.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''):isK?(p.category?`<div class="stats"><span>${esc(p.category)}</span></div>`:''):`<div class="meta" style="justify-content:flex-start;gap:12px;margin-bottom:16px"><span class="k">${esc(p.category)}</span><span class="tag${statusCls(p.status)}">${esc(p.status)}</span></div>`;
@@ -401,3 +401,8 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  new MutationObserver(()=>{if(!busy&&[...g.children].some(c=>c.classList.contains('gi')))later()}).observe(g,{childList:true});
  g.addEventListener('load',later,true);addEventListener('resize',later);later();
 })();
+
+/* services page: one section per service with an anchor; Visit button goes to the site's own folder (site_slug) */
+(()=>{const el=document.getElementById('svclist');if(!el)return;const D=window.SITE_DATA||{},esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const list=(D.services||[]).filter(s=>s.anchor);
+ el.innerHTML=list.map((s,i)=>`<section class="band${i%2?' soft':''}" id="${esc(s.anchor)}"><div class="wrap svc"><div class="photo"><img src="${esc(s.image)}" alt="" loading="lazy"></div><div><h2>${esc(s.title)}</h2><p style="margin-top:14px">${esc(s.summary||'')}</p><ul class="ticks">${(s.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul><div class="btns">${s.site_slug?`<a class="btn main" href="${esc(s.site_slug)}/" target="_blank" rel="noopener">Visit ${esc(s.site_name||'site')}</a>`:'<p class="note">Website coming soon.</p>'}</div></div></div></section>`).join('');
+ const h=location.hash.slice(1);if(h){const t=document.getElementById(h);if(t)requestAnimationFrame(()=>{const y=t.getBoundingClientRect().top+scrollY-(document.querySelector('.top')?.offsetHeight||0);scrollTo(0,y)})}})();

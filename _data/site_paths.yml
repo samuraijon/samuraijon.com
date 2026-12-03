@@ -1,0 +1,6 @@
+# Where each service's website folder currently lives. Maintained automatically by
+# .github/workflows/site-slugs.yml – change site_slug in services.yml instead.
+consulting: annex
+studio: ronin
+film: bloodline
+experiences: echappee

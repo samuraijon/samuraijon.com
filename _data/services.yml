@@ -22,7 +22,9 @@
   - Regulatory strategy and quality systems
   - 'Engineering analysis: CAD, FEA and prototyping'
   - Technical writing and proofreading
-  site_url: sites/consulting/
+  anchor: consulting
+  site_name: Annex
+  site_slug: annex
   images:
   - images/old/consulting-03.jpg
   - images/old/research-24.jpg
@@ -40,7 +42,9 @@
   - Production files and supplier management
   - Websites for clubs, teams and small businesses
   - Custom bike name stickers in the shop
-  site_url: sites/ronin/
+  anchor: design
+  site_name: Ronin Design
+  site_slug: ronin
   images:
   - images/old/graphic-design-01.jpg
   - images/old/custom-cycling-kit-design-00.jpg
@@ -56,7 +60,9 @@
   - Pneumatic and electronic systems
   - Stunt device and costume integration
   - Digital, CGI and AI enhancement
-  site_url: sites/mecharoo/
+  anchor: sfx
+  site_name: Bloodline FX
+  site_slug: bloodline
   images:
   - images/old/special-effects-02.jpg
   - images/old/behind-the-lens-27.jpg
@@ -72,7 +78,9 @@
   - Accommodation and logistics
   - Guided riding for small groups
   - Europe and Australia
-  site_url: sites/echappee/
+  anchor: experiences
+  site_name: Échappée
+  site_slug: echappee
   images:
   - images/old/consulting-04.jpg
   - images/old/consulting-00.jpg
