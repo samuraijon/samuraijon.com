@@ -1086,3 +1086,7 @@ html body .lg{grid-template:100%/100%!important}
 html body .lg img{min-height:0;min-width:0}
 /* one look for every location pill: same dark tint, white ring and blur */
 .locpill,.locpill.sm,.pxband .locpill,.hero>.locpill.sm{background:rgb(10 20 40/.28)!important;border:1.5px solid rgb(255 255 255/.6)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;color:#fff!important}
+/* arrows turn exactly with the section they open: same duration and easing */
+summary::after{transition:rotate .45s cubic-bezier(.2,.8,.2,1),background-color .2s,border-color .2s!important}
+.harr{transition:rotate .6s cubic-bezier(.65,0,.35,1)!important}
+@media (prefers-reduced-motion:reduce){summary::after,.harr{transition:none!important}}
