@@ -30,7 +30,11 @@ content:
         fields:
           - { name: image, label: Photo, type: image }
           - { name: alt, label: Describe the photo, type: string }
+          - { name: location, label: "Where it was taken (shown in a pill, e.g. Tenerife, Spain)", type: string }
           - { name: scene, type: string, hidden: true }
+      - { name: hello_video, label: Riding clip next to the photos, type: file }
+      - { name: hello_poster, type: image, hidden: true }
+      - { name: hello_location, label: "Where the riding clip was filmed", type: string }
       - { name: body, label: Page content (HTML), type: code, options: { format: html } }
   - name: about
     label: "Page: About"
