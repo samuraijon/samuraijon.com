@@ -356,3 +356,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   if(m){e.preventDefault();open(m[1])}else if(/^(?:\.\/|index(?:\.html)?)?#portfolio$/.test(h)){e.preventDefault();go(topOf(hub))}});
  const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h)){const f=folds.find(x=>x.dataset.fold===h);f.classList.add('instant','open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===h));requestAnimationFrame(()=>{f.classList.remove('instant');window.scrollTo(0,topOf(f))})}
 })();
+
+/* gallery tiles take the shape of their photo: 16:10 landscape or square, 10:16 portrait */
+(()=>{const g=document.getElementById('gal');if(!g)return;const fit=()=>g.querySelectorAll('.gi').forEach(t=>{const i=t.querySelector('.gimg img'),box=t.querySelector('.gimg');if(!i||!box||t.querySelector('.play'))return;const set=()=>{box.style.aspectRatio=i.naturalHeight>i.naturalWidth*1.05?'10/16':'16/10'};i.complete&&i.naturalWidth?set():i.addEventListener('load',set,{once:true})});
+ fit();new MutationObserver(fit).observe(g,{childList:true})})();
