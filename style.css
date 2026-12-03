@@ -907,13 +907,3 @@ main .stats{display:none!important}
 html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px;height:44px;border-radius:50%;padding:0;margin:0!important;display:grid!important;place-items:center;z-index:2}
 @media(max-width:760px){html body .fold .fclose{top:-40px}}
 .top.scrolled::after{height:3px!important;opacity:1!important}
-/* Creative media: each tile follows its photo, 16:10 landscape/square, 10:16 portrait; masonry so mixed shapes fit */
-#cbento{display:block!important;columns:3;column-gap:var(--gap,18px)}
-#cbento .tile{display:block;width:100%;break-inside:avoid;margin:0 0 var(--gap,18px);aspect-ratio:16/10!important;grid-column:auto!important;grid-row:auto!important}
-#cbento .tile.portrait{aspect-ratio:10/16!important}
-#cbento .tile.big h3{font-size:24px}#cbento .tile.big p{font-size:15px}
-@media(max-width:860px){#cbento{columns:2}}@media(max-width:560px){#cbento{columns:1}}
-#cbento{columns:2!important}
-#cbento.cols{columns:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap,18px);align-items:start}
-#cbento.cols>.col{display:flex;flex-direction:column;gap:var(--gap,18px)}#cbento.cols .tile{margin:0!important}
-@media(max-width:560px){#cbento.cols{grid-template-columns:1fr}}
