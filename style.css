@@ -924,3 +924,9 @@ html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px
 #hub{background:linear-gradient(180deg,#f3f7fd,#e6effa)}
 #hub{background:#dbe8f7}
 #hub{background:#fff}
+#hub{background:#dbe8f7!important}
+/* dark sections: readable text and card bodies */
+.band.deep .hello p,.band.deep .hello a{color:#e6eefa}
+.band.deep .cards .p p,.band.deep .p .body p{color:var(--mute)!important}
+.band.deep .teasecard,.band.deep .mini{color:var(--ink)}
+.band.deep .teasecard h3,.band.deep .mini b,.band.deep .mini h3{color:var(--ink)!important}
