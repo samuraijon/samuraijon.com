@@ -971,6 +971,19 @@ html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px
 .minis .mini .mtxt small{font-size:15px!important;line-height:1.4;-webkit-line-clamp:4!important}
 /* collapsed bar thumbnails = expanded card thumbnails (half a small card) */
 section .more{container-type:inline-size}
-.tthumbs{max-width:62%}
-.tthumbs .mthumb{width:calc((100cqw - 36px) / 6 - 17px)!important}
-@media(max-width:900px){.tthumbs .mthumb{width:calc((100cqw - 18px) / 4 - 17px)!important}}
+section .more{--tw:calc((100cqw - 36px) / 6 - 17px)}
+@media(max-width:900px){section .more{--tw:calc((100cqw - 18px) / 4 - 17px)}}
+.tthumbs .mthumb{width:var(--tw)!important}
+
+/* collapsed bar: big previews that shrink to pill height when the section opens */
+.tthumbs{display:flex!important;gap:10px!important;flex:none}
+.tthumbs .mthumb{transition:width .6s cubic-bezier(.65,0,.35,1)}
+.teasecard[aria-expanded=true] .tthumbs .mthumb{width:64px!important}
+@media(prefers-reduced-motion:reduce){.tthumbs .mthumb{transition:none}}
+/* small cards: fixed to the picture height, text shrinks to fit */
+.minis .mini{align-items:start!important}
+.minis .mini .mtxt{max-height:100%;overflow:hidden}
+.minis .mini .mtxt b{font-size:var(--tf,18px)!important}
+.minis .mini .mtxt small{font-size:var(--sf,15px)!important;display:block!important}
+.minis .mini .mtxt .tag{align-self:flex-start;margin-top:6px;grid-column:auto}
+.minis .mini .mtxt small.clamp{-webkit-line-clamp:var(--cl)!important;display:-webkit-box!important;-webkit-box-orient:vertical;overflow:hidden}

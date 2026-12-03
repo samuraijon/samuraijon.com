@@ -90,10 +90,15 @@ const more=(el,rest,href,meta,thumb)=>{
  if(!el||!rest.length)return;
  const lid=el.id+'-list',shown=rest.slice(0,3),extra=rest.length-shown.length;
  el.innerHTML=`<button type="button" class="teasecard" aria-expanded="false" aria-controls="${lid}"><span class="tthumbs">${shown.map(p=>`<span class="mthumb">${thumb(p)}</span>`).join('')}</span><span class="ttext">Also: ${shown.map(p=>`<b>${esc(p.title)}</b>`).join(', ')}${extra>0?` and ${extra} more`:''}</span><span class="tmore"><span class="tl">Show all ${rest.length}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>
- <div class="mwrap" id="${lid}" inert><ul class="minis">${rest.map((p,ix)=>{const h=href(p),m=meta(p),inner=`<span class="mthumb">${thumb(p)}</span><span class="mtxt"><b>${esc(p.title)}</b><small>${esc(p.summary)}</small></span>${m?`<span class="tag${statusCls(m)}">${esc(m)}</span>`:''}`;return `<li style="--i:${ix}">${h?`<a class="mini" href="${h}">${inner}</a>`:`<div class="mini">${inner}</div>`}</li>`}).join('')}</ul></div>`;
+ <div class="mwrap" id="${lid}" inert><ul class="minis">${rest.map((p,ix)=>{const h=href(p),m=meta(p),inner=`<span class="mthumb">${thumb(p)}</span><span class="mtxt"><b>${esc(p.title)}</b><small>${esc(p.summary)}</small>${m?`<span class="tag${statusCls(m)}">${esc(m)}</span>`:''}</span>`;return `<li style="--i:${ix}">${h?`<a class="mini" href="${h}">${inner}</a>`:`<div class="mini">${inner}</div>`}</li>`}).join('')}</ul></div>`;
  const b=el.querySelector('.teasecard'),ul=el.querySelector('.mwrap'),tl=b.querySelector('.tl');
- b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);ul.classList.toggle('open',o);ul.inert=!o;tl.textContent=o?'Show fewer':`Show all ${rest.length}`});
+ b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);ul.classList.toggle('open',o);ul.inert=!o;tl.textContent=o?'Show fewer':`Show all ${rest.length}`;if(o)fitMinis(el)});
+ fitMinis(el);
 };
+/* small cards: keep each card the height of its picture; shrink text instead of growing the card */
+function fitMinis(root){root.querySelectorAll('.minis .mini').forEach(m=>{const th=m.querySelector('.mthumb'),tx=m.querySelector('.mtxt');if(!th||!tx)return;let f=18,g=15;m.style.setProperty('--tf',f+'px');m.style.setProperty('--sf',g+'px');let n=0;while(tx.scrollHeight>th.offsetHeight+1&&n++<12){f=Math.max(13,f-1);g=Math.max(11,g-.75);m.style.setProperty('--tf',f+'px');m.style.setProperty('--sf',g+'px')}
+ const sm=tx.querySelector('small');if(sm){sm.style.webkitLineClamp='';sm.classList.remove('clamp');if(tx.scrollHeight>th.offsetHeight+1){const lh=parseFloat(getComputedStyle(sm).lineHeight)||g*1.4,over=tx.scrollHeight-th.offsetHeight,lines=Math.max(1,Math.floor((sm.offsetHeight-over)/lh));sm.classList.add('clamp');sm.style.setProperty("--cl",lines)}}})}
+addEventListener('resize',()=>document.querySelectorAll('.more').forEach(fitMinis));
 const pf=document.getElementById('pfeat');
 if(pf){
  const feat=projects.filter(p=>p.featured).slice(0,6),rest=projects.filter(p=>!feat.includes(p));
