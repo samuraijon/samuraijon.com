@@ -20,6 +20,7 @@
   - images/old/3d-modelling-03.jpg
   body: <p>I designed this bike rack while studying at UQ, inspired by a maths course on drawing curves with partial differential equations. The curve follows Fibonacci’s spiral and ends in a UQ emblem.</p><p>I was blown away when they announced the winners and that it would become a permanent installation. The racks are still there today, at the pool, Chancellor’s Place and next to a few other buildings. It’s also where UQCC gathers for morning training, which I still join when I’m in Australia.</p>
 - id: hip-implant
+  hero: images/banners/research.jpg
   title: Instrumented hip implant
   featured: true
   category: Hardware
@@ -45,6 +46,7 @@
   - images/old/research-03.jpg
   body: <p>During my postdoc at TU Delft, I led a project developing instrumented hip implants that give surgeons real-time information on tissue stability and balancing, using optical, electromagnetic and inertial sensors driven by Arduino.</p><p>This modular version uses Hall effect and motion sensors on a custom PCB, with polymer features as the deformable material and spacers to adjust head offset. It can be autoclaved, and the work, supported by Johnson & Johnson, led to priority patent filings and funding to launch a startup. Preclinical trials ran with SINTEF in Norway and CCMIJU in Spain.</p>
 - id: nanopatch-applicator
+  hero: images/banners/research.jpg
   title: Universal Nanopatch applicator
   featured: true
   category: Hardware
@@ -116,6 +118,7 @@
   images: []
   body: ''
 - id: 3d-printing
+  hero: images/banners/3d-modelling-and-printing-fea-cfd-and-electronics.jpg
   title: 3D printing experiments
   featured: false
   category: Hardware
@@ -125,6 +128,7 @@
   images: []
   body: ''
 - id: arduino-iot
+  hero: images/banners/3d-modelling-and-printing-fea-cfd-and-electronics.jpg
   title: Arduino and IoT builds
   featured: false
   category: Hardware
@@ -134,6 +138,7 @@
   images: []
   body: ''
 - id: cad-prototypes
+  hero: images/banners/3d-modelling-and-printing-fea-cfd-and-electronics.jpg
   title: CAD and mechanical prototypes
   featured: false
   category: Hardware
@@ -146,6 +151,7 @@
   - images/old/portfolio-10.jpg
   body: '<p>Most of what I draw is for research-grade medical devices or my bikes. I find the drawing part therapeutic: rounding off an edge spreads the stress and looks better at the same time, and I''m a bit obsessed with concentric radii against flat faces. A lot of my taste comes from Apple''s 2000s product design, which I still think is peak product engineering. Because most of my parts carry load, I run static and dynamic FEA before anything gets made, and I add electronics, usually Arduino, when a part needs to do something clever.</p>'
 - id: diy-testing
+  hero: images/banners/3d-modelling-and-printing-fea-cfd-and-electronics.jpg
   title: DIY and test rigs
   featured: false
   category: Hardware
@@ -164,6 +170,7 @@
   images: []
   body: ''
 - id: research-analytics
+  hero: images/banners/research.jpg
   title: Research analytics platform
   featured: false
   category: Software & AI
@@ -193,6 +200,7 @@
   images: []
   body: ''
 - id: fea-stewart-platform
+  hero: images/banners/3d-modelling-and-printing-fea-cfd-and-electronics.jpg
   title: FEA of a Stewart platform
   featured: false
   category: Hardware

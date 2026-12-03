@@ -1,4 +1,5 @@
 - id: racing
+  hero: images/banners/cycling.jpg
   title: Racing and club riding
   featured: true
   summary: 'My excuse for owning a dozen bikes: racing, commuting, club rides and everything in between.'
@@ -57,6 +58,7 @@
   - images/old/cycling-39.png
   logos_title: The bikes I ride regularly
 - id: europe
+  hero: images/banners/wanderlust.jpg
   title: Cycling across Europe
   featured: true
   summary: Alpe d'Huez eight years apart, the great cols, and every border crossing and tripoint I can find.
@@ -124,6 +126,7 @@
   - images/old/cycling-03.jpg
   body: <p>I started cycling in Brisbane, riding to uni before joining the University of Queensland Cycling Club and working my way up from C grade to A grade. I still join UQCC's morning training whenever I'm back in Australia, gathering at the bike racks I designed.</p>
 - id: cats
+  hero: images/banners/other-interests.jpg
   title: Cats I've met on the road
   featured: true
   summary: European cats are friendly and everywhere, especially on the islands. I always stop to say hi.
@@ -153,6 +156,7 @@
   - images/old/other-interests-20.jpg
   body: <p>When I go on cycling trips, I often stumble upon cats and feel the need to stop to pet them. European cats are so friendly and they’re everywhere, especially on the islands.</p>
 - id: coffee
+  hero: images/banners/other-interests.jpg
   title: Coffee enthusiast
   featured: true
   summary: A great coffee stop is a must on any ride.
@@ -188,6 +192,7 @@
   - images/old/graphic-design-06.jpg
   body: <p>A great coffee stop is a must on any bike ride, whether that’s a piccolo in Australia, a cortado in Spain, a noisette in France, a pingo in Portugal or an espresso macchiato in Italy.</p>
 - id: languages
+  hero: images/banners/languages.jpg
   title: Languages
   featured: true
   summary: English, Mandarin, Dutch, French, and Spanish for fun. Languages are how I get to know the places I ride through.
@@ -202,6 +207,7 @@
   - images/old/languages-02.jpg
   - images/old/languages-03.jpg
 - id: bananas
+  hero: images/banners/other-interests.jpg
   title: I travel for bananas
   featured: false
   summary: The Canary Islands grow the best. I collect the stickers too.
@@ -229,6 +235,7 @@
   - images/old/other-interests-38.jpg
   body: <p>The bananas from the Canary Islands are the best I’ve tasted so far, though the boutique ladyfinger bananas in Australia come close. Plus, I collect the stickers that come on bananas.</p>
 - id: parkrun
+  hero: images/banners/other-interests.jpg
   title: Parkrun
   featured: false
   summary: Just long enough for a cyclist who hates running, almost every Saturday.
@@ -252,6 +259,7 @@
   - images/old/other-interests-86.jpg
   body: <p>I just love the concept of Parkrun. The formula is so simple and scalable, there’s a real community feeling, and it’s just long (or short) enough for a cyclist who hates running to attend almost every weekend.</p>
 - id: cooking-baking
+  hero: images/banners/other-interests.jpg
   title: Cooking and baking
   featured: false
   summary: I cook almost daily, and bake when there’s time.
@@ -267,6 +275,7 @@
   - images/old/other-interests-70.jpg
   body: <p>I cook my own meals almost daily, but if I have the time I’d bake something nice.</p>
 - id: guitar-piano
+  hero: images/banners/other-interests.jpg
   title: Guitar and piano
   featured: false
   summary: Piano learnt from YouTube, guitar from uni.
@@ -277,6 +286,7 @@
   - images/old/other-interests-64.jpg
   body: <p>I play the guitar and piano. I learnt the piano from YouTube and the guitar back at uni.</p>
 - id: drone-flying
+  hero: images/banners/other-interests.jpg
   title: Drone flying
   featured: false
   summary: Certified EU A1/A3 open category pilot, filming rides and mountain roads from above.
@@ -293,6 +303,7 @@
   - images/old/behind-the-lens-05.jpg
   - images/old/behind-the-lens-06.jpg
 - id: wanderlust
+  hero: images/banners/wanderlust.jpg
   title: Wanderlust
   featured: false
   summary: Some of the most underrated places I've been, usually with my bike.

@@ -145,7 +145,7 @@ if(gal){
   col=cols.find(c=>c.id===location.hash.slice(1)&&!c.link)||cols.find(c=>!c.link);if(!col)return;
   const t=document.getElementById('dtitle'),l=document.getElementById('dlead');
   if(t)t.textContent=col.title;if(l)l.textContent=col.summary;document.title=col.title+' | Dr Jonathan Wei';
-  const hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=pic(col.illustration,col.image);
+  const hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=col.hero?`<img src="${esc(col.hero)}" alt="">`:pic(col.illustration,col.image);
   const gi=document.getElementById('gintro');const paras=t=>String(t||'').split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('');window.__gcat=()=>{if(!gi)return;const ci=(col.cat_intros||{})[cur];gi.innerHTML=paras(ci||col.intro);gi.hidden=!(ci||col.intro)};window.__gcat();
   const an=document.getElementById('gainote');if(an){an.textContent=col.note||'';an.hidden=!col.note}
   const gl=document.getElementById('glogos');if(gl)gl.innerHTML=(col.logos||[]).length?`<h3 class="lt">${esc(col.logos_title||'')}</h3><div class="logos">${col.logos.map(x=>`<span class="lg">${img(x,'')}</span>`).join('')}</div>`:'';
@@ -194,7 +194,7 @@ if(dEl){
   const imgs=(p.images||[]).filter(Boolean),cover=p.image||imgs[0]||'';
   document.getElementById('dtitle').textContent=p.title;document.title=p.title+' | Dr Jonathan Wei';
   document.getElementById('dlead').textContent=p.summary||'';
-  const sc=p.kind==='s'?'day,31':isI?p.illustration:isK?'x,Creative,bp':bpOf(p),hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=pic(sc,cover);
+  const sc=p.kind==='s'?'day,31':isI?p.illustration:isK?'x,Creative,bp':bpOf(p),hs=document.querySelector('.hero .scene');if(hs&&!(window.PAGE_ID&&document.querySelector('.hero .scene img')))hs.innerHTML=p.hero?`<img src="${esc(p.hero)}" alt="">`:pic(sc,cover);
   const isS=p.kind==='s';const body=isS?`<ul class="ticks">${(p.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${(p.site_url||(p.site_slug&&p.site_slug+'/'))?`<div class="btns"><a class="btn" href="${esc(p.site_url||p.site_slug+'/')}" target="_blank" rel="noopener">Visit site</a></div>`:'<p class="note">Website coming soon.</p>'}`:(BODIES[p.id]||p.body);
   const extra=p.id==='tripoints'?`<ul class="cross">${crossHtml()}</ul>`:p.id==='wanderlust'?'<div class="mapbox" style="margin-top:20px">Interactive map of rides, countries and flights</div>':p.id==='languages'?`<div class="langs" style="margin-top:20px">${langsHtml()}</div>`:'';
   const back=isI?'<a href="./#interests">Back to interests and adventures</a>':isK?`<a href="collection#${esc(p.col.id)}">Back to ${esc(p.col.title.toLowerCase())}</a>`:'<a href="./#projects">Back to projects and experiments</a>';
@@ -331,7 +331,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
      const orgShort=org?strip(ls[i+1]).split('|')[0].split(' – ')[0].trim():'';
      const key=Object.keys(photos).find(p=>(title+orgShort).includes(p));
      const lg=[['Earlier roles',['uq-purple','org-vaxxas','org-shihlin']],['Kinematisch','org-kinematisch'],['BSI','org-bsi'],['TNO','org-tno'],['Delft','org-tud'],['Queensland','uq-purple']].find(([k])=>(title+' '+orgShort).includes(k));
-     html+=acc(`${lg?`<span class="orglogos">${[].concat(lg[1]).map(f=>`<img class="orglogo" src="images/logos/${f}.png" alt="">`).join('')}</span>`:'<span class="orglogo none"></span>'}<span class="orgtxt"><b>${E(title)}</b>${orgShort?', '+E(orgShort):''}</span>`,(org?`<p class="mute cvorg">${(()=>{let t=org.replace(/<\/?b>/g,'').trim();if(orgShort&&t.startsWith(orgShort))t=t.slice(orgShort.length).replace(/^\s*[–-]\s*/,'').replace(/^\s*,\s*/,'');if(fte){const k=t.indexOf(' | ');t=k>-1?t.slice(0,k)+' | '+fte+t.slice(k):t+' | '+fte}return t})()}</p>`:'')+(key?photos[key]:'')+block(ls.slice(j,k)));i=k}else i++}}
+     html+=acc(`${lg?`<span class="orglogos">${[].concat(lg[1]).map(f=>`<img class="orglogo" src="images/logos/${f}.png" alt="">`).join('')}</span>`:'<span class="orglogo none"></span>'}<span class="orgtxt"><b>${E(title)}</b></span>`,(org?`<p class="mute cvorg">${(()=>{let t=org.replace(/<\/?b>/g,'').trim();if(orgShort&&t.startsWith(orgShort))t=t.slice(orgShort.length).replace(/^\s*[–-]\s*/,'').replace(/^\s*,\s*/,'');if(fte){const k=t.indexOf(' | ');t=k>-1?t.slice(0,k)+' | '+fte+t.slice(k):t+' | '+fte}return (orgShort&&t?E(orgShort)+' | '+t:E(orgShort||t))})()}</p>`:'')+(key?photos[key]:'')+block(ls.slice(j,k)));i=k}else i++}}
   /* Freelance consulting shows the consulting business's own logo, read from wherever that site lives now (site_slug), so a rename carries over */
   const cons=((window.SITE_DATA||{}).services||[]).find(s=>s.id==='consulting'),consLogo=cons&&cons.site_slug?`${cons.site_slug}/favicon.svg`:'';
   for(const k of ['FREELANCE','CREATIVE']){const s=S(k);if(!s)continue;const lgo=k==='FREELANCE'&&consLogo?`<img class="orglogo" src="${E(consLogo)}" alt="${E(cons.site_name||'')}">`:k==='CREATIVE'?`<img class="orglogo" src="${(document.querySelector('link[rel=icon][type="image/svg+xml"]')||{}).getAttribute?.('href')||'images/icons/favicon.svg'}" alt="">`:'<span class="orglogo none"></span>';html+=acc(`${lgo}<span class="orgtxt"><b>${E(nice(s.t))}</b></span>`,block(s.lines))}
