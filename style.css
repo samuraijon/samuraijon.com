@@ -842,3 +842,10 @@ main>section.band+section.band::before,.pf>section.band+section.band::before{dis
 /* homepage About me photo: a tile like the Startup one, not a circle */
 .aboutp .photo,.aboutp .photo.portrait{border-radius:var(--r)!important;aspect-ratio:16/10!important;max-width:none!important;width:100%;justify-self:stretch;border:0!important;overflow:hidden}
 .aboutp .photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.gintro p{margin:0 0 14px}.gintro p:last-child{margin-bottom:0}
+/* featured wide service card (stickers) */
+.p.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;margin-bottom:var(--gap,18px);align-items:stretch}
+.p.wide .art{aspect-ratio:16/10;height:100%}.p.wide .body{display:flex;flex-direction:column;justify-content:center;padding:22px 28px}
+.p.wide .body h3{font-size:26px}
+@media(max-width:760px){.p.wide{grid-template-columns:1fr}}
+.gintro p{max-width:none!important}

@@ -128,7 +128,7 @@ if(gal){
   const t=document.getElementById('dtitle'),l=document.getElementById('dlead');
   if(t)t.textContent=col.title;if(l)l.textContent=col.summary;document.title=col.title+' | Dr Jonathan Wei';
   const hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=pic(col.illustration,col.image);
-  const gi=document.getElementById('gintro');if(gi){gi.textContent=col.intro||'';gi.hidden=!col.intro}
+  const gi=document.getElementById('gintro');const paras=t=>String(t||'').split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('');window.__gcat=()=>{if(!gi)return;const ci=(col.cat_intros||{})[cur];gi.innerHTML=paras(ci||col.intro);gi.hidden=!(ci||col.intro)};window.__gcat();
   const an=document.getElementById('gainote');if(an){an.textContent=col.note||'';an.hidden=!col.note}
   const gl=document.getElementById('glogos');if(gl)gl.innerHTML=(col.logos||[]).length?`<h3 class="lt">${esc(col.logos_title||'')}</h3><div class="logos">${col.logos.map(x=>`<span class="lg">${img(x,'')}</span>`).join('')}</div>`:'';
   const fs=col.filters||[];cur='All';
@@ -140,7 +140,7 @@ if(gal){
   if(o)o.innerHTML=cols.filter(c=>c!==col).map(c=>`<a class="p" href="${esc(c.link||'collection#'+c.id)}"><div class="art">${pic(c.illustration,c.image,c.title)}</div><div class="body"><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`).join('');
   scrollTo(0,0);
  };
- fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;render()}});
+ fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;render();window.__gcat&&window.__gcat()}});
  const show=()=>{
   const it=list[idx],imgs=it.images||[],id=yt(it.video);
   stage.style.setProperty('--ar',ar(it));
