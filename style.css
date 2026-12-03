@@ -1047,3 +1047,7 @@ html body .top .hcli{display:none}
 /* invisible bridge across the 8px gap so the menu doesn't flicker shut on the way down */
 .top .sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
 ul.cvl{column-gap:48px!important}ul.cvl>li{break-inside:avoid}
+/* one gap for every two-column text layout (tiles keep the 18px grid gutter) */
+:root{--colgap:48px}
+.wrap.two,.wrap.svc,.sec-head,.hello,.half,ul.cvl{column-gap:var(--colgap)!important}
+@media(max-width:860px){:root{--colgap:32px}}
