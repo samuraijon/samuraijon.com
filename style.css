@@ -849,3 +849,4 @@ main>section.band+section.band::before,.pf>section.band+section.band::before{dis
 .p.wide .body h3{font-size:26px}
 @media(max-width:760px){.p.wide{grid-template-columns:1fr}}
 .gintro p{max-width:none!important}
+.kine+.kine{margin-top:40px}
