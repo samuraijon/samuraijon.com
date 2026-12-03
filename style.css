@@ -1037,3 +1037,4 @@ html body .top .hcli{display:none}
 .hero>.locpill.sm{right:max(5vw,16px);bottom:24px;font-size:15px;padding:7px 13px 7px 10px}
 @media(max-width:600px){.hero>.locpill.sm{font-size:12px;bottom:14px}}
 .hero>.locpill.sm{font-size:17px;padding:8px 16px 8px 12px;gap:8px}.hero>.locpill.sm svg{width:18px!important;height:18px!important}@media(max-width:600px){.hero>.locpill.sm{font-size:13px;padding:6px 11px 6px 9px}}
+.hshots .locpill.sm{font-size:17px;padding:8px 16px 8px 12px;gap:8px;right:10px;bottom:10px}.hshots .locpill.sm svg{width:18px!important;height:18px!important}@media(max-width:600px){.hshots .locpill.sm{font-size:13px;padding:6px 11px 6px 9px;right:7px;bottom:7px}.hshots .locpill.sm svg{width:14px!important;height:14px!important}}
