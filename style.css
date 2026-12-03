@@ -1103,3 +1103,5 @@ summary::after{transition:rotate .45s cubic-bezier(.2,.8,.2,1),background-color 
 .hslogo-demo{background:#0E1D33;border-radius:12px;padding:16px}.hslogo-demo .logo{margin:0}
 .hsperso{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
 .hsdo td{font-weight:400!important}.hsbrands th,.hsbrands td{padding:9px 14px 9px 0;text-align:left;border-bottom:1px solid var(--line);font-weight:400;white-space:nowrap}.hsbrands thead th{font-weight:700}
+.hsbal{height:40px!important;border:2px solid var(--frame);border-radius:12px!important}.hsbal i{display:grid!important;place-items:center;color:#fff;font:600 12px/1 "DINish",sans-serif;font-style:normal;white-space:nowrap;overflow:hidden}
+.hslogo-demo{display:grid;place-items:center}
