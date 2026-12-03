@@ -1117,3 +1117,9 @@ summary::after{transition:rotate .45s cubic-bezier(.2,.8,.2,1),background-color 
 .hsbc{display:grid;grid-template-rows:1fr auto;width:100%;height:100%;border:1.5px solid #D3E2F3;border-radius:10px;overflow:hidden;background:#fff;color:#0E1D33;font:400 11px/1.25 "DINish",sans-serif;text-align:left;position:relative}.hsbc i{display:block;background:linear-gradient(135deg,#418FDE,#8e5cf0)}.hsbc span{padding:5px 8px}
 .hsbc.over span{position:absolute;left:0;bottom:0;color:#fff}.hsbc.over{grid-template-rows:1fr}
 .hsbc.out{border:0;overflow:visible}.hsbc.out i{border:1.5px solid #D3E2F3;border-radius:10px}.hsbc.out span{padding:4px 0}
+.hsglance{align-items:stretch}.hsglance>.hsbox{display:flex;flex-direction:column;height:100%}
+.hsvis{height:96px;border-radius:12px;background:#EAF3FC;display:flex;align-items:center;justify-content:center;margin:-4px 0 14px;padding:0 18px;overflow:hidden}
+.hsmg{display:grid;grid-template-columns:repeat(3,38px);gap:6px}.hsmg i{display:block;height:24px;border-radius:5px;background:#fff;border:1.5px solid #D3E2F3}
+.hsglance{grid-auto-rows:1fr}.hsglance+.hsglance{grid-auto-rows:auto}
+/* cards side by side keep the 18px tile gutter; the 48px gap is only for plain text columns */
+.half:has(>.p),.half:has(>.hsbox),.half:has(>table){column-gap:18px!important}
