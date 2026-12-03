@@ -923,3 +923,4 @@ html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px
 @media(max-width:860px){#gal.grouped .ggrid,#gal.grouped .g-photo-shoots{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){#gal.grouped .ggrid,#gal.grouped .g-photo-shoots{grid-template-columns:1fr}}
 #hub{background:linear-gradient(180deg,#f3f7fd,#e6effa)}
 #hub{background:#dbe8f7}
+#hub{background:#fff}
