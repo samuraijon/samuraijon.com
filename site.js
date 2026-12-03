@@ -337,3 +337,17 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',run):run();setTimeout(run,1500)})();
 /* CV download: only once the public mirror (no contact details) exists */
 (()=>{const b=document.getElementById('cvdl'),id=(window.SITE_CONFIG||{}).cv_public_doc_id;if(b&&id){b.querySelector('a').href=`https://docs.google.com/document/d/${id}/export?format=pdf`;b.hidden=false}})();
+/* ===== homepage hub: open one section at a time, close again ===== */
+(()=>{const folds=[...document.querySelectorAll('.fold')];if(!folds.length)return;
+ const tiles=[...document.querySelectorAll('[data-open]')];
+ const open=(id,scroll=true)=>{let hit=null;folds.forEach(f=>{const on=f.dataset.fold===id;f.classList.toggle('open',on);if(on)hit=f});
+  tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===id));
+  if(hit){history.replaceState(null,'','#'+id);if(scroll)setTimeout(()=>hit.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),60)}};
+ const close=f=>{f.classList.remove('open');tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);document.getElementById('hub').scrollIntoView({behavior:'smooth',block:'start'})};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');const c=e.target.closest('.fclose');
+  if(c){e.preventDefault();close(c.closest('.fold'));return}
+  if(!a)return;const h=a.getAttribute('href');const m=h.match(/^(?:\.\/|index(?:\.html)?)?#(projects|creative|interests|services|startup)$/);
+  if(m){e.preventDefault();open(m[1])}else if(/^(?:\.\/|index(?:\.html)?)?#portfolio$/.test(h)){e.preventDefault();document.getElementById('hub').scrollIntoView({behavior:'smooth'})}});
+ const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h))open(h);
+ window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===k))open(k)});
+})();
