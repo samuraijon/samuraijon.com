@@ -933,3 +933,8 @@ html body .fold .fclose{position:absolute!important;top:-52px;right:0;width:44px
 #hub{background:#163f75!important}
 .band.deep .p h3,.band.deep .hub6 h3{color:var(--ink)!important}
 #hub{background:#0e1d33!important}
+.cards.cardz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap,18px)}
+.cards.cardz .art{aspect-ratio:16/10;position:relative;overflow:hidden}
+.cards.cardz .art>.scene{position:absolute;inset:0}.cards.cardz .art img{width:100%;height:100%;object-fit:cover}
+.cards.cardz .art>.scene::after{display:none!important}
+@media(max-width:860px){.cards.cardz{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cards.cardz{grid-template-columns:1fr}}
