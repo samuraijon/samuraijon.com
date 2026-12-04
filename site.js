@@ -440,3 +440,9 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  if(mq.matches)cards.forEach(a=>{const p=a.querySelector('.body p'),h=a.querySelector('.harr'),sp=p&&p.querySelector('.hsp');if(!sp)return;const pb=parseFloat(getComputedStyle(a.querySelector('.body')).paddingBottom)||12,cs=parseFloat(getComputedStyle(h).marginTop)||0;const avail=a.getBoundingClientRect().bottom-1-pb-p.getBoundingClientRect().top-h.offsetHeight-cs;if(avail>parseFloat(sp.style.height))sp.style.height=Math.floor(avail)+'px'});
 };
  lay();addEventListener('resize',lay);document.fonts&&document.fonts.ready.then(lay);addEventListener('load',lay)})();
+
+/* every plain panel gets its own climb as a faint topo map: sections, Get in touch, footer and the frosted menu bar. Each page starts at a different climb so neighbouring pages differ */
+(()=>{const maps=['stelvio','galibier','ventoux','tourmalet','teide','coottha'];
+ const els=[document.querySelector('.top'),...document.querySelectorAll('.band:not(.pxband)'),document.querySelector('.foot')].filter(Boolean);
+ let k=[...location.pathname].reduce((a,c)=>a+c.charCodeAt(0),0)%maps.length;
+ els.forEach(el=>{el.style.setProperty('--topo',`url("images/patterns/${maps[k++%maps.length]}.svg")`)})})();
