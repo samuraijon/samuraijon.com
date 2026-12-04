@@ -380,12 +380,15 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   history.replaceState(null,'','#'+id);sync();window.__navspy&&window.__navspy();
   if(isPhone()){document.documentElement.classList.add('fold-lock');pin();f.scrollTop=0;return}
   /* room below for the page to glide while the section is still growing; removed once it has grown */
-  document.body.style.paddingBottom=innerHeight+'px';glide(()=>topOf(f),600);setTimeout(()=>{document.body.style.paddingBottom='';window.scrollTo({top:topOf(f),behavior:'instant'})},640)};
+  /* the page moves in proportion to how far the section has grown, frame by frame, so the section's edge and the page travel together */
+  document.body.style.paddingBottom=innerHeight+'px';const fin=f.querySelector('.fin'),y0=scrollY,H=fin.scrollHeight||1,t0=performance.now();
+  const step=now=>{const h=fin.getBoundingClientRect().height,p=Math.min(1,h/H),d=topOf(f)-y0;window.scrollTo({top:y0+d*p,behavior:'instant'});if(p<.999&&now-t0<1500)requestAnimationFrame(step);else{document.body.style.paddingBottom='';window.scrollTo({top:topOf(f),behavior:'instant'})}};
+  rm?(document.body.style.paddingBottom='',window.scrollTo({top:topOf(f),behavior:'instant'})):requestAnimationFrame(step)};
  const close=f=>{if(isPhone()&&f.classList.contains('open')){tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);f.classList.add('closing');setTimeout(()=>{f.classList.add('instant');f.classList.remove('open','closing');void f.offsetHeight;f.classList.remove('instant');document.documentElement.classList.remove('fold-lock');sync();window.__navspy&&window.__navspy()},rm?0:450);return}
   const y0=f.getBoundingClientRect().top;tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);
   /* reverse of opening: bring the Portfolio panel back without moving what you see, then fold the section shut while gliding up to it */
   document.body.classList.remove('fold-open');const dy=f.getBoundingClientRect().top-y0;if(dy)window.scrollTo({top:scrollY+dy,behavior:'instant'});
-  window.__navspy&&window.__navspy();requestAnimationFrame(()=>{f.classList.remove('open');sync();window.__navspy&&window.__navspy();const ht=topOf(hub),y=backY!=null&&backY>=ht-80&&backY<=ht+hub.offsetHeight?backY:ht;backY=null;glide(()=>y)})};
+  window.__navspy&&window.__navspy();requestAnimationFrame(()=>{f.classList.remove('open');sync();window.__navspy&&window.__navspy();const ht=topOf(hub),y=backY!=null&&backY>=ht-80&&backY<=ht+hub.offsetHeight?backY:ht;backY=null;const fin=f.querySelector('.fin'),H0=fin.getBoundingClientRect().height||1,ys=scrollY,t0=performance.now();if(rm){window.scrollTo({top:y,behavior:'instant'});return}const step=now=>{const p=Math.max(0,fin.getBoundingClientRect().height/H0);window.scrollTo({top:y+(ys-y)*p,behavior:'instant'});if(p>.001&&now-t0<1500)requestAnimationFrame(step);else window.scrollTo({top:y,behavior:'instant'})};requestAnimationFrame(step)})};
  /* phones and tablets: the close button sits in the top menu, next to Contact */
  const nv=document.getElementById('nav'),hc=document.createElement('button');hc.type='button';hc.className='hclose lbx';hc.setAttribute('aria-label','Close section');hc.innerHTML=document.querySelector('.fold .fclose')?.innerHTML||'×';
  if(nv){const ul=nv.querySelector('ul'),li=document.createElement('li');li.className='hcli';li.appendChild(hc);(ul||nv).appendChild(li)}
