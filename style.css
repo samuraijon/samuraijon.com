@@ -1233,3 +1233,8 @@ html body .ckbar .btn{--pc:#fff!important;color:#fff!important}
 @media(max-width:600px){.ckbar{flex-direction:column;align-items:stretch;border-radius:24px;padding:16px}.ckbar>div{justify-content:flex-end}}
 /* the browser's own jump to /#section lands where the site's does: just under the menu */
 html body .fold>.fin>section{scroll-margin-top:calc(var(--navh,80px) - 80px)!important}
+/* phones: one column, so no hierarchy: every card in an open section has the same title and caption size */
+@media(max-width:600px){
+ html body .fold .p h3,html body .fold .cards.cardz>.p:first-child h3{font-size:23px!important}
+ html body .fold .p .body p,html body .fold .cards.cardz>.p:first-child p{font-size:16px!important}
+}
