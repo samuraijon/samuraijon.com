@@ -114,7 +114,7 @@ function fitMinis(root){root.querySelectorAll('.minis .mini').forEach(m=>{const 
 addEventListener('resize',()=>document.querySelectorAll('.more').forEach(fitMinis));
 const pf=document.getElementById('pfeat');
 if(pf){
- const feat=projects.filter(p=>p.featured).slice(0,6),rest=projects.filter(p=>!feat.includes(p));
+ const feat=projects.filter(p=>p.featured).slice(0,5),rest=projects.filter(p=>!feat.includes(p));
  pf.innerHTML=feat.map(pCard).join('');
  more(document.getElementById('pmore'),rest,p=>`project#${esc(p.id)}`,p=>p.status,p=>pic(bpOf(p),p.image,''));
 }

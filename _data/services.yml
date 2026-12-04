@@ -3,7 +3,7 @@
   page_id: 401
   hero: images/banners/custom-bike-name-stickers.jpg
   title: Bike name stickers
-  summary: I'd been making name stickers for my own bikes for a while, and so many people at the club asked for one that I built a little shop for it.
+  summary: 'Name stickers for bikes: so many club mates asked for one that I built a little shop.'
   image: images/old/graphic-design-05.jpg
   thumb: images/old/graphic-design-05.jpg
   images:
@@ -20,7 +20,7 @@
   page_id: 402
   hero: images/banners/consulting.jpg
   title: Scientific & engineering consulting
-  summary: Data, statistics, medical device R&D and regulatory, from a biomedical engineer and former notified body auditor.
+  summary: 'Data, statistics, medical device R&D and regulatory, from a former notified body auditor.'
   image: images/old/consulting-03.jpg
   bullets:
   - Statistical analysis and data intelligence
@@ -37,23 +37,7 @@
   - images/old/research-04.jpg
   - images/old/research-05.jpg
   thumb: images/services/consulting.jpg
-  body: '<p>With my background in biomedical engineering, data science and medical device regulation, I can help with research, analysis and engineering, from the first idea to the final report.</p>
-
-    <h3>Research</h3>
-
-    <ul><li><b>Medical devices:</b> R&amp;D of consumer and medical-grade devices, especially non-invasive and minimally invasive technology.</li><li><b>Data analysis and modelling:</b> complex datasets, particularly in healthcare, biomedical fields and sports metrics.</li><li><b>Biomarkers for performance and health:</b> analysing the key indicators that improve sports performance and overall health and wellbeing.</li><li><b>Regulatory and quality:</b> ISO 13485, EU MDR, MDD/UKCA and MDSAP, from my years as a notified body auditor.</li></ul>
-
-    <h3>Cycling science</h3>
-
-    <ul><li><b>Bike tech:</b> up-to-date knowledge of bikes and gadgets, racing and maintenance.</li><li><b>Biomechanics and sports science:</b> performance metrics analysis, interpretation, modelling and prediction.</li><li><b>Research and experiment planning:</b> designing experiments, running them, analysing and reporting.</li></ul>
-
-    <h3>3D modelling and engineering analysis</h3>
-
-    <ul><li><b>Custom 3D design:</b> bespoke parts for cycling, medical devices or special effects, designed and rapidly prototyped with clean looks and function in mind.</li><li><b>Engineering analysis:</b> analytical and numerical analysis for loading, optimisation, durability and material selection, so the design is robust and reliable.</li><li><b>Project advice:</b> the whole 3D design and printing process, from concept to production.</li></ul>
-
-    <h3>Languages and writing</h3>
-
-    <ul><li><b>Proofreading and editing:</b> especially scientific and technical documents.</li><li><b>Copywriting:</b> articles and documents for websites, blogs and social media, in medical and technical fields.</li><li><b>Multilingual content:</b> content in several languages and localisations, fast.</li><li><b>Language lessons:</b> learning faster, with a focus on conversation and scientific and technical use.</li></ul>'
+  body: '<p>I help with research, data and medical devices, from the first idea to the final report. My background is biomedical engineering, data science and medical device regulation, including time as a notified body auditor.</p><ul><li><b>Research and development:</b> consumer and medical-grade devices, prototypes and testing.</li><li><b>Data and statistics:</b> analysis, modelling and clear reporting, from healthcare to sports metrics.</li><li><b>Regulatory and quality:</b> MDR, ISO 13485 and getting your technical documentation audit-ready.</li></ul>'
 - id: studio
   updated: '2026-12-04'
   page_id: 403
@@ -77,27 +61,7 @@
   - images/old/custom-cycling-kit-design-02.jpg
   - images/old/graphic-design-02.jpg
   thumb: images/services/studio.jpg
-  body: '<p>Design, photo and video for cycling teams, clubs and small businesses. From scientific communication to custom kits, I like clean, simple designs that put clarity first.</p>
-
-    <h3>Custom cycling kit design</h3>
-
-    <p>Do you want your team to have a kit people recognise? I''ve designed kits from Australia to the Netherlands, with the latest design trends and professional raster and vector tools, so your team stands out at races. I''ll also help you deal with kit manufacturers, put the design onto their templates, and recommend suppliers to suit you. Got a brief, an idea, team colours or logos in mind? Let''s create something outstanding together.</p>
-
-    <h3>Graphic design</h3>
-
-    <ul><li><b>Design:</b> print, online and video, with a focus on science communication and public engagement.</li><li><b>House styles and identities:</b> brand rules that work the same across digital and physical.</li><li><b>Tools:</b> Adobe Photoshop and Illustrator for all kinds of projects.</li></ul>
-
-    <h3>Photo and video</h3>
-
-    <ul><li><b>Photography and videography:</b> indoor and outdoor shoots, stock images, short reels, music videos and longer documentaries, with my own camera and lighting kit.</li><li><b>Video production:</b> advice from planning and scripting to filming and editing in Premiere Pro and After Effects.</li><li><b>Drone:</b> certified EU A1/A3 open category remote pilot.</li></ul>
-
-    <h3>In front of the lens</h3>
-
-    <ul><li><b>Presenting:</b> tutorials and vlogs, presenting or narrating all sorts of topics.</li><li><b>On screen:</b> I''m great at being (or pretending to be) a cyclist for your video, ad or film, with actual cycling skills.</li><li><b>Public speaking training:</b> on-camera and in-person presence, body language, delivery and engaging your audience.</li></ul>
-
-    <h3>Content and websites</h3>
-
-    <ul><li><b>Social media:</b> running accounts and making engaging content, memes included.</li><li><b>Websites:</b> turnkey sites for your club or business, plus ongoing maintenance and updates.</li></ul>'
+  body: '<p>Design, photo and video for cycling teams, clubs and small businesses. I like clean, simple designs that put clarity first.</p><ul><li><b>Cycling kits:</b> from the brief to the manufacturer''s templates, with suppliers to suit you.</li><li><b>House styles and graphics:</b> logos, colours, posters and social media.</li><li><b>Photo and video:</b> shoots, edits and reels.</li></ul>'
 - id: film
   updated: '2026-12-04'
   page_id: 404
@@ -119,9 +83,7 @@
   - images/old/in-front-of-the-lens-14.jpg
   - images/old/in-front-of-the-lens-15.jpg
   thumb: images/services/film.jpg
-  body: '<p>With my experimental style, I specialise in hands-on, practical special effects for realistic, immersive scenes.</p>
-
-    <ul><li><b>Practical effects:</b> realistic effects like bullet hits and arrow impacts, without CGI. I''m a member of the Association of Stage Pyrotechnicians in the UK and completed the Theatrical/Stage Pyrotechnics Safety Awareness Training course.</li><li><b>Digital touch-ups:</b> making practical effects even more real in After Effects, with colour grading, content-aware removal and other enhancements.</li><li><b>Effect planning and consulting:</b> cost estimates, flexibility, and modern techniques with electronics and 3D printing, including custom digital controllers and remotes for timed sequences.</li></ul>'
+  body: '<p>Practical special effects for realistic, immersive scenes, planned and rigged safely.</p><ul><li><b>Practical effects:</b> bullet hits and arrow impacts, without CGI.</li><li><b>Digital touch-ups:</b> cleaning up and enhancing practical effects in post.</li><li><b>Planning:</b> costs, options and what will work on camera.</li></ul>'
 - id: experiences
   updated: '2026-12-04'
   page_id: 405
@@ -145,6 +107,4 @@
   - images/old/consulting-10.jpg
   - images/old/home-07.jpg
   thumb: images/services/experiences.jpg
-  body: '<p>Travel planning is one of my passions, and I love planning and organising trips, especially on the bike.</p>
-
-    <ul><li><b>Trip planning:</b> personal, tailored planning, finding the best deals on flights and trains, and detailed itineraries.</li><li><b>Cycling trips:</b> routes, places to stay, bike rental and useful hacks.</li><li><b>Local tips:</b> the best places to go, places to avoid, the best times to visit, and other local knowledge.</li></ul>'
+  body: '<p>I love planning trips, especially on the bike, and I can plan yours.</p><ul><li><b>Trip planning:</b> tailored itineraries and the best deals on flights and trains.</li><li><b>Cycling trips:</b> routes, places to stay and bike rental.</li><li><b>Local tips:</b> where to go, what to skip and when to visit.</li></ul>'

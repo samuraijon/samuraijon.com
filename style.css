@@ -1455,3 +1455,10 @@ html body .gfeat .fcards .p{display:grid!important;grid-template-rows:auto auto;
 html body .gfeat .fcards .p .art{aspect-ratio:16/10!important;height:auto!important;min-height:0!important;max-height:none!important}
 html body .gfeat .fcards .p .art img,html body .gfeat .fcards .p .art svg{width:100%;height:100%;object-fit:cover}
 @media(min-width:861px){html body .gfeat .fcards:not(.fb1) .p.big{grid-template-rows:minmax(0,1fr) auto}html body .gfeat .fcards:not(.fb1) .p.big .art{aspect-ratio:auto!important;height:100%!important}}
+/* hero scroll-down button: same round button as the rest (46px, 2px frame, glow ring on hover, glow fill when pressed); on phones it sits above the location pill */
+html body .hero .down{width:46px;height:46px;border:2px solid rgb(255 255 255/.7);background:rgb(255 255 255/.14) padding-box;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;transition:background .2s,border-color .2s,color .2s}
+html body .hero .down:hover,html body .hero .down:focus-visible{border-color:transparent;background:linear-gradient(rgb(255 255 255/.14),rgb(255 255 255/.14)) padding-box,var(--glow) border-box;outline:none}
+html body .hero .down:active{border-color:transparent;background:var(--glow) border-box;color:#fff}
+@media(max-width:700px){html body .hero .down{bottom:60px}}
+/* Projects & experiments: two cards at 1/2, then three at 1/3, then the Show all bar */
+@media(min-width:861px){html body #pfeat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}html body #pfeat>*{grid-column:span 2}html body #pfeat>:nth-child(-n+2){grid-column:span 3}}

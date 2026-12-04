@@ -3,7 +3,7 @@
   page_id: 501
   hero: images/banners/graphic-and-digital-design.jpg
   title: Graphic and digital design
-  summary: Some of my Photoshop and Illustrator projects I've enjoyed, from beautiful cycling kits and house styles to scientific posters.
+  summary: 'Photoshop and Illustrator projects I''ve enjoyed: cycling kits, house styles and scientific posters.'
   unit: designs
   shape: portrait
   illustration: x,Creative,bp
@@ -458,7 +458,7 @@
   page_id: 502
   hero: images/banners/behind-the-lens.jpg
   title: Photography
-  summary: From happy snaps and still life to photoshoots, I like capturing the magical moments I come across. I'm a certified A1/A3 drone operator, and I edit in Lightroom, Photoshop, Premiere Pro and After Effects.
+  summary: 'From happy snaps to photoshoots, capturing the magical moments I come across. Certified A1/A3 drone operator.'
   unit: photos
   shape: landscape
   illustration: day,31
@@ -752,7 +752,7 @@
   page_id: 504
   hero: images/banners/special-effects.jpg
   title: Film effects & stunts
-  summary: Good old-fashioned practical movie special effects, with a focus on blood squibs (a device that simulates a realistic burst of blood from a gunshot wound) and arrow hits.
+  summary: 'Good old-fashioned practical movie special effects: blood squibs and arrow hits.'
   unit: effects
   shape: portrait
   illustration: x,Effects,bp
@@ -978,7 +978,7 @@
   page_id: 503
   hero: images/banners/content-creation.jpg
   title: Videos & reels
-  summary: 'What do I do with all the photos and videos? They''re processed, edited and published: web design, Insta reels and YouTube videos.'
+  summary: 'Where all the photos and videos end up: edited and published as reels and YouTube videos.'
   unit: videos
   shape: video
   illustration: dawn,44,0
@@ -1136,7 +1136,7 @@
   page_id: 506
   hero: images/banners/in-front-of-the-lens.jpg
   title: Model comp card
-  summary: 'Presenting to the camera: online conferences, acting in a Dutch language course, modelling as a cyclist. Sometimes for fun, sometimes for professional jobs.'
+  summary: 'Presenting to the camera: conferences, acting, and modelling as a cyclist.'
   unit: ''
   shape: portrait
   illustration: dawn,23,0
