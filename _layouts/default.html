@@ -54,5 +54,7 @@
 <script>window.SITE_DATA = {{ site.data | jsonify }}; window.SITE_CONFIG = {{ site.data.settings | jsonify }};
 window.SITE_BODIES = { {% for p in site.data.projects %}{% if p.body and p.body != "" %}{{ p.id | jsonify }}: {{ p.body | markdownify | jsonify }},{% endif %}{% endfor %}{% for p in site.data.interests %}{% if p.body and p.body != "" %}{{ p.id | jsonify }}: {{ p.body | markdownify | jsonify }},{% endif %}{% endfor %} };</script>
 <script src="site.js"></script>
+<script>/* Admin mode: add ?edit to any address to switch on, ?edit=off to switch off. Visitors never load the editor. */
+(()=>{const q=location.search;if(/[?&]edit=off/.test(q))sessionStorage.removeItem('sjEdit');else if(/[?&]edit(=|&|$)/.test(q))sessionStorage.sjEdit='1';if(!sessionStorage.sjEdit)return;for(const u of ['https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js','/admin/admin.js']){const e=document.createElement('script');e.src=u;e.async=false;document.body.appendChild(e)}})();</script>
 </body>
 </html>
