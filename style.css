@@ -1499,3 +1499,6 @@ html body #cbento .scene[style*="--ip"] img{object-position:var(--ip)!important}
 .hero .scene img.hslide.on{opacity:1}
 .hero .locpill span:last-child{transition:opacity .6s}
 @media (prefers-reduced-motion:reduce){.hero .scene img.hslide{transition:none}}
+
+/* Instagram and Reddit embeds: portrait card, centred in the column */
+html body .dmain .embox:has(iframe[src*='instagram.com']),html body .dmain .embox:has(iframe[src*='reddit.com']){aspect-ratio:auto;height:720px;max-width:540px}
