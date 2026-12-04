@@ -389,7 +389,12 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   const m=h.match(/^(?:\.\/|index(?:\.html)?)?#(projects|creative|interests|services|startup)$/);
   if(m){e.preventDefault();open(m[1])}else if(/^(?:\.\/|index(?:\.html)?)?#portfolio$/.test(h)&&!(a.closest('#nav')&&matchMedia('(hover:none)').matches)){e.preventDefault();go(topOf(hub))}});
  if(location.hash==='#portfolio'){const to=()=>{document.querySelector('.top')?.classList.add('scrolled');window.scrollTo({top:topOf(hub),behavior:'instant'});window.__navspy&&window.__navspy();const d=topOf(hub)-scrollY;if(Math.abs(d)>2)window.scrollTo({top:topOf(hub),behavior:'instant'})};document.documentElement.style.setProperty('--navh',(document.querySelector('.top')?.offsetHeight||82)+'px');to();addEventListener('load',to,{once:true})}
- const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h)){const f=folds.find(x=>x.dataset.fold===h);f.classList.add('instant','open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===h));sync();requestAnimationFrame(()=>{f.classList.remove('instant');window.scrollTo(0,topOf(f))});window.addEventListener('load',()=>window.scrollTo(0,topOf(f)),{once:true});setTimeout(()=>window.scrollTo(0,topOf(f)),600)}
+ const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h)){const f=folds.find(x=>x.dataset.fold===h);
+  /* arriving from another page: take the #section off for a moment so the browser does not jump on its own, open the section, settle the menu, then land once */
+  history.replaceState(null,'',location.pathname+location.search);
+  f.classList.add('instant','open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===h));sync();document.querySelector('.top')?.classList.add('scrolled');window.__navspy&&window.__navspy();document.documentElement.style.setProperty('--navh',(document.querySelector('.top')?.offsetHeight||80)+'px');
+  const land=()=>{const y=topOf(f);if(Math.abs(y-scrollY)>2)window.scrollTo({top:y,behavior:'instant'})};land();
+  history.replaceState(null,'','#'+h);requestAnimationFrame(()=>{f.classList.remove('instant');land()});addEventListener('load',land,{once:true})}
 })();
 
 /* gallery tiles take the shape of their photo: 16:10 landscape or square, 10:16 portrait */
