@@ -430,10 +430,13 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
 (()=>{const set=()=>document.querySelectorAll('.hero').forEach(h=>{const t=h.querySelector('h1');if(!t)return;const r=h.getBoundingClientRect(),q=t.getBoundingClientRect();if(r.height)h.style.setProperty('--tt',Math.max(0,r.bottom-q.top)+'px')});addEventListener('load',set);addEventListener('resize',set);setTimeout(set,800);setTimeout(set,2500)})();
 /* phones: the Portfolio tile caption flows around the v button, which sits in the bottom-right corner of the text */
 (()=>{const cards=[...document.querySelectorAll('.hub6 a.p')];if(!cards.length)return;const mq=matchMedia('(max-width:600px)');
- const lay=()=>cards.forEach(a=>{const b=a.querySelector('.body'),p=b&&b.querySelector('p'),h=a.querySelector('.harr');if(!p||!h)return;
+ const lay=()=>{cards.forEach(a=>{const b=a.querySelector('.body'),p=b&&b.querySelector('p'),h=a.querySelector('.harr');if(!p||!h)return;
   let sp=p.querySelector('.hsp');
   if(!mq.matches){if(h.parentElement!==b)b.appendChild(h);sp&&sp.remove();a.classList.remove('hwrap');return}
   a.classList.add('hwrap');if(!sp){sp=document.createElement('span');sp.className='hsp';p.prepend(sp)}if(h.parentElement!==p)sp.after(h);
   const tb=()=>{const r=document.createRange();let m=0;p.childNodes.forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){r.selectNodeContents(n);[...r.getClientRects()].forEach(q=>m=Math.max(m,q.bottom))}});return m-p.getBoundingClientRect().top};
   sp.style.height='0px';h.style.display='none';let t=tb();h.style.display='';for(let i=0;i<4;i++){sp.style.height=Math.max(0,Math.round(t-h.offsetHeight))+'px';const t2=tb();if(Math.abs(t2-t)<1)break;t=t2}});
+ /* second pass: rows share a height, so drop every button to the bottom-right corner of its card */
+ if(mq.matches)cards.forEach(a=>{const p=a.querySelector('.body p'),h=a.querySelector('.harr'),sp=p&&p.querySelector('.hsp');if(!sp)return;const pb=parseFloat(getComputedStyle(a.querySelector('.body')).paddingBottom)||12,cs=parseFloat(getComputedStyle(h).marginTop)||0;const avail=a.getBoundingClientRect().bottom-1-pb-p.getBoundingClientRect().top-h.offsetHeight-cs;if(avail>parseFloat(sp.style.height))sp.style.height=Math.floor(avail)+'px'});
+};
  lay();addEventListener('resize',lay);document.fonts&&document.fonts.ready.then(lay);addEventListener('load',lay)})();
