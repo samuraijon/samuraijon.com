@@ -1202,3 +1202,7 @@ html body .top .dd .xchev{display:none;width:12px;height:12px;flex:none;margin-l
  html body .hub6 a.hwrap .hsp{float:right;width:0}
  html body .hub6 a.hwrap .body p .harr{position:static!important;float:right;clear:right;margin:4px 0 0 8px;translate:none!important}
 }
+/* background: an original topographic pattern (contour lines, like a map of the hills I ride), very faint, only in plain section backgrounds */
+.band:not(.pxband){position:relative;isolation:isolate}
+.band:not(.pxband)::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("images/patterns/contours.svg") 0 0/900px 900px repeat;opacity:.07;-webkit-mask:linear-gradient(160deg,#000,transparent 70%);mask:linear-gradient(160deg,#000,transparent 70%)}
+.band.deep:not(.pxband)::after{opacity:.09;filter:brightness(1.6)}
