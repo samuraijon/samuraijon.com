@@ -1260,3 +1260,5 @@ html body .fold>.fin>section{scroll-margin-top:calc(var(--navh,80px) - 80px)!imp
  html body .fbx button:active{border-color:transparent;background:var(--glow) border-box;color:#fff}
 }
 @media(max-width:600px){html body .fbx button{width:46px;height:46px}html body .fbx button svg{width:14px;height:14px}}
+/* locking the page must not change its width (a disappearing scrollbar made everything re-flow and jitter) */
+html{scrollbar-gutter:stable}
