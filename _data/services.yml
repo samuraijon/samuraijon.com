@@ -1,4 +1,5 @@
 - id: stickers
+  updated: '2026-12-03'
   page_id: 401
   hero: images/banners/custom-bike-name-stickers.jpg
   title: Bike name stickers
@@ -15,6 +16,7 @@
   - Club colours for WTOS Delft, RWC Ahoy and De Spartaan
   site_url: sites/frametag/
 - id: consulting
+  updated: '2026-12-04'
   page_id: 402
   hero: images/banners/consulting.jpg
   title: Scientific & engineering consulting
@@ -53,6 +55,7 @@
 
     <ul><li><b>Proofreading and editing:</b> especially scientific and technical documents.</li><li><b>Copywriting:</b> articles and documents for websites, blogs and social media, in medical and technical fields.</li><li><b>Multilingual content:</b> content in several languages and localisations, fast.</li><li><b>Language lessons:</b> learning faster, with a focus on conversation and scientific and technical use.</li></ul>'
 - id: studio
+  updated: '2026-12-04'
   page_id: 403
   hero: images/banners/cycling-team-kit-design.jpg
   title: Cycling design studio
@@ -96,6 +99,7 @@
 
     <ul><li><b>Social media:</b> running accounts and making engaging content, memes included.</li><li><b>Websites:</b> turnkey sites for your club or business, plus ongoing maintenance and updates.</li></ul>'
 - id: film
+  updated: '2026-12-04'
   page_id: 404
   hero: images/banners/special-effects.jpg
   title: Special effects engineering
@@ -119,6 +123,7 @@
 
     <ul><li><b>Practical effects:</b> realistic effects like bullet hits and arrow impacts, without CGI. I''m a member of the Association of Stage Pyrotechnicians in the UK and completed the Theatrical/Stage Pyrotechnics Safety Awareness Training course.</li><li><b>Digital touch-ups:</b> making practical effects even more real in After Effects, with colour grading, content-aware removal and other enhancements.</li><li><b>Effect planning and consulting:</b> cost estimates, flexibility, and modern techniques with electronics and 3D printing, including custom digital controllers and remotes for timed sequences.</li></ul>'
 - id: experiences
+  updated: '2026-12-04'
   page_id: 405
   hero: images/banners/wanderlust.jpg
   title: Boutique cycling experiences

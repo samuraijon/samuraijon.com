@@ -220,8 +220,7 @@ if(dEl){
   const rcard=r=>`<a class="p rcard" href="project#${esc(r.id)}"><div class="art">${pic(r.kind==='k'?'x,Creative,bp':bpOf(r),r.image||(r.images||[])[0],r.title)}</div><div class="body"><h3>${esc(r.title)}</h3><p>${esc(r.summary||r.caption||'')}</p></div></a>`;
   const crumbs=r=>[['Portfolio','./#portfolio'],...(r.kind==='p'?[['Projects & experiments','./#projects']]:r.kind==='i'?[['Personal interests & adventures','./#interests']]:r.kind==='s'?[['Services & consulting','services']]:r.kind==='k'?[['Creative media','./#creative'],[r.col.title,'collection#'+r.col.id]]:[])];
   setCrumb(crumbs(p),p.title);
-  const groups=[];rel.forEach(r=>{const c=crumbs(r),key=c.map(x=>x[1]).join('|');let g=groups.find(x=>x.key===key);if(!g)groups.push(g={key,c,items:[]});g.items.push(r)});
-  const relH=groups.map(g=>`<div class="dgrp"><h3 class="dsideh"><nav class="crumbs" aria-label="Where these are">${g.c.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join('<span aria-hidden="true">›</span>')}</nav></h3><div class="rcards">${g.items.map(rcard).join('')}</div></div>`).join('');
+  const relH=rel.length?`<div class="dgrp"><h3 class="dsideh">${rel.every(r=>r.kind==='p')?'Related projects':'From the portfolio'}</h3><div class="rcards">${rel.map(rcard).join('')}</div></div>`:'';
   const lg=(p.logos||[]).length?`${p.logos_title?`<h3 class="lt" style="margin:28px 0 10px">${esc(p.logos_title)}</h3>`:''}<div class="logos" style="margin-top:18px">${p.logos.map(x=>img(x,'')).join('')}</div>`:'';
   const lead=cover?`<figure class="dfig dlead" style="--lp:${esc(p.lead_position||'50% 30%')}"><button type="button" class="dzoom" data-k="0" aria-label="Enlarge photo 1 of ${all2.length}">${pic(sc,cover,p.title)}</button>${capOf(cover)?`<figcaption>${esc(capOf(cover))}</figcaption>`:''}</figure>`:`<figure class="dfig dlead">${pic(sc,'',p.title)}</figure>`;
   /* a small document record: page ID, revision and last update, like a controlled document */
@@ -472,8 +471,8 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  const hero=(t,l,img)=>{const h=document.querySelector('.hero h1'),p=document.querySelector('.hero .lead'),sc=document.querySelector('.hero .scene');if(h)h.textContent=t;if(p)p.textContent=l;if(sc&&img){sc.innerHTML=`<img src="${esc(img)}" alt="">`;sc.classList.add('dim')}};
  const visit=s=>s.site_slug?`<a class="btn main" href="${esc(s.site_slug)}/" target="_blank" rel="noopener">Visit ${esc(s.site_name||'site')}</a>`:(s.site_url?`<a class="btn main" href="${esc(s.site_url)}">Visit the shop</a>`:'<p class="note">Website coming soon.</p>');
  const card=s=>`<a class="p" href="services#${esc(s.anchor)}"><div class="art"><img src="${esc(s.thumb||s.image)}" alt="" loading="lazy"></div><div class="body"><h3>${esc(s.title)}</h3><p>${esc(s.summary||'')}</p></div></a>`;
- const render=()=>{const h=location.hash.slice(1),s=list.find(x=>x.anchor===h);
-  if(s){document.title=s.title+' | Dr Jonathan Wei';hero(s.title,s.summary||'',s.hero||s.image);window.setCrumb&&window.setCrumb([['Portfolio','./#portfolio'],['Services & consulting','services']],s.title);window.__dimgs=(s.images||[]).filter(Boolean);
+ const svcRec=s=>{const hr=document.getElementById('drec');if(!hr)return;const f=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};const pid=s?s.page_id:hr.dataset.pid,rev=s?(s.revision||1):(hr.dataset.rev||1),up=s?s.updated:hr.dataset.upd;hr.innerHTML=[pid?`Page ID ${pid}`:'',`Revision ${rev}`,up?`Last updated ${f(String(up))}`:''].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join('');hr.hidden=false}; const render=()=>{const h=location.hash.slice(1),s=list.find(x=>x.anchor===h);
+  svcRec(s||null);if(s){document.title=s.title+' | Dr Jonathan Wei';hero(s.title,s.summary||'',s.hero||s.image);window.setCrumb&&window.setCrumb([['Portfolio','./#portfolio'],['Services & consulting','services']],s.title);window.__dimgs=(s.images||[]).filter(Boolean);
    const imgs=window.__dimgs,fig=imgs[0]?`<figure class="dfig dlead"><button type="button" class="dzoom" data-k="0" aria-label="Enlarge photo">${'<img src="'+esc(imgs[0])+'" alt="" loading="lazy">'}</button></figure>`:'';
    const more=imgs.slice(1).map((x,k)=>`<button type="button" class="dzoom" data-k="${k+1}" aria-label="Enlarge photo ${k+2}"><img src="${esc(x)}" alt="" loading="lazy"></button>`).join('');
    const others=list.filter(x=>x!==s);
@@ -528,3 +527,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
 
 /* pages without their own trail: Home > page */
 (()=>{const c=document.getElementById('dcrumb');if(!c)return;const h=()=>{if(c.innerHTML.trim())return;const t=(document.querySelector('.hero h1')||{}).textContent||document.title;c.innerHTML=`<a href="./">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">${String(t).replace(/[<&>]/g,'')}</span>`};document.addEventListener('sj:rendered',h);setTimeout(h,0)})();
+
+/* page record for pages without their own data: Page ID, revision, last updated from the page's front matter */
+(()=>{const hr=document.getElementById('drec');if(!hr||!hr.hidden||!hr.dataset.pid)return;const d=hr.dataset.upd;let u='';try{u=d?new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):''}catch(e){u=d}
+ hr.innerHTML=[`Page ID ${hr.dataset.pid}`,`Revision ${hr.dataset.rev||1}`,u?`Last updated ${u}`:''].filter(Boolean).map(x=>`<span>${x.replace(/[<&>]/g,'')}</span>`).join('');hr.hidden=false})();
