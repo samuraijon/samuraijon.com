@@ -166,9 +166,11 @@ const photoManager = () => {
 };
 
 /* ---------- everything else on the page: any text, any photo, add or remove paragraphs and list items ---------- */
-const TEXT = 'h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dt,dd,th,td,.lead,.locpill';
-const skip = el => el.closest('.sjbar,.sjrt,.sjmini,dialog,nav,script,noscript,[data-sjf],#dgal,.sjtoast') || el.closest('[hidden]');
-const leaf = el => !el.querySelector(TEXT) && el.textContent.trim();
+const TEXT = 'h1,h2,h3,h4,h5,h6,p,li,figcaption,blockquote,dt,dd,th,td,label,summary,span,b,strong,em,i,small,a,button,option,div';
+const skip = el => el.closest('.sjbar,.sjrt,.sjmini,.sjpick,.sjdel,.sjadd,.sjph,dialog,nav,script,style,noscript,svg,select,[data-sjf],#dgal,.sjtoast,[aria-hidden="true"]');
+const ownText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+/* an editable unit is the outermost element that carries text of its own; bold or links inside it stay part of it */
+const units = () => $$(TEXT).filter(el => ownText(el) && !skip(el) && !el.parentElement.closest('[data-sjt]') && !(el.parentElement && ownText(el.parentElement) && el.parentElement.closest('main,header.hero,footer')));
 let mini;
 const miniBar = el => {
   if (!mini) { mini = document.createElement('div'); mini.className = 'sjmini'; mini.innerHTML = '<button type="button" data-a="add">+ Add below</button><button type="button" data-a="rm">Remove</button>'; document.body.appendChild(mini); mini.addEventListener('mousedown', e => e.preventDefault()); mini.addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a, t = mini.__el; if (!a || !t) return; a === 'rm' ? removeEl(t) : addBelow(t) }) }
@@ -181,7 +183,8 @@ const freeText = el => {
   el.addEventListener('focus', () => miniBar(el));
   el.addEventListener('blur', () => setTimeout(() => { if (mini && mini.__el === el && !el.matches(':focus')) mini.hidden = true }, 150));
   el.addEventListener('input', () => { let c = changes.find(x => x.el === el && x.type === 'text'); if (!c) changes.push(c = { type: 'text', el, o: el.__o }); c.text = el.textContent.trim(); c.html = cleanHtml(el.innerHTML); mark() });
-  el.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && /^(P|LI)$/.test(el.tagName)) { e.preventDefault(); addBelow(el) } else if (e.key === 'Enter' && !/^(P|LI|BLOCKQUOTE|DD)$/.test(el.tagName)) { e.preventDefault(); el.blur() } });
+  el.addEventListener('keyup', e => { if (e.key === ' ' && el.closest('summary')) e.preventDefault() });
+  el.addEventListener('keydown', e => { if (e.key === ' ' && el.closest('summary')) { e.preventDefault(); document.execCommand('insertText', false, ' '); return } if (e.key === 'Enter' && !e.shiftKey && /^(P|LI)$/.test(el.tagName)) { e.preventDefault(); addBelow(el) } else if (e.key === 'Enter' && !/^(P|LI|BLOCKQUOTE|DD)$/.test(el.tagName)) { e.preventDefault(); el.blur() } });
 };
 const removeEl = el => { if (el.__new) { changes = changes.filter(c => c.el !== el); } else changes.push({ type: 'remove', el, o: el.__o }); el.remove(); mini.hidden = true; mark() };
 const addBelow = el => {
@@ -196,19 +199,56 @@ const addBelow = el => {
 };
 const freeImg = img => {
   if (img.dataset.sjt || img.closest('.sjbar,dialog,#dgal,[data-sjf]')) return; img.dataset.sjt = '1'; img.style.cursor = 'pointer'; img.title = 'Click to replace this photo';
-  img.addEventListener('click', async e => {
-    if (e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation();
+  img.__replace = async () => {
     const [f] = await pickFiles(); if (!f) return; const orig = img.__orig || (img.__orig = (img.getAttribute('src') || '').replace(/^(\.\/|\/)/, ''));
     const p = await prepImage(f, 'photo'); img.src = src(p); img.removeAttribute('srcset');
     changes = changes.filter(c => !(c.type === 'img' && c.orig === orig)); changes.push({ type: 'img', orig, now: p }); mark();
-  }, true);
+  };
 };
 const freeAll = () => {
-  $$(TEXT).filter(el => !skip(el) && leaf(el) && !el.closest('.sjmini')).forEach(freeText);
-  $$('main img, header.hero img, .hello img').filter(i => !skip(i)).forEach(freeImg);
+  units().filter(el => el.closest('main,header.hero,footer')).forEach(freeText);
+  $$('main img, header.hero img, footer img').filter(i => !skip(i)).forEach(freeImg);
+  galleryPhotos();
 };
+/* collection pages: each card gets its own photo list (add, remove, reorder) */
+const galleryPhotos = () => {
+  const p = page(); if (!p || p.kind !== 'c') return; const col = record(); if (!col) return;
+  $$('.gi').forEach(card => {
+    if (card.querySelector('.sjph')) return;
+    const t = card.querySelector('.gt')?.__o?.text || card.querySelector('.gt')?.textContent.trim(); const it = (col.items || []).find(x => x.title === t); if (!it) return;
+    const b = document.createElement('span'); b.className = 'sjpick sjph'; b.setAttribute('role', 'button'); b.tabIndex = 0; b.textContent = 'Edit'; b.style.cssText = 'top:10px;right:10px;bottom:auto;font-size:13px;padding:7px 12px';
+    b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); itemPhotos(it) }, true);
+    if (getComputedStyle(card).position === 'static') card.style.position = 'relative'; card.appendChild(b);
+  });
+};
+const itemPhotos = it => {
+  const cur = itemEdits.get(it.id || it.title) || {}; const list = [...(cur.images || it.images || [])]; const f = { title: cur.title ?? it.title ?? '', caption: cur.caption ?? it.caption ?? '' };
+  const d = document.createElement('dialog'); d.className = 'sjdlg'; d.style.maxWidth = '760px'; document.body.appendChild(d);
+  const draw = () => {
+    d.innerHTML = `<h2>Edit: ${esc(f.title)}</h2><label>Title</label><input data-f="title" value="${esc(f.title)}"><label>Caption</label><textarea data-f="caption" rows="3">${esc(f.caption)}</textarea><label>Photos</label><p>The first photo is the cover. Use the arrows to reorder.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px">${list.map((x, k) => `<div style="position:relative"><img src="${esc(src(x))}" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block"><button type="button" class="sjdel" data-rm="${k}" aria-label="Remove photo ${k + 1}">×</button><div style="display:flex;gap:6px;justify-content:center;margin-top:6px"><button type="button" data-mv="${k},-1" aria-label="Move left"${k ? '' : ' disabled'}>←</button><button type="button" data-mv="${k},1" aria-label="Move right"${k < list.length - 1 ? '' : ' disabled'}>→</button></div></div>`).join('')}</div><div class="row"><button type="button" data-add>Add photos</button><button type="button" class="main" data-done>Done</button></div>`;
+  };
+  d.addEventListener('click', async e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.rm != null) list.splice(+t.dataset.rm, 1);
+    else if (t.dataset.mv) { const [k, dd] = t.dataset.mv.split(',').map(Number); [list[k], list[k + dd]] = [list[k + dd], list[k]] }
+    else if (t.hasAttribute('data-add')) { for (const f of await pickFiles(true)) list.push(await prepImage(f, it.id || it.title)) }
+    else if (t.hasAttribute('data-done')) { save1(); d.close(); return }
+    save1(); draw();
+  });
+  const save1 = () => { $$('[data-f]', d).forEach(x => f[x.dataset.f] = x.value); itemEdits.set(it.id || it.title, { images: [...list], title: f.title, caption: f.caption }); mark() };
+  d.addEventListener('input', () => save1());
+  d.addEventListener('close', () => d.remove()); draw(); d.showModal();
+};
+const itemEdits = new Map();
+let mo; const watch = () => { if (mo) return; let t; mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(freeAll, 120) }); mo.observe(document.body, { childList: true, subtree: true }) };
+/* a click on any photo replaces it, even when a caption or overlay sits on top of it */
+document.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.target.closest('[contenteditable="true"],[contenteditable="plaintext-only"],.sjbar,.sjpick,.sjph,.sjdel,.sjadd,dialog,.sjrt,.sjmini,nav,input,textarea,select,video')) return;
+  const img = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.tagName === 'IMG' && x.__replace);
+  if (img) { e.preventDefault(); e.stopPropagation(); img.__replace() }
+}, true);
 /* typing inside a link must not follow it; Cmd/Ctrl-click still does */
-document.addEventListener('click', e => { const ed = e.target.closest('[contenteditable="true"],[contenteditable="plaintext-only"],img[data-sjt]'); const a = e.target.closest('a[href]'); if (ed && a && !(e.metaKey || e.ctrlKey)) e.preventDefault() }, true);
+document.addEventListener('click', e => { const ed = e.target.closest('[contenteditable="true"],[contenteditable="plaintext-only"],img[data-sjt]'); const a = e.target.closest('a[href],button:not(.sjbar button):not(dialog button)'); if (ed && a && !a.closest('.sjbar,dialog,.sjrt,.sjmini,#dgal') && !(e.metaKey || e.ctrlKey)) { e.preventDefault(); e.stopPropagation() } }, true);
 
 const setup = () => {
   const p = page(), key = p ? p.file + ':' + p.id : location.pathname;
@@ -227,7 +267,7 @@ const setup = () => {
       imgs = [...(edits.images || r.images || [])].filter(Boolean); photoManager();
     }
   } else if (document.body.dataset.page !== 'home' && $('.hero')) heroPicker('hero_image');
-  freeAll(); ui();
+  freeAll(); watch(); ui();
 };
 
 /* ---------- finding where a piece of text lives in the site's files ---------- */
@@ -238,7 +278,7 @@ const cache = {};
 const loadSources = async () => {
   if (cache.__done) return cache;
   const list = await gh(`/repos/${REPO}/contents/_data?ref=${BRANCH}&t=${Date.now()}`);
-  const paths = list.filter(x => /\.ya?ml$/.test(x.name)).map(x => x.path).concat([fileOfPage(), '_layouts/default.html']);
+  const paths = list.filter(x => /\.ya?ml$/.test(x.name)).map(x => x.path).concat([fileOfPage(), '_layouts/default.html', 'cv/cv.md', 'site.js']);
   await Promise.all(paths.map(async p => { try { cache[p] = { text: await readFile(p) } } catch (e) { } }));
   for (const [p, f] of Object.entries(cache)) {
     if (p.endsWith('.yml') || p.endsWith('.yaml')) f.yaml = jsyaml.load(f.text);
@@ -265,6 +305,7 @@ const findText = (o) => {
 };
 const applyChange = c => {
   const o = c.o || c.anchor; const hits = findText(o);
+  if (c.type === 'text' && (hits.length !== 1 || hits[0].count > 1) && windowEdit(o.text, c.text)) return;
   const label = `"${(o.text || '').slice(0, 40)}${(o.text || '').length > 40 ? '…' : ''}"`;
   if (!hits.length) throw new Error(`Couldn't find ${label} in the site's files. Change it in the CMS instead.`);
   if (hits.length > 1 || hits[0].count > 1) throw new Error(`${label} appears in more than one place, so I didn't guess which to change. Change it in the CMS instead.`);
@@ -287,6 +328,17 @@ const applyChange = c => {
     else if (x.html === o.outer) f.body = f.body.replace(o.outer, o.outer + newOuter);
     else if (x.v && x.v.includes(o.outer)) x.set(x.v.replace(o.outer, o.outer + newOuter));
     else throw new Error(`Couldn't add text after ${label} safely. Add it in the CMS instead.`);
+  }
+};
+/* text built from several sources (CV lines, labels): change only the edited stretch, with enough words around it to be unique */
+const windowEdit = (oldT, newT) => {
+  oldT = norm(oldT); newT = norm(newT); let a = 0; while (a < oldT.length && oldT[a] === newT[a]) a++;
+  let b = 0; while (b < oldT.length - a && b < newT.length - a && oldT[oldT.length - 1 - b] === newT[newT.length - 1 - b]) b++;
+  const spots = []; for (const [p, f] of Object.entries(cache)) { if (p === '__done') continue; const docs = f.yaml ? [f.yaml] : f.fm ? [f.fm] : []; docs.forEach(d => walk(d, (v, set) => spots.push({ get: () => v, put: x => { set(x); v = x; f.dirty = true } }))); if (f.body != null) spots.push({ get: () => f.body, put: x => { f.body = x; f.dirty = true } }) }
+  for (let l = Math.min(a, 3), r = Math.min(b, 3); ; ) {
+    const from = oldT.slice(a - l, oldT.length - b + r), to = newT.slice(a - l, newT.length - b + r);
+    if (from.length >= 3) { const found = spots.filter(s => s.get().includes(from)); const n = found.reduce((k, s) => k + s.get().split(from).length - 1, 0); if (n === 1) { const s = found[0]; s.put(s.get().replace(from, to)); return true } if (n === 0) return false }
+    if (l >= a && r >= b) return false; l = Math.min(a, l + 4); r = Math.min(b, r + 4);
   }
 };
 const applyImg = c => {
@@ -316,9 +368,10 @@ const save = async () => {
         Object.assign(rec, edits); f.dirty = true; Object.assign(record() || {}, edits);
       } else { const f = cache[fileOfPage()]; if (f && f.fm) { Object.assign(f.fm, edits); f.dirty = true } }
     }
+    if (itemEdits.size) { const f = cache['_data/collections.yml']; f.yaml.forEach(c => (c.items || []).forEach(x => { const v = itemEdits.get(x.id || x.title); if (v) { x.images = v.images; x.title = v.title; if (v.caption || x.caption != null) x.caption = v.caption; f.dirty = true } })) }
     const errs = [];
     for (const c of changes) { try { c.type === 'img' ? applyImg(c) : applyChange(c) } catch (e) { errs.push(e.message) } }
-    const used = JSON.stringify([edits, changes.map(c => [c.now, c.html])]);
+    const used = JSON.stringify([edits, changes.map(c => [c.now, c.html]), [...itemEdits.values()].map(v => v.images)]);
     const files = [...pending.keys()].filter(k => used.includes(k)).map(k => ({ path: k, b64: pending.get(k).b64 }));
     for (const [path, f] of Object.entries(cache)) {
       if (path === '__done' || !f.dirty) continue;
@@ -326,7 +379,7 @@ const save = async () => {
     }
     if (files.length) await commit(files, `Edit ${(p && record()?.title) || fileOfPage()} (admin mode)`);
     if (errs.length) { toast((files.length ? 'Saved, except: ' : 'Nothing saved: ') + errs.join(' '), 0); changes = changes.filter(c => 0); dirty = false; ui(); return }
-    dirty = false; edits = {}; changes = []; ui();
+    dirty = false; edits = {}; changes = []; itemEdits.clear(); ui();
     toast('Saved. The live site updates in about a minute.', 6000);
   } catch (e) { toast(e.message || String(e), 8000) }
   finally { btn.disabled = false }
