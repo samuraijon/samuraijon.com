@@ -369,7 +369,9 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   // shut any other open section instantly so this one's position doesn't move while it opens
   folds.forEach(x=>{if(x!==f&&x.classList.contains('open')){x.classList.add('instant');x.classList.remove('open');void x.offsetHeight;x.classList.remove('instant')}});
   f.classList.add('open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===id));
-  history.replaceState(null,'','#'+id);sync();go(topOf(f))};
+  history.replaceState(null,'','#'+id);sync();go(topOf(f));fix(f)};
+ /* the menu can grow a line once it shows the section name; nudge so the title is never under it */
+ const fix=f=>{let n=0;const t=()=>{const h=f.querySelector('h2'),nb=(document.querySelector('.top')?.getBoundingClientRect().bottom||0)+16;if(h){const d=h.getBoundingClientRect().top-nb;if(d<0||(d>40&&n>3))window.scrollBy({top:d,behavior:'auto'})}if(++n<6)setTimeout(t,250)};setTimeout(t,500)};
  const close=f=>{f.classList.remove('open');tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);sync();go(topOf(hub))};
  /* phones and tablets: the close button sits in the top menu, next to Contact */
  const nv=document.getElementById('nav'),hc=document.createElement('button');hc.type='button';hc.className='hclose lbx';hc.setAttribute('aria-label','Close section');hc.innerHTML=document.querySelector('.fold .fclose')?.innerHTML||'×';
