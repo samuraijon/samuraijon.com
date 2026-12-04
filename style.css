@@ -1469,3 +1469,8 @@ html body .hero .down:active{border-color:transparent;background:var(--glow) bor
  html body .hub6 a.hwrap .body p{flex:1 1 auto;display:flow-root}
  html body .hub6 a.hwrap .hsp{float:right;width:0;height:calc(100% - 38px)!important}
 }
+/* comp card photos at half size: four across instead of two (three across on phones) */
+html body .cshots{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+html body .cshots .cshot.main{grid-column:auto!important;grid-row:auto!important}
+@media(max-width:600px){html body .cshots{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}}
+html body .cshots .cshot img,html body .cshots .cshot .photo{width:100%;aspect-ratio:3/4!important;height:auto!important;object-fit:cover;object-position:50% 20%}
