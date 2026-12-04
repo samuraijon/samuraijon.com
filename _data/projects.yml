@@ -32,6 +32,13 @@
 
     <p>It even made it into UQ''s Contact magazine: "UQ promotes pedal power".</p>'
 - id: hip-implant
+  links:
+  - label: 'ESB 2022 poster (PDF)'
+    url: 'files/wei-et-al.-esb-2022-poster-reduced-file-size.pdf'
+  - label: 'SMIT 2021 poster (PDF)'
+    url: 'files/wei-et-al.-2022-smit-2021-poster.pdf'
+  - label: 'Research background presentation, 2022 (slides)'
+    url: 'https://docs.google.com/presentation/d/1JAxUBRCl5mng65aA5EVoqtsCcSxyUAmx/view'
   updated: '2026-12-04'
   page_id: 103
   hero: images/banners/research.jpg
@@ -347,6 +354,15 @@
 
     <p>The simulation was key to designing a geometry that could handle forces from 0 to 150 N. I ran it in Siemens Solid Edge.</p>'
 - id: research
+  links:
+  - label: 'PhD thesis (PDF)'
+    url: 'https://drive.google.com/file/d/1d2WMDPHV_afBKIfSCye6FLRbqRXrCGQV/view'
+  - label: 'PhD thesis abstract (PDF)'
+    url: 'files/s4194397-phd-abstract.pdf'
+  - label: 'Research background presentation, 2022 (slides)'
+    url: 'https://docs.google.com/presentation/d/1JAxUBRCl5mng65aA5EVoqtsCcSxyUAmx/view'
+  - label: 'PhD milestone presentation, 2016 (PDF)'
+    url: 'files/jonathan-wei-20160706-reduced.pdf'
   updated: '2026-12-04'
   page_id: 121
   title: Research & quality affairs
@@ -365,6 +381,13 @@
 
     <p>You can find my publications on <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0003-0222-5425" target="_blank" rel="noopener">ORCID</a>.</p>'
 - id: microneedle-research
+  links:
+  - label: 'PhD thesis (PDF)'
+    url: 'https://drive.google.com/file/d/1d2WMDPHV_afBKIfSCye6FLRbqRXrCGQV/view'
+  - label: 'PhD thesis abstract (PDF)'
+    url: 'files/s4194397-phd-abstract.pdf'
+  - label: 'Poster: skin mechanics across species (PDF)'
+    url: 'files/poster-2.2.pdf'
   updated: '2026-12-04'
   page_id: 122
   title: Microneedle drug delivery and biomarker sampling

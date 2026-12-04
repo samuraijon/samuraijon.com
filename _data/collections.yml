@@ -175,8 +175,8 @@
 
       <p class="note">Some images are renders, processed in Photoshop and/or with AI for presentation.</p>'
     links:
-    - label: Draft presentation (PDF)
-      url: https://drive.google.com/file/d/1naFdZAjUlmn33CRE9FWh6x0MabJx7_8h/view
+    - label: 'Design concept, iteration 2 (PDF)'
+      url: 'files/tno-cycling-kit-design-concept-iteration-2-2023.09.17.pdf'
   - id: uqcc-kit
     updated: '2026-12-04'
     page_id: 304
@@ -224,8 +224,8 @@
 
       <p class="note">Some images are renders, processed in Photoshop and/or with AI for presentation.</p>'
     links:
-    - label: Submitted handout and slides (PDF)
-      url: https://drive.google.com/file/d/1Y9UnYPbnSouGChOjUZyqG_XNBQmrrygi/view
+    - label: 'Submitted handout and slides (PDF)'
+      url: 'files/uqcc-kit-design-amplify.pptx.pdf'
   - id: uq-corporate-kit
     updated: '2026-12-04'
     page_id: 305
@@ -287,8 +287,8 @@
 
       <p class="note">Some images are renders, processed in Photoshop and/or with AI for presentation.</p>'
     links:
-    - label: Design proposal (PDF)
-      url: https://drive.google.com/file/d/1SP7oUBmmXjUn7T5gvtOUcfeVbCyrc8Du/view
+    - label: 'Design proposal v1.5 (PDF)'
+      url: 'files/uq-corp-cycling-kit-v1.5-2015.12.22-11.29.pdf'
   - id: bcc-kit
     updated: '2026-12-04'
     page_id: 306
@@ -433,12 +433,14 @@
 
       <p>Most of the time I use the house style and graphic resources of the institution I''m working at, then take a bit of artistic liberty with the design elements. That keeps it cohesive and professional, but still with my own style, so each presentation is distinctive and memorable.</p>'
     links:
-    - label: ESB 2022 poster
-      url: https://drive.google.com/file/d/1QEnSHkIlggRnFlPd2LJ76PMuI1oVtdjv/view
-    - label: Poster 2.2
-      url: https://drive.google.com/file/d/12vk5ocH_ZIA9EAcLrqh2SA7LI8n7y93F/view
-    - label: Poster 2017
-      url: https://drive.google.com/file/d/1URt5oLvY_F1L0ke5PwcGk3GhvafjFPpl/view
+    - label: 'ESB 2022 poster (PDF)'
+      url: 'files/wei-et-al.-esb-2022-poster-reduced-file-size.pdf'
+    - label: 'SMIT 2021 poster (PDF)'
+      url: 'files/wei-et-al.-2022-smit-2021-poster.pdf'
+    - label: 'Skin mechanics poster (PDF)'
+      url: 'files/poster-2.2.pdf'
+    - label: 'Poster, 2017 (PDF)'
+      url: 'files/jonathan-wei-poster-2017.10.31-compressed.pdf'
   logos:
   - images/old/kit-design-01.png
   - images/old/kit-design-02.png
