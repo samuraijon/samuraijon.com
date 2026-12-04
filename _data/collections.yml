@@ -747,6 +747,232 @@
     scene: day,31
   group_sections: true
   default_filter: Outdoors
+- id: film-effects
+  updated: '2026-12-04'
+  page_id: 504
+  hero: images/banners/special-effects.jpg
+  title: Film effects & stunts
+  summary: Good old-fashioned practical movie special effects, with a focus on blood squibs (a device that simulates a realistic burst of blood from a gunshot wound) and arrow hits.
+  unit: effects
+  shape: portrait
+  illustration: x,Effects,bp
+  image: images/old/portfolio-12.jpg
+  link: ''
+  intro: I've got a great passion for creating realistic and dramatic effects, from explosive blood squibs to careful costume preparation. Here I share the process behind these stunts, and how I combine my engineering knowledge with an eye for aesthetics and creativity to bring a bit of cinematic magic to life.
+  layout: feature
+  filters:
+  - Blood squibs
+  - Arrow hits
+  items:
+  - id: six-hits
+    page_id: 119
+    title: Getting shot for the first time
+    caption: What it's like to be "shot" in the movies, why I share it all, and six hits through a set of scrubs.
+    category: Blood squibs
+    image: images/old/special-effects-02.jpg
+    lead_position: 50% 38%
+    images:
+    - images/old/special-effects-02.jpg
+    - images/old/special-effects-01.jpg
+    - images/old/behind-the-lens-29.jpg
+    captions:
+    - Six bullet hits through a set of scrubs. I'm only posing here for the YouTube cover; the squibs had already gone off.
+    - 'Before: a clean set of scrubs, with six bullet hit squibs rigged underneath.'
+    - 'After: the pre-scored holes torn open, with blood still running down from each hit.'
+    related:
+    - blood-squibs
+    - squib-test-parka
+    - jacket-pilot-test
+    - jacket-blowout
+    body: '<p>Have you ever wondered how those dramatic blood squib effects are created in Hollywood, the ones used to simulate getting shot in film and theatre? As a child growing up watching crazy ''90s action films, I was always fascinated by these special effects. They left a lasting impression on me, especially the details, where blood seemed to explode through an actor''s clothes. I was curious about how it all worked and absolutely wanted to do it (on) myself.</p>
+
+      <h3>Why I''m doing this</h3>
+
+      <p>When I started, information on this topic was very limited on the internet. I tried researching everywhere, from books to niche internet forums, on how these effects were created professionally. Because there was so little out there, I wanted to contribute to the public domain and show everyone how this awesome effect is made. I wrote most of the Wikipedia article on bullet hit squibs (you might recognise some of the photos), as well as the one on dead character costumes, and the first YouTube video is currently being planned and shot.</p>
+
+      <p>The full technical write-up, from the device to costume prep and firing, is in <a href="project#blood-squibs">Bullet hit squibs: how they''re made</a>. This page is about what it''s like to be on the receiving end.</p>
+
+      <h3>The first hit</h3>
+
+      <p>My first experience with squibs was quite memorable. I was a bit nervous and I remember asking myself if I was crazy. But when the trigger button was pressed, the next thing I remember was hearing a pop and feeling the squib''s baseplate ricochet slightly against my body. I was a little startled at first. Then I smelled gunpowder, and as I looked down, I saw a hole in my costume with fake blood spilling all over it and the floor. That was fun.</p>
+
+      <h3>Six hits through a set of scrubs</h3>
+
+      <p>Just for fun: a clean set of scrubs rigged with six bullet hit squibs, each with a protective plate and a packet of fake blood, and every bullet hole pre-scored so it tears open on cue but doesn''t show before. All six went off and tore through the pre-scored holes, and the blood kept running for a good few seconds after each one, which is exactly what I was after. We did a few takes to get different camera angles and to perfect the timing between hits.</p>
+
+      <p>The photos show the before and the aftermath. The posing one is for the YouTube cover; the squibs were already fired 😉</p>
+
+      <h3>What I took away</h3>
+
+      <p><b>Why go practical?</b> Even in today''s era of CGI, practical effects have a unique, visceral look that digital methods can''t replicate. The physical interaction of light, fabric, blood and smoke creates a realism that''s hard to beat. The actor also reacts to something real, which I think shows on screen. Digital blood has come a long way and it''s cheaper per take, but it often looks a bit too clean.</p>
+
+      <p><b>Screen time.</b> My main goal is to make each hit last, so it really sells the violence and the impact. Slow motion helps, but most of it comes from the prep: the pre-scoring, the flowing blood, and little extras like down feathers bursting out of a jacket before the blood follows. While this couldn''t be further from what a real gunshot looks like, exaggerating the realism is what sells the effect.</p>
+
+      <p><b>The trade-offs.</b> It all costs a lot of time and money. Every take destroys a costume, the rigging and testing take hours, and you need the right training, permissions and a safe set. That''s why I treat it as methodically as an experiment: test on the spare, change one thing at a time, and write down what worked. I think it''s well worth it, but it''s not something to improvise on the day.</p>
+
+      <h3>What''s next</h3>
+
+      <p>Next up is the <a href="project#jacket-blowout">down jacket</a>, where I''m going for my favourite look, feathers first and then blood, and a series of YouTube videos showing how it''s all done.</p>'
+    revision: 2
+    updated: '2026-12-04'
+  - id: blood-squibs
+    page_id: 310
+    title: 'Bullet hit squibs: how they''re made'
+    caption: 'The full behind-the-scenes: the device, costume prep, safety and firing.'
+    category: Blood squibs
+    image: images/old/consulting-10.jpg
+    lead_position: 50% 40%
+    images:
+    - images/old/consulting-10.jpg
+    - images/old/special-effects-01.jpg
+    - images/old/special-effects-03.jpg
+    captions:
+    - 'A blood squib demonstration: two hits through a jacket, with the smoke still clearing.'
+    - 'Costume prep: a clean set of scrubs, rigged with six bullet hit squibs underneath.'
+    - The cover of my YouTube video on how blood squibs are made.
+    links:
+    - label: 'Wikipedia: Bullet hit squib'
+      url: https://en.wikipedia.org/wiki/Bullet_hit_squib
+    related:
+    - six-hits
+    - squib-test-parka
+    - jacket-pilot-test
+    - jacket-blowout
+    scene: x,Effects,bp
+    body: '<p>This is the full nerd-out: how a bullet hit squib is built and rigged, from the device itself to costume prep and firing. For the story of what it''s like to be on the receiving end, read <a href="project#six-hits">Getting shot for the first time</a>.</p>
+
+      <h3>How it''s done professionally</h3>
+
+      <p>The device is called a <b>bullet hit squib</b>, and it''s hidden beneath the actor''s clothing. It consists of a squib (a small explosive charge), a packet of fake blood and a metal plate to protect the actor. When triggered, the squib bursts open the packet and the fabric, propelling the fake blood through the costume.</p>
+
+      <p>The idea has been around for decades. Films like Bonnie and Clyde and The Wild Bunch made squib hits famous, and the basic recipe of charge, blood and plate hasn''t changed much since. What has changed is everything around it: smaller charges, better blood, electronic firing, and of course digital effects as an alternative. There are also non-pyrotechnic versions that use compressed air instead of an explosive. They''re easier to get permission for, but in my experience nothing quite matches the snap of a real squib.</p>
+
+      <h3>Training and safety</h3>
+
+      <p><b>Training first.</b> Squibs are actual explosives, surprisingly. So before I could create this effect, I first had to get trained and certified to handle these devices safely. Please don''t try this at home: if you want this effect, contact a qualified professional who can do it safely for you. Safety isn''t a step in the process, it''s the frame around all of it: the charge never sits on bare skin, there''s always a plate and padding between it and the body, and nothing gets fired until everyone knows exactly what''s about to happen.</p>
+
+      <h3>The device</h3>
+
+      <p><b>The device.</b> Each hit is a squib taped to a protective baseplate, with a blood packet on top, sized for the look I''m after. The strength of the charge and the amount of blood are the two main dials. Too little and it''s a sad little puff; too much and it looks like a cartoon. I build my squibs so that after the initial burst, a stream of blood keeps flowing out of the ripped and frayed hole, which makes the effect last longer.</p>
+
+      <h3>The costume</h3>
+
+      <p><b>The costume.</b> Costume preparation is often overlooked, but it works hand in hand with the squib. The fabric needs to be heavily pre-scored, so the bullet hole is already significantly weakened, but still intact enough that the cuts aren''t visible on camera before detonation. That''s what makes the hole tear open properly instead of just bulging.</p>
+
+      <p>Costumes for stunts like this are called "dead character costumes", because they''re used for a character''s death scene. They''re deliberately damaged for the shoot, they don''t go back to the costume shop, and you always prepare several identical ones. Typically at least one costume, the "hero", is used for all the scenes before the stunt, while three or more "stunt" replicas are rigged with squibs, so the actor just swaps them between takes. One more is used for testing: to check the fabric rips as intended and to confirm the look of the charge and the amount of blood together.</p>
+
+      <p>Besides what the script needs, I always try to pick costumes that work with the effect. Down jackets are my favourite. They can hide several squib devices, the filling gives padding, they''re comfortable to wear all day, they''re easy to get on and off, and the whole electronics system can be built into the jacket.</p>
+
+      <h3>Firing</h3>
+
+      <p><b>Firing.</b> From my experience with IoT electronics, I developed my own automated, wireless firing system: modular, easy to build and cheap to make. It can even be run from an app, which is a big step up from the usual firing boxes, which are often expensive and not very user-friendly. Being wireless also means fewer cables running down a trouser leg, and the sequence and timing of several hits can be programmed rather than relying on someone''s thumb. As an engineer, you can probably tell there''s no such thing as an over-engineered piece of equipment.</p>
+
+      <h3>Outlook</h3>
+
+      <p>I want to keep developing the wireless firing system, and look at air-powered hits for situations where pyrotechnics aren''t allowed. Each new costume I rig gets its own page here, with what I tried and how it went.</p>
+
+      <h3>Conclusion</h3>
+
+      <p>A good bullet hit is a small piece of engineering: a charge, a packet, a plate and a carefully prepared costume, fired at exactly the right moment. Get those right and you get a few seconds of screen time that no one forgets. That''s what I love about it.</p>'
+    revision: 5
+    updated: '2026-12-04'
+  - id: squib-test-parka
+    page_id: 125
+    title: 'Blood squib test: a simulated injury'
+    caption: Behind the scenes of a practical blood squib test, through a winter parka.
+    category: Blood squibs
+    hero: images/banners/special-effects.jpg
+    video: https://www.youtube.com/shorts/ic58ao3TNfg
+    image: https://i.ytimg.com/vi/ic58ao3TNfg/hqdefault.jpg
+    image_caption: The test, as a YouTube Short.
+    related:
+    - blood-squibs
+    - six-hits
+    - jacket-pilot-test
+    - jacket-blowout
+    body: '<p>A behind-the-scenes test of a practical blood squib effect: a simulated gunshot injury through a winter parka, filmed as a YouTube Short.</p><h3>Why test</h3><p>Every costume behaves differently. A thick, padded jacket like this one holds the fabric back, so a test shows whether the hit tears through cleanly and how much blood makes it out, before it matters on a real shoot.</p><p>How the squibs themselves are built and rigged is on the blood squibs page.</p>'
+    status: Done
+    revision: 2
+    updated: '2026-12-04'
+  - id: jacket-pilot-test
+    page_id: 126
+    title: 'Four squibs through a jacket: a pilot test'
+    caption: An actor's jacket rigged with four blood squibs and blown open, as a pilot test for a practical effects shoot.
+    category: Blood squibs
+    hero: images/banners/special-effects.jpg
+    video: https://www.youtube.com/shorts/ugDbqKxl0ts
+    image: https://i.ytimg.com/vi/ugDbqKxl0ts/hqdefault.jpg
+    image_caption: The pilot test, as a YouTube Short.
+    related:
+    - blood-squibs
+    - six-hits
+    - squib-test-parka
+    - jacket-blowout
+    body: '<p>A pilot test for a practical effects shoot: an actor''s jacket rigged with four blood squibs and blown open, filmed outdoors as a YouTube Short.</p><h3>Why a pilot test</h3><p>Before the real shoot, a test run shows how the jacket opens up, how much blood comes through and how it all looks on camera, so there are no surprises on the day.</p><p>How the squibs themselves are built and rigged is on the blood squibs page.</p>'
+    status: Done
+    revision: 2
+    updated: '2026-12-04'
+  - id: jacket-blowout
+    page_id: 120
+    title: Blowing up a down jacket
+    caption: Rigging a down jacket so feathers burst out of each hit, followed by blood.
+    category: Blood squibs
+    image: images/old/in-front-of-the-lens-10.jpg
+    images:
+    - images/old/in-front-of-the-lens-10.jpg
+    - images/old/in-front-of-the-lens-09.jpg
+    captions:
+    - The down jacket before it was rigged.
+    - The down jacket with the sleeves off, ready for rigging.
+    related:
+    - blood-squibs
+    - six-hits
+    - squib-test-parka
+    - jacket-pilot-test
+    body: '<p>One of my favourite looks: down feathers bursting out of the bullet hole, followed by a stream of fake blood.</p>
+
+      <h3>The plan</h3>
+
+      <ul><li>One hero jacket for the scenes before the hit, three stunt jackets rigged with squibs, and one for testing.</li><li>Pre-score each hole, then test the squib strength and the amount of blood on the spare.</li><li>Build the wireless firing system into the jacket, so it''s just a quick change between takes.</li></ul>
+
+      <p>Behind-the-scenes photos and video to follow.</p>'
+    status: Planned
+    revision: 2
+    updated: '2026-12-04'
+  - id: arrow-hits
+    page_id: 311
+    title: 'Arrow hits: a practical arrow strike for film'
+    caption: How an arrow 'flies' into an actor and sticks, safely, in one take.
+    category: Arrow hits
+    images:
+    - images/old/special-effects-04.jpg
+    video: ''
+    vertical: false
+    scene: x,Effects,bp
+    body: '<p>When I was a kid, another special effect that fascinated and obsessed me was the arrow hit. It looks so cool in the movies. How do you shoot a flying arrow at an actor, have it impale the body, and do it safely?</p>
+
+      <h3>Background: the Masked Magician''s trick</h3>
+
+      <p>I remember watching Val Valentino (the Masked Magician) on TV performing a similar effect. He revealed, in his own way, that a fishing line attached to the actor guides the arrow, and another line attached to it is pulled quickly to make it look like it''s flying through the air. The same principle is still used today, alongside fully digital arrows.</p>
+
+      <h3>Method: my refinements</h3>
+
+      <p>Improving on that, I made a few refinements. When the arrow is pulled and reaches the actor, a base built into the costume catches it and holds it in place, so the whole effect can be done in one continuous take, without cutting away. I can also add a squib, so there''s a burst of blood the moment it hits, which makes it even more dramatic.</p>
+
+      <p>The costume matters here too. The arrow should leave a visible dent where it lands, which adds a lot to the realism. Down jackets and vests work particularly well, because you can clearly see the dent and it adds to the overall impact.</p>
+
+      <h3>Discussion: why not CGI?</h3>
+
+      <p>Now, why would people still do this instead of CGI? Well, I believe setting this up doesn''t take more time than doing it in CGI, and the realism and physics of the real materials are unbeatable: the line, the jolt, the dent and the actor''s reaction all happen for real. It''s also a lot of fun, and unlike squibs, it doesn''t need a pyrotechnics licence. The catch is that the line has to be hidden, by lighting, angle or a quick digital clean-up afterwards.</p>
+
+      <h3>Outlook</h3>
+
+      <p>I''ll be making a series of YouTube videos on this topic too, to share my techniques with others, and I want to combine it with my wireless firing system, so the blood goes off at exactly the moment the arrow lands.</p>'
+    image: images/old/special-effects-04.jpg
+    captions:
+    - 'An arrow hit on a down vest: the arrow stays in, and the vest dents where it lands.'
+    revision: 3
+    updated: '2026-12-04'
 - id: videos
   updated: '2026-12-04'
   page_id: 503
@@ -858,134 +1084,6 @@
     video: https://www.youtube.com/watch?v=SL3fI-hKjj0
     vertical: false
     scene: dawn,61
-- id: film-effects
-  updated: '2026-12-04'
-  page_id: 504
-  hero: images/banners/special-effects.jpg
-  title: Film effects & stunts
-  summary: Good old-fashioned practical movie special effects, with a focus on blood squibs (a device that simulates a realistic burst of blood from a gunshot wound) and arrow hits.
-  unit: effects
-  shape: portrait
-  illustration: x,Effects,bp
-  image: images/old/portfolio-12.jpg
-  link: ''
-  filters: []
-  intro: I've got a great passion for creating realistic and dramatic effects, from explosive blood squibs to careful costume preparation. Here I share the process behind these stunts, and how I combine my engineering knowledge with an eye for aesthetics and creativity to bring a bit of cinematic magic to life.
-  items:
-  - id: blood-squibs
-    page_id: 310
-    title: 'Blood squibs: practical bullet hits for film'
-    caption: How bullet hit squibs work, how I build and rig them, and what I've learnt.
-    category: Effects
-    images:
-    - images/old/special-effects-02.jpg
-    - images/old/special-effects-01.jpg
-    - images/old/behind-the-lens-29.jpg
-    - images/old/special-effects-03.jpg
-    video: ''
-    vertical: false
-    scene: x,Effects,bp
-    body: '<p>Have you ever wondered how those dramatic blood squib effects are created in Hollywood, the ones used to simulate getting shot in film and theatre? As a child growing up watching crazy ''90s action films, I was always fascinated by these special effects. They left a lasting impression on me, especially the details, where blood seemed to explode through an actor''s clothes. I was curious about how it all worked and absolutely wanted to do it (on) myself.</p>
-
-      <p>This page is a bit of a write-up, the way I''d write up an experiment: what''s already known, how I build and rig the effect, what came out of it, and where I want to take it next.</p>
-
-      <h3>Background: how it''s done professionally</h3>
-
-      <p>In the early 2000s, information on this topic was very limited on the internet. I tried researching everywhere, from books to niche internet forums, on how these effects were created professionally. What I found was basically a device called a <b>bullet hit squib</b>, which is hidden beneath the actor''s clothing. It consists of a squib (a small explosive charge), a packet of fake blood and a metal plate to protect the actor. When triggered, the squib bursts open the packet and the fabric, propelling the fake blood through the costume.</p>
-
-      <p>The idea has been around for decades. Films like Bonnie and Clyde and The Wild Bunch made squib hits famous, and the basic recipe of charge, blood and plate hasn''t changed much since. What has changed is everything around it: smaller charges, better blood, electronic firing, and of course digital effects as an alternative. There are also non-pyrotechnic versions that use compressed air instead of an explosive. They''re easier to get permission for, but in my experience nothing quite matches the snap of a real squib.</p>
-
-      <h3>Materials and methods</h3>
-
-      <p><b>Training first.</b> Squibs are actual explosives, surprisingly. So before I could create this effect, I first had to get trained and certified to handle these devices safely. Please don''t try this at home: if you want this effect, contact a qualified professional who can do it safely for you. Safety isn''t a step in the process, it''s the frame around all of it: the charge never sits on bare skin, there''s always a plate and padding between it and the body, and nothing gets fired until everyone knows exactly what''s about to happen.</p>
-
-      <p><b>The device.</b> Each hit is a squib taped to a protective baseplate, with a blood packet on top, sized for the look I''m after. The strength of the charge and the amount of blood are the two main dials. Too little and it''s a sad little puff; too much and it looks like a cartoon. I build my squibs so that after the initial burst, a stream of blood keeps flowing out of the ripped and frayed hole, which makes the effect last longer.</p>
-
-      <p><b>The costume.</b> Costume preparation is often overlooked, but it works hand in hand with the squib. The fabric needs to be heavily pre-scored, so the bullet hole is already significantly weakened, but still intact enough that the cuts aren''t visible on camera before detonation. That''s what makes the hole tear open properly instead of just bulging.</p>
-
-      <p>Costumes for stunts like this are called "dead character costumes", because they''re used for a character''s death scene. They''re deliberately damaged for the shoot, they don''t go back to the costume shop, and you always prepare several identical ones. Typically at least one costume, the "hero", is used for all the scenes before the stunt, while three or more "stunt" replicas are rigged with squibs, so the actor just swaps them between takes. One more is used for testing: to check the fabric rips as intended and to confirm the look of the charge and the amount of blood together.</p>
-
-      <p>Besides what the script needs, I always try to pick costumes that work with the effect. Down jackets are my favourite. They can hide several squib devices, the filling gives padding, they''re comfortable to wear all day, they''re easy to get on and off, and the whole electronics system can be built into the jacket.</p>
-
-      <p><b>Firing.</b> From my experience with IoT electronics, I developed my own automated, wireless firing system: modular, easy to build and cheap to make. It can even be run from an app, which is a big step up from the usual firing boxes, which are often expensive and not very user-friendly. Being wireless also means fewer cables running down a trouser leg, and the sequence and timing of several hits can be programmed rather than relying on someone''s thumb. As an engineer, you can probably tell there''s no such thing as an over-engineered piece of equipment.</p>
-
-      <h3>Results</h3>
-
-      <p>My first experience with squibs was quite memorable. I was a bit nervous and I remember asking myself if I was crazy. But when the trigger button was pressed, the next thing I remember was hearing a pop and feeling the squib''s baseplate ricochet slightly against my body. I was a little startled at first. Then I smelled gunpowder, and as I looked down, I saw a hole in my costume with fake blood spilling all over it and the floor. That was fun.</p>
-
-      <p>The photos here are from a shoot with a clean set of scrubs rigged with six bullet hits. All six went off and tore through the pre-scored holes, and the blood kept running for a good few seconds after each one, which is exactly what I was after. We did a few takes to get different camera angles and to perfect the timing between hits.</p>
-
-      <h3>Discussion</h3>
-
-      <p><b>Why go practical?</b> Even in today''s era of CGI, practical effects have a unique, visceral look that digital methods can''t replicate. The physical interaction of light, fabric, blood and smoke creates a realism that''s hard to beat. The actor also reacts to something real, which I think shows on screen. Digital blood has come a long way and it''s cheaper per take, but it often looks a bit too clean.</p>
-
-      <p><b>Screen time.</b> My main goal is to make each hit last, so it really sells the violence and the impact. Slow motion helps, but most of it comes from the prep: the pre-scoring, the flowing blood, and little extras like down feathers bursting out of a jacket before the blood follows. While this couldn''t be further from what a real gunshot looks like, exaggerating the realism is what sells the effect.</p>
-
-      <p><b>The trade-offs.</b> It all costs a lot of time and money. Every take destroys a costume, the rigging and testing take hours, and you need the right training, permissions and a safe set. That''s why I treat it as methodically as an experiment: test on the spare, change one thing at a time, and write down what worked. I think it''s well worth it, but it''s not something to improvise on the day.</p>
-
-      <h3>Outlook</h3>
-
-      <p>Next up is the down jacket project, where I''m going for my favourite look, feathers first and then blood, and a series of YouTube videos showing how it''s all done. I also want to keep developing the wireless firing system, and look at air-powered hits for situations where pyrotechnics aren''t allowed.</p>
-
-      <h3>Giving back</h3>
-
-      <p>Because there was so little information online when I started, I wanted to contribute to the public domain and show everyone how this awesome effect is made. I wrote most of the Wikipedia article on bullet hit squibs (you might recognise some of the photos), as well as the one on dead character costumes, and the first YouTube video is currently being planned and shot.</p>
-
-      <h3>Conclusion</h3>
-
-      <p>A good bullet hit is a small piece of engineering: a charge, a packet, a plate and a carefully prepared costume, fired at exactly the right moment. Get those right and you get a few seconds of screen time that no one forgets. That''s what I love about it.</p>'
-    related:
-    - six-hits
-    - jacket-blowout
-    - squib-test-parka
-    - jacket-pilot-test
-    image: images/old/special-effects-02.jpg
-    lead_position: 50% 38%
-    captions:
-    - Six bullet hits through a set of scrubs. I'm only posing here for the YouTube cover; the squibs had already gone off.
-    - 'Before: a clean set of scrubs, rigged with six bullet hit squibs underneath.'
-    - 'After: the pre-scored holes torn open, with blood still running down from each hit.'
-    - The cover of my YouTube video on how blood squibs are made.
-    links:
-    - label: 'Wikipedia: Bullet hit squib'
-      url: https://en.wikipedia.org/wiki/Bullet_hit_squib
-    revision: 4
-    updated: '2026-12-04'
-  - id: arrow-hits
-    page_id: 311
-    title: 'Arrow hits: a practical arrow strike for film'
-    caption: How an arrow 'flies' into an actor and sticks, safely, in one take.
-    category: Effects
-    images:
-    - images/old/special-effects-04.jpg
-    video: ''
-    vertical: false
-    scene: x,Effects,bp
-    body: '<p>When I was a kid, another special effect that fascinated and obsessed me was the arrow hit. It looks so cool in the movies. How do you shoot a flying arrow at an actor, have it impale the body, and do it safely?</p>
-
-      <h3>Background: the Masked Magician''s trick</h3>
-
-      <p>I remember watching Val Valentino (the Masked Magician) on TV performing a similar effect. He revealed, in his own way, that a fishing line attached to the actor guides the arrow, and another line attached to it is pulled quickly to make it look like it''s flying through the air. The same principle is still used today, alongside fully digital arrows.</p>
-
-      <h3>Method: my refinements</h3>
-
-      <p>Improving on that, I made a few refinements. When the arrow is pulled and reaches the actor, a base built into the costume catches it and holds it in place, so the whole effect can be done in one continuous take, without cutting away. I can also add a squib, so there''s a burst of blood the moment it hits, which makes it even more dramatic.</p>
-
-      <p>The costume matters here too. The arrow should leave a visible dent where it lands, which adds a lot to the realism. Down jackets and vests work particularly well, because you can clearly see the dent and it adds to the overall impact.</p>
-
-      <h3>Discussion: why not CGI?</h3>
-
-      <p>Now, why would people still do this instead of CGI? Well, I believe setting this up doesn''t take more time than doing it in CGI, and the realism and physics of the real materials are unbeatable: the line, the jolt, the dent and the actor''s reaction all happen for real. It''s also a lot of fun, and unlike squibs, it doesn''t need a pyrotechnics licence. The catch is that the line has to be hidden, by lighting, angle or a quick digital clean-up afterwards.</p>
-
-      <h3>Outlook</h3>
-
-      <p>I''ll be making a series of YouTube videos on this topic too, to share my techniques with others, and I want to combine it with my wireless firing system, so the blood goes off at exactly the moment the arrow lands.</p>'
-    image: images/old/special-effects-04.jpg
-    captions:
-    - 'An arrow hit on a down vest: the arrow stays in, and the vest dents where it lands.'
-    revision: 3
-    updated: '2026-12-04'
-  layout: wide
 - id: social-media
   updated: '2026-12-02'
   page_id: 505
