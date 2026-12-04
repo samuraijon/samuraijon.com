@@ -125,7 +125,7 @@ if(ifeat){
  more(document.getElementById('imore'),rest,p=>p.body?`project#${esc(p.id)}`:'',()=>'',p=>pic(p.illustration,p.image,''));
 }
 const cb=document.getElementById('cbento');
-if(cb){const cm=cols.filter(c=>c.section!=='projects'),cf=cm.slice(0,3),cr=cm.slice(3);cb.innerHTML=cf.map((c,i)=>{const n=c.unit?(c.items||[]).length:0;return `<a class="tile${i===0?' big':''}" href="${esc(c.link||'collection#'+c.id)}"><div class="scene">${pic(c.illustration,c.image,c.title)}</div><div class="cap">${n?`<span class="count">${n} ${esc(c.unit)}</span>`:''}<h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`}).join('');more(document.getElementById('cmore'),cr,c=>c.link||'collection#'+c.id,()=>'',c=>pic(c.illustration,c.image,''));}
+if(cb){const cm=cols.filter(c=>c.section!=='projects'),o=['graphic-design','comp-card'],cs=[...o.map(i=>cm.find(c=>c.id===i)).filter(Boolean),...cm.filter(c=>!o.includes(c.id))],cf=cs,cr=[];cb.classList.add('b5');cb.innerHTML=cf.map((c,i)=>{const n=c.unit?(c.items||[]).length:0;return `<a class="tile" href="${esc(c.link||'collection#'+c.id)}"><div class="scene">${pic(c.illustration,c.image,c.title)}</div><div class="cap">${n?`<span class="count">${n} ${esc(c.unit)}</span>`:''}<h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`}).join('');more(document.getElementById('cmore'),cr,c=>c.link||'collection#'+c.id,()=>'',c=>pic(c.illustration,c.image,''));}
 
 /* collection gallery with a viewer that opens over the page */
 const gal=document.getElementById('gal');
