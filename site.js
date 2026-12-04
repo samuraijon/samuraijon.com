@@ -321,7 +321,7 @@ if(comp&&D.model){
   <h2>${esc(m.name)}</h2><p class="cbase">${esc(m.based_in)}</p><p>${esc(m.headline)}</p>
   <table class="cstats"><tbody>${(m.stats||[]).map(s=>`<tr><th scope="row">${esc(s.label)}</th><td>${s.value?esc(s.value):'<span class="todo">to add</span>'}</td></tr>`).join('')}</tbody></table>
   <h3>Specialities</h3><div class="chips">${(m.specialities||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>
-  <h3>Available for</h3><ul class="ticks">${(m.available_for||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h3>Available for</h3><ul class="ticks">${(m.available_for||[]).map(x=>`<li>${esc(x).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2">$1</a>')}</li>`).join('')}</ul>
   <h3>Skills</h3><ul class="ticks">${(m.skills||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <div class="btns"><a class="btn main" href="contact">Book me</a>${m.comp_card_pdf?`<a class="btn alt" href="${esc(m.comp_card_pdf.replace(/^\//,''))}">Download comp card (PDF)</a>`:''}</div>
  </div>`;
