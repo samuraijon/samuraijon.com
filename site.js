@@ -316,7 +316,7 @@ if(comp&&D.model){
  const m=D.model,esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const ph=(p,cls)=>`<figure class="cshot ${cls}">${p.image?`<img src="${esc(p.image.replace(/^\//,''))}" alt="${esc(p.label)}">`:`<div class="photo" data-scene="${esc(p.scene)}"></div>`}<figcaption>${esc(p.label)}</figcaption></figure>`;
  const photos=m.photos||[];
- comp.innerHTML=`<div class="cshots">${photos.map((p,i)=>ph(p,i?'':'main')).join('')}</div>
+ comp.innerHTML=`<div class="cshots">${photos.map(p=>ph(p,p.big?'big':'')).join('')}</div>
  <div class="cinfo">
   <h2>${esc(m.name)}</h2><p class="cbase">${esc(m.based_in)}</p><p>${esc(m.headline)}</p>
   <table class="cstats"><tbody>${(m.stats||[]).map(s=>`<tr><th scope="row">${esc(s.label)}</th><td>${s.value?esc(s.value):'<span class="todo">to add</span>'}</td></tr>`).join('')}</tbody></table>
