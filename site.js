@@ -201,13 +201,24 @@ if(dEl){
   const meta=isS?'':isI?((p.stats||[]).length?`<div class="stats">${p.stats.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''):isK?(p.category?`<div class="stats"><span>${esc(p.category)}</span></div>`:''):`<div class="meta" style="justify-content:flex-start;gap:12px;margin-bottom:16px"><span class="k">${esc(p.category)}</span><span class="tag${statusCls(p.status)}">${esc(p.status)}</span></div>`;
   const text=body?`<div class="prose" style="margin-top:14px">${body}</div>`:isI||isK?`<p style="margin-top:14px">${esc(p.summary)}</p>`:`<p style="margin-top:14px">${esc(p.summary)} The full write-up, photos and video go here.</p>`;
   const links=(p.links||[]).length?`<ul class="ticks">${p.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>`:'';
-  const gal=imgs.length>1?`<div class="dgal">${imgs.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Open photo ${k+1} of ${imgs.length}">${img(x)}</button>`).join('')}</div>`:'';window.__dimgs=imgs;
+  /* article layout: lead photo, the story with photos between its sections, related pages beside it; everything opens in the photo viewer */
+  const all2=[cover,...imgs.filter(x=>x!==cover)].filter(Boolean);window.__dimgs=all2;let used=cover?1:0;
+  const fig=k=>`<figure class="dfig"><button type="button" class="dzoom" data-k="${k}" aria-label="Enlarge photo ${k+1} of ${all2.length}">${img(all2[k])}</button></figure>`;
+  let story=text;if(!isS&&body){const parts=body.split(/(?=<h3)/);story='<div class="prose" style="margin-top:0">'+parts.map((s,i)=>s+(i%2===1&&used<all2.length&&i<parts.length-1?fig(used++):'')).join('')+'</div>'}
+  const rest=all2.slice(used);
+  const gal=rest.length?`<div class="dgal">${rest.map((x,k)=>`<button type="button" class="dzoom" data-k="${k+used}" aria-label="Enlarge photo ${k+used+1} of ${all2.length}">${img(x)}</button>`).join('')}</div>`:'';
+  const rel=(p.related||[]).map(id=>all.find(x=>x.id===id)).filter(Boolean);
+  const rcard=r=>`<a class="p rcard" href="project#${esc(r.id)}"><div class="art">${pic(r.kind==='k'?'x,Creative,bp':bpOf(r),r.image||(r.images||[])[0],r.title)}</div><div class="body"><h3>${esc(r.title)}</h3><p>${esc(r.summary||r.caption||'')}</p></div></a>`;
+  const relH=rel.length?`<h3 class="dsideh">${rel.every(r=>r.kind==='p')?'Projects':'Read more'}</h3><div class="rcards">${rel.map(rcard).join('')}</div>`:'';
   const lg=(p.logos||[]).length?`${p.logos_title?`<h3 class="lt" style="margin:28px 0 10px">${esc(p.logos_title)}</h3>`:''}<div class="logos" style="margin-top:18px">${p.logos.map(x=>img(x,'')).join('')}</div>`:'';
-  dEl.innerHTML=`<div>${meta}<h2>${isI?'The story':isK?(p.col&&p.col.id==='graphic-design'?'The design':'Overview'):isS?'What I offer':'Overview'}</h2>${text}${lg}${links}${extra}</div><div class="photo">${pic(sc,cover,p.title)}</div>`;
+  const lead=cover?`<figure class="dfig dlead">${`<button type="button" class="dzoom" data-k="0" aria-label="Enlarge photo 1 of ${all2.length}">${pic(sc,cover,p.title)}</button>`}</figure>`:`<figure class="dfig dlead">${pic(sc,'',p.title)}</figure>`;
+  const side=(relH?`<div class="dside-rel">${relH}</div>`:'')+(links?`<div><h3 class="dsideh">Links</h3>${links}</div>`:'');
+  dEl.className='wrap dart'+(side?'':' solo');
+  dEl.innerHTML=`<div class="dmain">${meta}${lead}${relH?`<div class="drel-m">${relH}</div>`:''}${story}${lg}${extra}</div>${side?`<aside class="dside">${side}</aside>`:''}`;
   {const ev=u=>{let m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)return 'https://drive.google.com/file/d/'+m[1]+'/preview';m=u.match(/docs\.google\.com\/presentation\/d\/([^/]+)/);if(m)return 'https://docs.google.com/presentation/d/'+m[1]+'/embed';return ''};
    const es=(p.links||[]).map(l=>[l,ev(l.url||'')]).filter(x=>x[1]);document.querySelectorAll('.dembed').forEach(x=>x.remove());
    if(es.length){const w=document.createElement('div');w.className='dembed';w.innerHTML=es.map(([l,u])=>`<h3>${esc(l.label)}</h3><div class="embox"><iframe src="${esc(u)}" loading="lazy" allowfullscreen title="${esc(l.label)}"></iframe></div>`).join('');dEl.after(w)}}
-  const g=document.getElementById('dgal');if(g)g.innerHTML=gal?`<h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">Photos</h2>${gal}`:'';if(g)g.hidden=!gal;
+  const g=document.getElementById('dgal');if(g)g.innerHTML=gal?`<h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">More photos</h2>${gal}`:'';if(g)g.hidden=!gal;{const gb=document.getElementById('dgalband');if(gb)gb.hidden=!gal}
   scrollTo(0,0);document.dispatchEvent(new Event('sj:rendered'));
  };
  addEventListener('hashchange',show);show();
@@ -222,7 +233,10 @@ tgr(tg,D.tools);tgr(document.getElementById('interestgrid'),D.interests_icons);
  d.querySelector('.lbx').onclick=()=>d.close();d.querySelector('.prev').onclick=()=>{k=(k-1+L.length)%L.length;show()};d.querySelector('.next').onclick=()=>{k=(k+1)%L.length;show()};
  d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')d.querySelector('.prev').click();if(e.key==='ArrowRight')d.querySelector('.next').click()});
  let tx=null;d.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)d.querySelector(dx<0?'.next':'.prev').click();tx=null});
- document.addEventListener('click',e=>{const b=e.target.closest('.dgal button');if(b){open(window.__dimgs||[],+b.dataset.k);return}const z=e.target.closest('.zoom img,.dstrip img,.prose img');if(z){const g=[...z.parentElement.querySelectorAll('img')].map(i=>i.getAttribute('src'));open(g,g.indexOf(z.getAttribute('src')))}});
+ document.addEventListener('click',e=>{const zb=e.target.closest('.dzoom');if(zb){open(window.__dimgs||[],+zb.dataset.k);return}
+ /* any other photo on a page (not in a link, button or card) opens in the viewer with the other photos around it */
+ const pi=e.target.closest('main .photo img, main figure img, .hello img, .trip img');if(pi&&!pi.closest('a,button,.p,.gi,.hero,.pxband')){const g=[...document.querySelectorAll('main .photo img, main figure img, .hello img, .trip img')].filter(i=>!i.closest('a,button,.p,.gi,.hero,.pxband')).map(i=>i.getAttribute('src'));open(g,Math.max(0,g.indexOf(pi.getAttribute('src'))));return}
+ const b=e.target.closest('.dgal button');if(b){open(window.__dimgs||[],+b.dataset.k);return}const z=e.target.closest('.zoom img,.dstrip img,.prose img');if(z){const g=[...z.parentElement.querySelectorAll('img')].map(i=>i.getAttribute('src'));open(g,g.indexOf(z.getAttribute('src')))}});
 })();
 const cvx=document.getElementById('cvbox');
 if(cvx){cvx.innerHTML=CFG.cv_embed?`<iframe src="${esc(CFG.cv_embed)}" title="Jonathan Wei CV" loading="lazy"></iframe>`:'<div class="cvph"><b>My CV</b><span>Add the Google Docs or Drive link of your CV in the site editor (Settings → CV embed link) and it appears here, scrollable.</span></div>'}

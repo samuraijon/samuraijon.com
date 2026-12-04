@@ -1267,3 +1267,36 @@ html{scrollbar-gutter:stable}
 /* phones: only the Portfolio pill in the top menu; About and Contact stay in the footer */
 @media(max-width:600px){html body #nav li:not(.dd):has(> a.nl[href^="about"]),html body #nav li:not(.dd):has(> a.nl[href^="contact"]){display:none!important}}
 @media(max-width:600px){html body .fold.open.closing{animation:foldOut .45s cubic-bezier(.2,.8,.2,1) forwards}}
+
+/* project, interest and kit pages: an article layout (lead photo, story with photos in between, related pages beside it) */
+.dart{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+.dart.solo{grid-template-columns:minmax(0,760px);justify-content:center}
+.dmain{min-width:0;max-width:760px}
+.dfig{margin:28px 0}.dfig.dlead{margin:0 0 28px}
+.dfig .dzoom,.dgal .dzoom{all:unset;display:block;width:100%;cursor:zoom-in;border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px var(--frame)}
+.dfig .dzoom:hover,.dfig .dzoom:focus-visible,.dgal .dzoom:hover{box-shadow:0 0 0 2px transparent;background:var(--glow);padding:2px;margin:-2px;width:calc(100% + 4px)}
+.dfig img,.dfig svg{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+.dmain .prose{font-size:18px;line-height:1.7;max-width:68ch}.dmain .prose h3{margin:34px 0 8px;font-size:24px}
+.dside{position:sticky;top:110px;display:grid;gap:14px}
+.dsideh{font-size:18px;margin:0}
+.rcards{display:grid;gap:14px}
+.rcard .art{aspect-ratio:16/10}.rcard .body h3{font-size:18px}.rcard .body p{font-size:14px}
+.drel-m{display:none;margin:0 0 28px}
+main .photo img,main figure img,.hello img,.trip img{cursor:zoom-in}
+@media(max-width:860px){.dart{grid-template-columns:minmax(0,1fr)}.dside{position:static}.dside-rel{display:none}.drel-m{display:block}.drel-m .rcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.drel-m .rcards{grid-template-columns:minmax(0,1fr)}}
+/* photos in a story keep their own shape (portraits stay portrait), framed and centred, never taller than the screen */
+.dfig{text-align:center}
+.dfig .dzoom{display:inline-block;width:auto;max-width:100%;vertical-align:top}
+.dfig .dzoom:hover,.dfig .dzoom:focus-visible{width:auto}
+.dfig img{width:auto;max-width:100%;height:auto;max-height:min(72vh,640px);aspect-ratio:auto;object-fit:contain}
+.dfig.dlead svg{width:100%;aspect-ratio:16/10}
+/* phones and tablets: related cards under the lead photo are compact rows, thumbnail left, so the story starts sooner */
+@media(max-width:860px){
+ html body .drel-m .rcards{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+ html body .drel-m .rcard{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:stretch}
+ html body .drel-m .rcard .art{aspect-ratio:auto;height:100%;min-height:76px}
+ html body .drel-m .rcard .art img,html body .drel-m .rcard .art svg{width:100%;height:100%;object-fit:cover}
+ html body .drel-m .rcard .body{padding:10px 12px}
+ html body .drel-m .rcard .body h3{font-size:16px;margin:0 0 2px}html body .drel-m .rcard .body p{font-size:13px;margin:0}
+}

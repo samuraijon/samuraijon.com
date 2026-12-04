@@ -216,3 +216,42 @@
   - images/old/3d-modelling-25.jpg
   - images/old/3d-modelling-26.jpg
   body: <p>An FEA simulation of a reverse unibody Stewart platform for an instrumented hip implant. Strain gauges on the beams measure micro-deformations when force is applied to the artificial hip joint, giving three principal forces and moments with temperature compensation. The simulation shaped the geometry to withstand 0 to 150 N. Made in Siemens Solid Edge.</p>
+- id: six-hits
+  title: Shot six times
+  featured: false
+  category: Hardware
+  status: Done
+  summary: A set of scrubs rigged with six bullet hit squibs, behind the scenes.
+  image: images/old/special-effects-01.jpg
+  images:
+  - images/old/special-effects-01.jpg
+  - images/old/behind-the-lens-29.jpg
+  - images/old/special-effects-02.jpg
+  related:
+  - blood-squibs
+  body: '<p>Just for fun: a clean set of scrubs rigged with six bullet hit squibs.</p>
+
+    <h3>Behind the scenes</h3>
+
+    <ul><li>Six squib devices under the scrubs, each with a protective plate and a packet of fake blood.</li><li>Every bullet hole pre-scored, so it tears open on cue but doesn''t show before.</li><li>A few takes from different camera angles to get the timing right.</li></ul>
+
+    <p>The photos show the before and the aftermath. The posing one is for the YouTube cover; the squibs were already fired 😉</p>'
+- id: jacket-blowout
+  title: Blowing up a down jacket
+  featured: false
+  category: Hardware
+  status: Planned
+  summary: Rigging a down jacket so feathers burst out of each hit, followed by blood.
+  image: images/old/in-front-of-the-lens-10.jpg
+  images:
+  - images/old/in-front-of-the-lens-10.jpg
+  - images/old/in-front-of-the-lens-09.jpg
+  related:
+  - blood-squibs
+  body: '<p>One of my favourite looks: down feathers bursting out of the bullet hole, followed by a stream of fake blood.</p>
+
+    <h3>The plan</h3>
+
+    <ul><li>One hero jacket for the scenes before the hit, three stunt jackets rigged with squibs, and one for testing.</li><li>Pre-score each hole, then test the squib strength and the amount of blood on the spare.</li><li>Build the wireless firing system into the jacket, so it''s just a quick change between takes.</li></ul>
+
+    <p>Behind-the-scenes photos and video to follow.</p>'
