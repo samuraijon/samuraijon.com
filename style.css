@@ -1264,3 +1264,5 @@ html body .fold>.fin>section{scroll-margin-top:calc(var(--navh,80px) - 80px)!imp
 html{scrollbar-gutter:stable}
 /* very narrow phones: a long section name in the menu pill is cut with … instead of pushing the pill off screen */
 .slot .reel{width:100%}.reel>span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* phones: only the Portfolio pill in the top menu; About and Contact stay in the footer */
+@media(max-width:600px){html body #nav li:not(.dd):has(> a.nl[href^="about"]),html body #nav li:not(.dd):has(> a.nl[href^="contact"]){display:none!important}}
