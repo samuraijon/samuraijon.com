@@ -388,7 +388,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
   const m=h.match(/^(?:\.\/|index(?:\.html)?)?#(projects|creative|interests|services|startup)$/);
   if(m){e.preventDefault();open(m[1])}else if(/^(?:\.\/|index(?:\.html)?)?#portfolio$/.test(h)){e.preventDefault();go(topOf(hub))}});
- if(location.hash==='#portfolio'){const to=()=>window.scrollTo(0,topOf(hub));requestAnimationFrame(to);addEventListener('load',to,{once:true});setTimeout(to,400)}
+ if(location.hash==='#portfolio'){const to=()=>{document.querySelector('.top')?.classList.add('scrolled');window.scrollTo({top:topOf(hub),behavior:'instant'});window.__navspy&&window.__navspy();const d=topOf(hub)-scrollY;if(Math.abs(d)>2)window.scrollTo({top:topOf(hub),behavior:'instant'})};document.documentElement.style.setProperty('--navh',(document.querySelector('.top')?.offsetHeight||82)+'px');to();addEventListener('load',to,{once:true})}
  const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h)){const f=folds.find(x=>x.dataset.fold===h);f.classList.add('instant','open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===h));sync();requestAnimationFrame(()=>{f.classList.remove('instant');window.scrollTo(0,topOf(f))});window.addEventListener('load',()=>window.scrollTo(0,topOf(f)),{once:true});setTimeout(()=>window.scrollTo(0,topOf(f)),600)}
 })();
 
