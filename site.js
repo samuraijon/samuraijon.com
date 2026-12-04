@@ -370,7 +370,10 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   folds.forEach(x=>{if(x!==f&&x.classList.contains('open')){x.classList.add('instant');x.classList.remove('open');void x.offsetHeight;x.classList.remove('instant')}});
   f.classList.add('open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===id));
   history.replaceState(null,'','#'+id);sync();window.__navspy&&window.__navspy();requestAnimationFrame(()=>go(topOf(f)))};
- const close=f=>{f.classList.remove('open');tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);sync();go(topOf(hub))};
+ const close=f=>{const y0=f.getBoundingClientRect().top;tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);
+  /* reverse of opening: bring the Portfolio panel back without moving what you see, then fold the section shut while gliding up to it */
+  document.body.classList.remove('fold-open');const dy=f.getBoundingClientRect().top-y0;if(dy)window.scrollTo({top:scrollY+dy,behavior:'instant'});
+  window.__navspy&&window.__navspy();requestAnimationFrame(()=>{f.classList.remove('open');sync();go(topOf(hub))})};
  /* phones and tablets: the close button sits in the top menu, next to Contact */
  const nv=document.getElementById('nav'),hc=document.createElement('button');hc.type='button';hc.className='hclose lbx';hc.setAttribute('aria-label','Close section');hc.innerHTML=document.querySelector('.fold .fclose')?.innerHTML||'×';
  if(nv){const ul=nv.querySelector('ul'),li=document.createElement('li');li.className='hcli';li.appendChild(hc);(ul||nv).appendChild(li)}
