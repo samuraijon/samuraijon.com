@@ -3,25 +3,27 @@ based_in: Delft, the Netherlands (also available in Australia)
 headline: Sports and cycling model. Real rider, real kit, real riding.
 stats:
 - label: Height
-  value: ''
+  value: 177 cm
 - label: Chest
-  value: ''
+  value: 90 cm
 - label: Waist
   value: ''
 - label: Inseam
-  value: ''
-- label: Jacket / jersey size
-  value: ''
+  value: 83 cm
+- label: Jacket size
+  value: XS
+- label: Jersey size
+  value: XXS
+- label: Bib shorts size
+  value: XS
 - label: Shoe size (EU)
-  value: ''
-- label: Hair colour
-  value: ''
-- label: Hair length
-  value: ''
+  value: '43'
+- label: Hair
+  value: Black with a dark brown tinge, long
 - label: Eyes
-  value: ''
-- label: Look / heritage
-  value: ''
+  value: Brown
+- label: Heritage
+  value: East Asian
 specialities:
 - 'Brand ambassador: Canyon and Specialized'
 - Cycling apparel
@@ -36,15 +38,23 @@ available_for:
 - Campaign and lookbook
 - Video, presenting and short-form content
 - Product launches and events
+- Presenting
+- 'Acting: ads and film'
+- Stunt work and practical effects (see Film effects & stunts)
 skills:
 - 'Races A grade: holds a line, rides close to camera vehicles safely'
 - Comfortable on camera and presenting
 - English, Mandarin, Dutch and French
 - Certified EU A1/A3 drone pilot
 photos:
+- label: Headshot
+  image: images/model-headshot.jpg
+  scene: ''
+  big: true
 - label: Cycling kit
   image: images/old/in-front-of-the-lens-01.jpg
   scene: ''
+  big: true
 - label: Back view
   image: images/old/in-front-of-the-lens-02.jpg
   scene: ''
