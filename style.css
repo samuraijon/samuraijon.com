@@ -1253,3 +1253,9 @@ html body .fold>.fin>section{scroll-margin-top:calc(var(--navh,80px) - 80px)!imp
 @media(prefers-reduced-motion:reduce){html body .fold.open,html body .fold.open.closing{animation:none}}
 @media(max-width:600px){html body .fbx button{width:34px;height:34px;border-width:2px}html body .fbx button svg{width:12px;height:12px}}
 .pxband .scene img{object-position:22% center}
+/* the bottom close × is styled exactly like the v / ^ buttons: white circle with a frame; glow ring on hover and focus; glow fill while pressed */
+@media(max-width:600px){
+ html body .fbx button{background:var(--card,#fff);border:2px solid var(--frame,#D3E2F3);color:var(--deep);transition:background .2s,border-color .2s,color .2s}
+ html body .fbx button:hover,html body .fbx button:focus-visible{border-color:transparent;background:linear-gradient(var(--card,#fff),var(--card,#fff)) padding-box,var(--glow) border-box;outline:none}
+ html body .fbx button:active{border-color:transparent;background:var(--glow) border-box;color:#fff}
+}
