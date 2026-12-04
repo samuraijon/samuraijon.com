@@ -135,10 +135,12 @@ if(gal){
  const yt=u=>{const m=String(u||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
  const render=()=>{
   list=(col.items||[]).filter(it=>cur==='All'||it.category===cur);
-  const card=(it,i)=>`<button type="button" class="gi" data-i="${i}"><span class="gimg" style="aspect-ratio:${ar(it)}">${pic(it.scene,(it.images||[])[0],it.title)}${isVid(it)?'<span class="play" aria-hidden="true"></span>':''}${(it.images||[]).length>1?`<span class="gn">${it.images.length} photos</span>`:''}</span><span class="gt">${esc(it.title)}</span>${it.category?`<span class="gc">${esc(it.category)}</span>`:''}</button>`;
+  const card=(it,i)=>`<button type="button" class="gi" data-i="${i}"><span class="gimg" style="aspect-ratio:${col.layout==='wide'?'16/10':ar(it)}">${pic(it.scene,(it.images||[])[0],it.title)}${isVid(it)?'<span class="play" aria-hidden="true"></span>':''}${(it.images||[]).length>1&&col.layout!=='wide'?`<span class="gn">${it.images.length} photos</span>`:''}</span><span class="gt">${esc(it.title)}</span>${it.category?`<span class="gc">${esc(it.category)}</span>`:''}</button>`;
   const groups=col.group_sections&&cur==='All'?(col.filters||[]):null;
+  gal.classList.toggle('gwide',col.layout==='wide');
   if(groups){list=[];gal.classList.add('grouped');gal.innerHTML=groups.map(g=>{const its=(col.items||[]).filter(it=>it.category===g);if(!its.length)return'';const start=list.length;list.push(...its);const slug=g.toLowerCase().replace(/[^a-z]+/g,'-');return `<h3 class="ggh">${esc(g)}</h3><div class="ggrid g-${slug}">${its.map((it,k)=>card(it,start+k)).join('')}</div>`}).join('')}
   else{gal.classList.remove('grouped');gal.innerHTML=list.map(card).join('')}
+  gal.classList.toggle('gwide',col.layout==='wide');if(col.layout==='wide')gal.querySelectorAll('.gi').forEach((g,i)=>{const it=list[i];const c=g.querySelector('.gc');if(c&&it&&it.caption)c.textContent=it.caption;const im=g.querySelector('.gimg');if(im)im.style.aspectRatio='16/10'});
   if(fEl)fEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
  };
  const load=()=>{
@@ -203,22 +205,26 @@ if(dEl){
   const links=(p.links||[]).length?`<ul class="ticks">${p.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>`:'';
   /* article layout: lead photo, the story with photos between its sections, related pages beside it; everything opens in the photo viewer */
   const all2=[cover,...imgs.filter(x=>x!==cover)].filter(Boolean);window.__dimgs=all2;let used=cover?1:0;
-  const fig=k=>`<figure class="dfig"><button type="button" class="dzoom" data-k="${k}" aria-label="Enlarge photo ${k+1} of ${all2.length}">${img(all2[k])}</button></figure>`;
-  let story=text;if(!isS&&body){const parts=body.split(/(?=<h3)/);story='<div class="prose" style="margin-top:0">'+parts.map((s,i)=>s+(i%2===1&&used<all2.length&&i<parts.length-1?fig(used++):'')).join('')+'</div>'}
-  const rest=all2.slice(used);
-  const gal=rest.length?`<div class="dgal">${rest.map((x,k)=>`<button type="button" class="dzoom" data-k="${k+used}" aria-label="Enlarge photo ${k+used+1} of ${all2.length}">${img(x)}</button>`).join('')}</div>`:'';
+  const caps0=p.captions||[],capOf=src=>{const i=(p.images||[]).indexOf(src);return i>-1?(caps0[i]||''):(src===p.image?(p.image_caption||caps0[0]||''):'')};window.__dcaps=all2.map(capOf);
+  const fig=k=>`<figure class="dfig dinl"><button type="button" class="dzoom" data-k="${k}" aria-label="Enlarge photo ${k+1} of ${all2.length}">${img(all2[k])}</button>${capOf(all2[k])?`<figcaption>${esc(capOf(all2[k]))}</figcaption>`:''}</figure>`;
+  let story=text;if(!isS&&body){const parts=body.split(/(?=<h3)/);story='<div class="prose" style="margin-top:0">'+parts.map((s,i)=>{if(i%2===1&&used<all2.length&&s.startsWith('<h3')){const e=s.indexOf('</h3>')+5;return s.slice(0,e)+fig(used++)+s.slice(e)}return s}).join('')+'</div>'}
+  /* every photo again as a small gallery at the bottom */
+  const gal=all2.length>1?`<div class="dgal">${all2.map((x,k)=>`<button type="button" class="dzoom" data-k="${k}" aria-label="Enlarge photo ${k+1} of ${all2.length}">${img(x)}</button>`).join('')}</div>`:'';
   const rel=(p.related||[]).map(id=>all.find(x=>x.id===id)).filter(Boolean);
   const rcard=r=>`<a class="p rcard" href="project#${esc(r.id)}"><div class="art">${pic(r.kind==='k'?'x,Creative,bp':bpOf(r),r.image||(r.images||[])[0],r.title)}</div><div class="body"><h3>${esc(r.title)}</h3><p>${esc(r.summary||r.caption||'')}</p></div></a>`;
   const relH=rel.length?`<h3 class="dsideh">${rel.every(r=>r.kind==='p')?'Projects':'Read more'}</h3><div class="rcards">${rel.map(rcard).join('')}</div>`:'';
   const lg=(p.logos||[]).length?`${p.logos_title?`<h3 class="lt" style="margin:28px 0 10px">${esc(p.logos_title)}</h3>`:''}<div class="logos" style="margin-top:18px">${p.logos.map(x=>img(x,'')).join('')}</div>`:'';
-  const lead=cover?`<figure class="dfig dlead">${`<button type="button" class="dzoom" data-k="0" aria-label="Enlarge photo 1 of ${all2.length}">${pic(sc,cover,p.title)}</button>`}</figure>`:`<figure class="dfig dlead">${pic(sc,'',p.title)}</figure>`;
+  const lead=cover?`<figure class="dfig dlead" style="--lp:${esc(p.lead_position||'50% 30%')}"><button type="button" class="dzoom" data-k="0" aria-label="Enlarge photo 1 of ${all2.length}">${pic(sc,cover,p.title)}</button>${capOf(cover)?`<figcaption>${esc(capOf(cover))}</figcaption>`:''}</figure>`:`<figure class="dfig dlead">${pic(sc,'',p.title)}</figure>`;
+  /* a small document record: page ID, revision and last update, like a controlled document */
+  const fmt=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
+  const rec=`<p class="drec"><span>Page ID: ${esc(p.id)}</span><span>Revision ${esc(p.revision||1)}</span>${p.updated?`<span>Last updated ${esc(fmt(String(p.updated)))}</span>`:''}</p>`;
   const side=(relH?`<div class="dside-rel">${relH}</div>`:'')+(links?`<div><h3 class="dsideh">Links</h3>${links}</div>`:'');
   dEl.className='wrap dart'+(side?'':' solo');
-  dEl.innerHTML=`<div class="dmain">${meta}${lead}${relH?`<div class="drel-m">${relH}</div>`:''}${story}${lg}${extra}</div>${side?`<aside class="dside">${side}</aside>`:''}`;
-  {const ev=u=>{let m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)return 'https://drive.google.com/file/d/'+m[1]+'/preview';m=u.match(/docs\.google\.com\/presentation\/d\/([^/]+)/);if(m)return 'https://docs.google.com/presentation/d/'+m[1]+'/embed';return ''};
+  dEl.innerHTML=`<div class="dmain">${meta}${lead}${rec}${relH?`<div class="drel-m">${relH}</div>`:''}${story}${lg}${extra}</div>${side?`<aside class="dside">${side}</aside>`:''}`;
+  {const ev=u=>{let m=u.match(/^https?:\/\/(\w+)\.(?:m\.)?wikipedia\.org\/wiki\/([^#?]+)/);if(m)return 'https://'+m[1]+'.m.wikipedia.org/wiki/'+m[2];m=u.match(/drive\.google\.com\/file\/d\/([^/]+)/);if(m)return 'https://drive.google.com/file/d/'+m[1]+'/preview';m=u.match(/docs\.google\.com\/presentation\/d\/([^/]+)/);if(m)return 'https://docs.google.com/presentation/d/'+m[1]+'/embed';return ''};
    const es=(p.links||[]).map(l=>[l,ev(l.url||'')]).filter(x=>x[1]);document.querySelectorAll('.dembed').forEach(x=>x.remove());
    if(es.length){const w=document.createElement('div');w.className='dembed';w.innerHTML=es.map(([l,u])=>`<h3>${esc(l.label)}</h3><div class="embox"><iframe src="${esc(u)}" loading="lazy" allowfullscreen title="${esc(l.label)}"></iframe></div>`).join('');dEl.after(w)}}
-  const g=document.getElementById('dgal');if(g)g.innerHTML=gal?`<h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">More photos</h2>${gal}`:'';if(g)g.hidden=!gal;{const gb=document.getElementById('dgalband');if(gb)gb.hidden=!gal}
+  const g=document.getElementById('dgal');if(g)g.innerHTML=gal?`<h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">Photos</h2>${gal}`:'';if(g)g.hidden=!gal;{const gb=document.getElementById('dgalband');if(gb)gb.hidden=!gal}
   scrollTo(0,0);document.dispatchEvent(new Event('sj:rendered'));
  };
  addEventListener('hashchange',show);show();
@@ -228,12 +234,12 @@ const tgr=(el,data)=>{if(el)el.innerHTML=(data||[]).map(g=>`<div class="tg"><h3>
 tgr(tg,D.tools);tgr(document.getElementById('interestgrid'),D.interests_icons);
 /* simple photo viewer for any page gallery */
 (()=>{const d=document.createElement('dialog');d.className='lb pv';d.innerHTML='<div class="lbin"><button class="lbx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="lbnav prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lbstage"><div class="lbm" style="--ar:3/2"></div></div><button class="lbnav next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lbcap"><span class="lbn"></span></div></div>';document.body.appendChild(d);
- let L=[],k=0;const m=d.querySelector('.lbm'),n=d.querySelector('.lbn');const show=()=>{m.innerHTML=img(L[k]);n.textContent=(k+1)+' / '+L.length};
+ let L=[],k=0;const m=d.querySelector('.lbm'),n=d.querySelector('.lbn');let CAP=null;const show=()=>{m.innerHTML=img(L[k]);n.textContent=(k+1)+' / '+L.length+(CAP&&CAP[k]?'   '+CAP[k]:'')};
  const open=(list,i)=>{L=list;k=i;show();d.showModal()};window.__pv=open;
  d.querySelector('.lbx').onclick=()=>d.close();d.querySelector('.prev').onclick=()=>{k=(k-1+L.length)%L.length;show()};d.querySelector('.next').onclick=()=>{k=(k+1)%L.length;show()};
  d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')d.querySelector('.prev').click();if(e.key==='ArrowRight')d.querySelector('.next').click()});
  let tx=null;d.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});d.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)d.querySelector(dx<0?'.next':'.prev').click();tx=null});
- document.addEventListener('click',e=>{const zb=e.target.closest('.dzoom');if(zb){open(window.__dimgs||[],+zb.dataset.k);return}
+ document.addEventListener('click',e=>{const zb=e.target.closest('.dzoom');if(zb){CAP=window.__dcaps||null;open(window.__dimgs||[],+zb.dataset.k);return}CAP=null;
  /* any other photo on a page (not in a link, button or card) opens in the viewer with the other photos around it */
  const pi=e.target.closest('main .photo img, main figure img, .hello img, .trip img');if(pi&&!pi.closest('a,button,.p,.gi,.hero,.pxband')){const g=[...document.querySelectorAll('main .photo img, main figure img, .hello img, .trip img')].filter(i=>!i.closest('a,button,.p,.gi,.hero,.pxband')).map(i=>i.getAttribute('src'));open(g,Math.max(0,g.indexOf(pi.getAttribute('src'))));return}
  const b=e.target.closest('.dgal button');if(b){open(window.__dimgs||[],+b.dataset.k);return}const z=e.target.closest('.zoom img,.dstrip img,.prose img');if(z){const g=[...z.parentElement.querySelectorAll('img')].map(i=>i.getAttribute('src'));open(g,g.indexOf(z.getAttribute('src')))}});
@@ -439,7 +445,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
 /* gallery masonry that keeps reading order left-to-right: each tile goes to the shortest column, in order */
 (()=>{const g=document.getElementById('gal');if(!g)return;let busy=false,t;
  const ncol=()=>innerWidth<=560?1:innerWidth<=860?2:3;
- const lay=()=>{if(g.classList.contains('grouped'))return;const tiles=[...g.querySelectorAll('.gi')].sort((a,b)=>a.dataset.i-b.dataset.i);if(!tiles.length)return;busy=true;
+ const lay=()=>{if(g.classList.contains('grouped'))return;if(g.classList.contains('gwide')){const t=[...g.querySelectorAll('.gi')].sort((a,b)=>a.dataset.i-b.dataset.i);if(g.querySelector('.mcol')){g.classList.remove('masonry');g.replaceChildren(...t)}return}const tiles=[...g.querySelectorAll('.gi')].sort((a,b)=>a.dataset.i-b.dataset.i);if(!tiles.length)return;busy=true;
   const n=ncol(),w=(g.clientWidth-(n-1)*18)/n;
   const hOf=el=>{const b=el.querySelector('.gimg');const ar=(b&&b.style.aspectRatio)||'16/10';const [a,c]=ar.split('/').map(Number);return w*(c/a)+(el.offsetHeight-(b?b.offsetHeight:0))};
   const hs=tiles.map(hOf),cols=Array.from({length:n},()=>{const d=document.createElement('div');d.className='mcol';return d}),acc=new Array(n).fill(0);
@@ -504,3 +510,8 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  if(v!=='yes'&&v!=='no')show();
  window.sjCookieChoice=()=>{try{localStorage.removeItem('sjCookies')}catch(e){}show()};
  document.addEventListener('click',e=>{if(e.target.closest('[data-cookie-settings]')){e.preventDefault();window.sjCookieChoice()}})})();
+
+/* article photos: tag each inline photo as portrait or landscape once it has loaded */
+(()=>{const tag=i=>{const f=i.closest('.dinl');if(f&&i.naturalWidth){f.classList.toggle('port',i.naturalHeight>i.naturalWidth*1.05);f.classList.toggle('land',!(i.naturalHeight>i.naturalWidth*1.05))}};
+ const run=()=>document.querySelectorAll('.dinl img').forEach(i=>i.complete?tag(i):i.addEventListener('load',()=>tag(i),{once:true}));
+ document.addEventListener('sj:rendered',()=>setTimeout(run,0));run()})();

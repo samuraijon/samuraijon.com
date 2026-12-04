@@ -2,7 +2,7 @@
   hero: images/banners/cycling.jpg
   title: Racing and club riding
   featured: true
-  summary: 'My excuse for owning a dozen bikes: racing, commuting, club rides and everything in between.'
+  summary: 'My justification for owning a dozen bikes: cycling, racing, commuting and travel adventures. Plus everything else cycling: performance metrics, bike advice and maintenance.'
   stats:
   - A grade with UQCC
   - WTOS Delft
@@ -227,7 +227,7 @@
   hero: images/banners/languages.jpg
   title: Languages
   featured: true
-  summary: English, Mandarin, Dutch, French, and Spanish for fun. Languages are how I get to know the places I ride through.
+  summary: I, sort of, speak English, Mandarin, Dutch, French, Afrikaans and Spanish 🤓 I see languages as mathematical formulas, which makes them easier to learn. Perhaps out of necessity, having grown up in different places.
   stats: []
   illustration: day,57,0
   image: images/old/languages-00.jpg
@@ -358,7 +358,7 @@
   hero: images/banners/wanderlust.jpg
   title: Wanderlust
   featured: false
-  summary: Some of the most underrated places I've been, usually with my bike.
+  summary: Some of the most underrated places I've been, often with my bike. Travel hacks, planning strategies and cycling routes from my trips.
   stats: []
   illustration: dawn,23
   image: images/old/wanderlust-19.jpg
