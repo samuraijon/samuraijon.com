@@ -906,7 +906,11 @@
     category: Blood squibs
     hero: images/banners/special-effects.jpg
     video: https://www.youtube.com/shorts/ugDbqKxl0ts
-    image: https://i.ytimg.com/vi/ugDbqKxl0ts/hqdefault.jpg
+    image: images/four-squibs-jacket-after.jpg
+    images:
+    - images/four-squibs-jacket-after.jpg
+    captions:
+    - 'After the pilot test: four hits through the jacket, with the blood still running. Earplugs in and the firing remote in hand.'
     image_caption: The pilot test, as a YouTube Short.
     related:
     - blood-squibs
