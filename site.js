@@ -535,3 +535,13 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
 /* page record for pages without their own data: Page ID, revision, last updated from the page's front matter */
 (()=>{const hr=document.getElementById('drec');if(!hr||!hr.hidden||!hr.dataset.pid)return;const d=hr.dataset.upd;let u='';try{u=d?new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):''}catch(e){u=d}
  hr.innerHTML=[`Page ID ${hr.dataset.pid}`,`Revision ${hr.dataset.rev||1}`,u?`Last updated ${u}`:''].filter(Boolean).map(x=>`<span>${x.replace(/[<&>]/g,'')}</span>`).join('');hr.hidden=false})();
+
+/* homepage hero: the background slowly cross-fades to the next photo every 8 seconds; the location pill follows */
+(()=>{const h=document.querySelector('.hero[data-slides]');if(!h)return;let S;try{S=JSON.parse(h.dataset.slides)}catch(e){return}
+ const sc=h.querySelector('.scene');const first=sc&&sc.querySelector('img');if(!first||!S.length)return;
+ const list=[{el:first,loc:h.dataset.loc||''}];
+ S.forEach(x=>{const i=document.createElement('img');i.src=x.image;i.alt='';i.className='hslide';if(x.position)i.style.objectPosition=x.position;sc.appendChild(i);list.push({el:i,loc:x.location||''})});
+ first.classList.add('hslide','on');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let k=0;setInterval(()=>{if(document.hidden)return;list[k].el.classList.remove('on');k=(k+1)%list.length;list[k].el.classList.add('on');
+  const n=h.querySelector('.locpill span:last-child');if(n){n.style.opacity=0;setTimeout(()=>{n.textContent=list[k].loc;n.style.opacity=1},600)}},8000)})();
