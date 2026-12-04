@@ -362,10 +362,11 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
 (()=>{const folds=[...document.querySelectorAll('.fold')];if(!folds.length)return;
  const tiles=[...document.querySelectorAll('[data-open]')],hub=document.getElementById('hub');
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const go=y=>window.scrollTo({top:y,behavior:rm?'auto':'smooth'});
+ let backY=null;const go=y=>window.scrollTo({top:y,behavior:rm?'auto':'smooth'});
  const topOf=el=>el.getBoundingClientRect().top+scrollY-(document.querySelector('.top')?.offsetHeight||0);
  const open=id=>{const f=folds.find(x=>x.dataset.fold===id);if(!f)return;
   if(f.classList.contains('open')){close(f);return}
+  if(!folds.some(x=>x.classList.contains('open')))backY=scrollY;
   // shut any other open section instantly so this one's position doesn't move while it opens
   folds.forEach(x=>{if(x!==f&&x.classList.contains('open')){x.classList.add('instant');x.classList.remove('open');void x.offsetHeight;x.classList.remove('instant')}});
   f.classList.add('open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===id));
@@ -373,7 +374,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  const close=f=>{const y0=f.getBoundingClientRect().top;tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);
   /* reverse of opening: bring the Portfolio panel back without moving what you see, then fold the section shut while gliding up to it */
   document.body.classList.remove('fold-open');const dy=f.getBoundingClientRect().top-y0;if(dy)window.scrollTo({top:scrollY+dy,behavior:'instant'});
-  window.__navspy&&window.__navspy();requestAnimationFrame(()=>{f.classList.remove('open');sync();go(topOf(hub))})};
+  window.__navspy&&window.__navspy();requestAnimationFrame(()=>{f.classList.remove('open');sync();const ht=topOf(hub),y=backY!=null&&backY>=ht-80&&backY<=ht+hub.offsetHeight?backY:ht;backY=null;go(y)})};
  /* phones and tablets: the close button sits in the top menu, next to Contact */
  const nv=document.getElementById('nav'),hc=document.createElement('button');hc.type='button';hc.className='hclose lbx';hc.setAttribute('aria-label','Close section');hc.innerHTML=document.querySelector('.fold .fclose')?.innerHTML||'×';
  if(nv){const ul=nv.querySelector('ul'),li=document.createElement('li');li.className='hcli';li.appendChild(hc);(ul||nv).appendChild(li)}
@@ -387,6 +388,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
   const m=h.match(/^(?:\.\/|index(?:\.html)?)?#(projects|creative|interests|services|startup)$/);
   if(m){e.preventDefault();open(m[1])}else if(/^(?:\.\/|index(?:\.html)?)?#portfolio$/.test(h)){e.preventDefault();go(topOf(hub))}});
+ if(location.hash==='#portfolio'){const to=()=>window.scrollTo(0,topOf(hub));requestAnimationFrame(to);addEventListener('load',to,{once:true});setTimeout(to,400)}
  const h=location.hash.slice(1);if(folds.some(f=>f.dataset.fold===h)){const f=folds.find(x=>x.dataset.fold===h);f.classList.add('instant','open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===h));sync();requestAnimationFrame(()=>{f.classList.remove('instant');window.scrollTo(0,topOf(f))});window.addEventListener('load',()=>window.scrollTo(0,topOf(f)),{once:true});setTimeout(()=>window.scrollTo(0,topOf(f)),600)}
 })();
 
