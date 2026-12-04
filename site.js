@@ -446,3 +446,13 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  const els=[document.querySelector('.top'),...document.querySelectorAll('.band:not(.pxband)'),document.querySelector('.foot')].filter(Boolean);
  let k=[...location.pathname].reduce((a,c)=>a+c.charCodeAt(0),0)%maps.length;
  els.forEach(el=>{el.style.setProperty('--topo',`url("images/patterns/${maps[k++%maps.length]}.svg")`)})})();
+
+/* cookie banner: Analytics only after Accept; Accept and Decline are equally easy; the choice is remembered and can be changed from the Impressum */
+(()=>{let v=null;try{v=localStorage.getItem('sjCookies')}catch(e){}
+ const show=()=>{if(document.querySelector('.ckbar'))return;const b=document.createElement('div');b.className='ckbar';b.setAttribute('role','dialog');b.setAttribute('aria-label','Cookies');
+  b.innerHTML='<p>Can I count your visit with Google Analytics? It uses cookies. <a href="impressum#privacy">More</a></p><div><button type="button" class="btn" data-c="no">Decline</button><button type="button" class="btn" data-c="yes">Accept</button></div>';
+  b.addEventListener('click',e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(!c)return;try{localStorage.setItem('sjCookies',c)}catch(x){}if(c==='yes'&&window.sjLoadGA)sjLoadGA();if(c==='no'){document.cookie.split(';').forEach(k=>{const n=k.split('=')[0].trim();if(/^_ga/.test(n)){document.cookie=n+'=;max-age=0;path=/';document.cookie=n+'=;max-age=0;path=/;domain=.'+location.hostname.replace(/^www\./,'')}})}b.remove()});
+  document.body.appendChild(b)};
+ if(v!=='yes'&&v!=='no')show();
+ window.sjCookieChoice=()=>{try{localStorage.removeItem('sjCookies')}catch(e){}show()};
+ document.addEventListener('click',e=>{if(e.target.closest('[data-cookie-settings]')){e.preventDefault();window.sjCookieChoice()}})})();
