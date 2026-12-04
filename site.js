@@ -545,3 +545,4 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  let k=0;setInterval(()=>{if(document.hidden)return;list[k].el.classList.remove('on');k=(k+1)%list.length;list[k].el.classList.add('on');
   const n=h.querySelector('.locpill span:last-child');if(n){n.style.opacity=0;setTimeout(()=>{n.textContent=list[k].loc;n.style.opacity=1},600)}},8000)})();
+

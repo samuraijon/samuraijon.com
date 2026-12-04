@@ -1,0 +1,22 @@
+name: Make smaller image sizes
+# Every push that adds or changes an image also gets 480px and 1200px copies, so pages load fast
+on:
+  push:
+    branches: [main]
+    paths: ['images/**', '!images/_s/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sizes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python .github/scripts/make_sizes.py
+      - name: Commit
+        run: |
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git add images/_s
+          git diff --cached --quiet || (git commit -m "Smaller image sizes" && git push)
