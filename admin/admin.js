@@ -366,7 +366,7 @@ const save = async () => {
         if (p.file === 'collections') { for (const c of f.yaml) { if (p.kind === 'c' && c.id === p.id) rec = c; const it = (c.items || []).find(x => x.id === p.id); if (p.kind === 'k' && it) rec = it } }
         else rec = f.yaml.find(x => x.id === p.id);
         if (!rec) throw new Error('Could not find this page in the data files.');
-        Object.assign(rec, edits); rec.revision = (+rec.revision || 1) + 1; rec.updated = new Date().toISOString().slice(0, 10); f.dirty = true; Object.assign(record() || {}, edits);
+        Object.assign(rec, edits); if (!rec.page_id) { const ids = f.yaml.flatMap(x => [x, ...(x.items || [])]).map(x => +x.page_id || 0); rec.page_id = Math.max(0, ...ids) + 1 } rec.revision = (+rec.revision || 1) + 1; rec.updated = new Date().toISOString().slice(0, 10); f.dirty = true; Object.assign(record() || {}, edits);
       } else { const f = cache[fileOfPage()]; if (f && f.fm) { Object.assign(f.fm, edits); f.dirty = true } }
     }
     if (itemEdits.size) { const f = cache['_data/collections.yml']; f.yaml.forEach(c => (c.items || []).forEach(x => { const v = itemEdits.get(x.id || x.title); if (v) { x.images = v.images; x.title = v.title; if (v.caption || x.caption != null) x.caption = v.caption; f.dirty = true } })) }
