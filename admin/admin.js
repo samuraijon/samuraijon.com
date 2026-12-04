@@ -39,6 +39,8 @@ dialog.sjdlg::backdrop{background:rgb(10 20 40/.5)}
 .sjdlg .row{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
 .sjdlg .row button{padding:11px 18px;border-radius:999px;border:2px solid #D3E2F3;background:transparent;font:inherit;cursor:pointer;color:inherit}
 .sjdlg .row button.main{background:var(--glow);border-color:transparent;color:#fff}
+.sjmini{position:absolute;z-index:9998;display:flex;gap:6px;padding:5px;border-radius:999px;background:rgb(10 20 40/.86)}.sjmini button{all:unset;cursor:pointer;color:#fff;padding:7px 12px;border-radius:999px;font:500 13px/1 inherit}.sjmini button:hover{box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.6)}
+[data-sjt]{outline:2px dashed transparent;outline-offset:4px;border-radius:4px}[data-sjt]:hover{outline-color:#D3E2F3}[data-sjt]:focus{outline:2px solid #8e5cf0}[data-sjt]:empty::before{content:attr(data-ph);opacity:.5}img[data-sjt]:hover{outline:2px dashed #D3E2F3;outline-offset:-2px}
 .sjtoast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:9999;padding:12px 18px;border-radius:999px;background:rgb(10 20 40/.9);color:#fff;font:500 15px/1.3 inherit;max-width:calc(100vw - 32px);text-align:center}
 `;
 document.head.appendChild(css);
@@ -86,43 +88,47 @@ const commit = async (files, message) => {
   await gh(`/repos/${REPO}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
 };
 
-/* ---------- photos: resized in the browser (long edge 2400px), which also drops GPS and camera data ---------- */
+/* ---------- photos: uploaded at full size. JPEGs are re-saved at full size and high quality so the GPS location and camera data are dropped; other formats go up untouched ---------- */
 const pending = new Map(); // path -> {b64, url}
 const pickFiles = multi => new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = !!multi; i.onchange = () => res([...i.files]); i.click() });
+const readB64 = f => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f) });
 const prepImage = async (file, base) => {
-  const bmp = await createImageBitmap(file); const k = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
-  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-  const url = c.toDataURL('image/jpeg', .84);
-  const path = `images/uploads/${slug(base)}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}.jpg`;
+  const isJpg = /jpe?g$/i.test(file.type) || /\.jpe?g$/i.test(file.name), isHeic = /hei[cf]/i.test(file.type + file.name);
+  let url, ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+  if (isJpg || isHeic) {
+    const bmp = await createImageBitmap(file); const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+    c.getContext('2d').drawImage(bmp, 0, 0); url = c.toDataURL('image/jpeg', .92); ext = 'jpg';
+  } else url = await readB64(file);
+  const path = `images/uploads/${slug(base)}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}.${ext}`;
   pending.set(path, { b64: url.split(',')[1], url }); return path;
 };
 const src = p => pending.get(p)?.url || (p ? '/' + String(p).replace(/^\//, '') : '');
 
 /* ---------- state ---------- */
-let edits = {};            // field -> value
-let dirty = false;
+let edits = {};            // fields of the page's own record (project, kit, interest, collection)
+let changes = [];          // free edits anywhere on the page: {type:'text'|'img'|'remove'|'add', ...}
+let dirty = false, pageKey = null;
 const mark = () => { dirty = true; ui() };
 addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = '' } });
 
 const page = () => window.__page || null;
-const fileOfStatic = () => { const n = location.pathname.replace(/^\/|\.html$|\/$/g, '') || 'index'; return n + '.html' };
+const fileOfPage = () => { const n = location.pathname.replace(/^\/|\.html$|\/$/g, '') || 'index'; return n + '.html' };
 const record = () => {
   const p = page(); if (!p) return null;
   if (p.file === 'collections') { for (const c of D.collections || []) { if (c.id === p.id && p.kind === 'c') return c; const it = (c.items || []).find(x => x.id === p.id); if (it && p.kind === 'k') return it } return null }
   return (D[p.file] || []).find(x => x.id === p.id) || null;
 };
 
-/* ---------- make the page editable ---------- */
+/* ---------- record fields (title, line, story, photos, header photo) ---------- */
 const editable = (el, field, opts = {}) => {
   if (!el || el.dataset.sjf) return; el.dataset.sjf = field;
   try { el.contentEditable = opts.rich ? 'true' : 'plaintext-only' } catch (e) { el.contentEditable = 'true' }
-  el.dataset.ph = opts.ph || 'Click to type';
-  el.spellcheck = true;
+  el.dataset.ph = opts.ph || 'Click to type'; el.spellcheck = true;
+  if (edits[field] != null && !opts.rich) el.textContent = edits[field];
   el.addEventListener('input', () => { edits[field] = opts.rich ? cleanHtml(el.innerHTML) : el.textContent.trim(); mark() });
   if (!opts.rich) el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.blur() } });
 };
-const cleanHtml = h => { const t = document.createElement('div'); t.innerHTML = h; $$('[contenteditable],[data-sjf],[style]', t).forEach(x => { x.removeAttribute('contenteditable'); x.removeAttribute('style') }); $$('img[data-path]', t).forEach(i => { i.setAttribute('src', i.dataset.path); i.removeAttribute('data-path') }); $$('.sjrt', t).forEach(x => x.remove()); return t.innerHTML.replace(/&nbsp;/g, ' ').trim() };
+const cleanHtml = h => { const t = document.createElement('div'); t.innerHTML = h; $$('.sjrt,.sjmini', t).forEach(x => x.remove()); $$('[contenteditable],[data-sjf],[data-sjt],[style],[spellcheck]', t).forEach(x => { ['contenteditable', 'style', 'spellcheck', 'data-sjf', 'data-sjt', 'data-ph'].forEach(a => x.removeAttribute(a)) }); $$('img[data-path]', t).forEach(i => { i.setAttribute('src', i.dataset.path); i.removeAttribute('data-path') }); return t.innerHTML.replace(/&nbsp;/g, ' ').trim() };
 
 const heroPicker = (field) => {
   const h = $('.hero'); if (!h || $('.sjpick', h)) return;
@@ -147,7 +153,6 @@ const richToolbar = (el) => {
   el.before(t);
 };
 
-/* photo grid on project / kit / interest pages */
 let imgs = null;
 const photoManager = () => {
   const g = $('#dgal'); if (!g) return;
@@ -160,61 +165,171 @@ const photoManager = () => {
   draw();
 };
 
+/* ---------- everything else on the page: any text, any photo, add or remove paragraphs and list items ---------- */
+const TEXT = 'h1,h2,h3,h4,h5,p,li,figcaption,blockquote,dt,dd,th,td,.lead,.locpill';
+const skip = el => el.closest('.sjbar,.sjrt,.sjmini,dialog,nav,script,noscript,[data-sjf],#dgal,.sjtoast') || el.closest('[hidden]');
+const leaf = el => !el.querySelector(TEXT) && el.textContent.trim();
+let mini;
+const miniBar = el => {
+  if (!mini) { mini = document.createElement('div'); mini.className = 'sjmini'; mini.innerHTML = '<button type="button" data-a="add">+ Add below</button><button type="button" data-a="rm">Remove</button>'; document.body.appendChild(mini); mini.addEventListener('mousedown', e => e.preventDefault()); mini.addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a, t = mini.__el; if (!a || !t) return; a === 'rm' ? removeEl(t) : addBelow(t) }) }
+  if (!/^(P|LI)$/.test(el.tagName)) { mini.hidden = true; return }
+  const r = el.getBoundingClientRect(); mini.__el = el; mini.hidden = false; mini.style.top = (scrollY + r.top - 40) + 'px'; mini.style.left = (scrollX + Math.max(8, r.right - 240)) + 'px';
+};
+const freeText = el => {
+  if (el.dataset.sjt) return; el.dataset.sjt = '1'; el.__o = { text: el.textContent.trim(), html: el.innerHTML.trim(), outer: el.outerHTML };
+  el.contentEditable = 'true'; el.spellcheck = true;
+  el.addEventListener('focus', () => miniBar(el));
+  el.addEventListener('blur', () => setTimeout(() => { if (mini && mini.__el === el && !el.matches(':focus')) mini.hidden = true }, 150));
+  el.addEventListener('input', () => { let c = changes.find(x => x.el === el && x.type === 'text'); if (!c) changes.push(c = { type: 'text', el, o: el.__o }); c.text = el.textContent.trim(); c.html = cleanHtml(el.innerHTML); mark() });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && /^(P|LI)$/.test(el.tagName)) { e.preventDefault(); addBelow(el) } else if (e.key === 'Enter' && !/^(P|LI|BLOCKQUOTE|DD)$/.test(el.tagName)) { e.preventDefault(); el.blur() } });
+};
+const removeEl = el => { if (el.__new) { changes = changes.filter(c => c.el !== el); } else changes.push({ type: 'remove', el, o: el.__o }); el.remove(); mini.hidden = true; mark() };
+const addBelow = el => {
+  const n = el.cloneNode(false); n.removeAttribute('data-sjt'); n.textContent = ''; el.after(n);
+  const anchor = el.__new ? el.__anchor : el; n.__new = true; n.__anchor = anchor;
+  const c = { type: 'add', el: n, anchor: anchor.__o, prev: el }; changes.push(c);
+  n.contentEditable = 'true'; n.dataset.sjt = '1'; n.dataset.ph = 'New text';
+  n.addEventListener('input', () => { c.text = n.textContent.trim(); c.html = cleanHtml(n.innerHTML); mark() });
+  n.addEventListener('focus', () => miniBar(n));
+  n.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addBelow(n) } });
+  n.focus(); mark();
+};
+const freeImg = img => {
+  if (img.dataset.sjt || img.closest('.sjbar,dialog,#dgal,[data-sjf]')) return; img.dataset.sjt = '1'; img.style.cursor = 'pointer'; img.title = 'Click to replace this photo';
+  img.addEventListener('click', async e => {
+    if (e.metaKey || e.ctrlKey) return; e.preventDefault(); e.stopPropagation();
+    const [f] = await pickFiles(); if (!f) return; const orig = img.__orig || (img.__orig = (img.getAttribute('src') || '').replace(/^(\.\/|\/)/, ''));
+    const p = await prepImage(f, 'photo'); img.src = src(p); img.removeAttribute('srcset');
+    changes = changes.filter(c => !(c.type === 'img' && c.orig === orig)); changes.push({ type: 'img', orig, now: p }); mark();
+  }, true);
+};
+const freeAll = () => {
+  $$(TEXT).filter(el => !skip(el) && leaf(el) && !el.closest('.sjmini')).forEach(freeText);
+  $$('main img, header.hero img, .hello img').filter(i => !skip(i)).forEach(freeImg);
+};
+/* typing inside a link must not follow it; Cmd/Ctrl-click still does */
+document.addEventListener('click', e => { const ed = e.target.closest('[contenteditable="true"],[contenteditable="plaintext-only"],img[data-sjt]'); const a = e.target.closest('a[href]'); if (ed && a && !(e.metaKey || e.ctrlKey)) e.preventDefault() }, true);
+
 const setup = () => {
-  edits = {}; dirty = false; imgs = null;
-  const p = page(), r = record();
+  const p = page(), key = p ? p.file + ':' + p.id : location.pathname;
+  if (key !== pageKey) { edits = {}; changes = []; dirty = false; pageKey = key }
+  imgs = null;
+  const r = record();
   if (p && r) {
-    const sumField = p.kind === 'k' ? 'caption' : 'summary';
     editable($('#dtitle'), 'title', { ph: 'Page title' });
-    editable($('#dlead'), sumField, { ph: 'One line about it' });
+    editable($('#dlead'), p.kind === 'k' ? 'caption' : 'summary', { ph: 'One line about it' });
     heroPicker('hero');
-    if (p.kind === 'c') { editable($('#gintro'), 'intro', { rich: false, ph: 'Introduction' }); const gi = $('#gintro'); if (gi) gi.hidden = false }
+    if (p.kind === 'c') { editable($('#gintro'), 'intro', { ph: 'Introduction' }); const gi = $('#gintro'); if (gi) gi.hidden = false }
     else if (p.kind !== 's') {
       let pr = $('#detail .prose');
       if (!pr) { const tx = $('#detail h2 + p'); if (tx) { pr = document.createElement('div'); pr.className = 'prose'; pr.style.marginTop = '14px'; tx.replaceWith(pr); pr.innerHTML = r.body || '' } }
-      if (pr) { editable(pr, 'body', { rich: true, ph: 'Write the story here' }); richToolbar(pr) }
-      imgs = [...(r.images || [])].filter(Boolean); photoManager();
+      if (pr) { if (edits.body != null) pr.innerHTML = edits.body; editable(pr, 'body', { rich: true, ph: 'Write the story here' }); richToolbar(pr) }
+      imgs = [...(edits.images || r.images || [])].filter(Boolean); photoManager();
     }
-  } else if (!p) {
-    editable($('.hero h1'), 'heading', { ph: 'Heading' });
-    editable($('.hero .lead'), 'lead', { ph: 'Line under the heading' });
-    if (document.body.dataset.page !== 'home') heroPicker('hero_image');
+  } else if (document.body.dataset.page !== 'home' && $('.hero')) heroPicker('hero_image');
+  freeAll(); ui();
+};
+
+/* ---------- finding where a piece of text lives in the site's files ---------- */
+const decode = s => { const t = document.createElement('textarea'); t.innerHTML = s; return t.value };
+const plain = s => decode(String(s).replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+const norm = s => String(s).replace(/\s+/g, ' ').trim();
+const cache = {};
+const loadSources = async () => {
+  if (cache.__done) return cache;
+  const list = await gh(`/repos/${REPO}/contents/_data?ref=${BRANCH}&t=${Date.now()}`);
+  const paths = list.filter(x => /\.ya?ml$/.test(x.name)).map(x => x.path).concat([fileOfPage(), '_layouts/default.html']);
+  await Promise.all(paths.map(async p => { try { cache[p] = { text: await readFile(p) } } catch (e) { } }));
+  for (const [p, f] of Object.entries(cache)) {
+    if (p.endsWith('.yml') || p.endsWith('.yaml')) f.yaml = jsyaml.load(f.text);
+    else { const m = f.text.match(/^---\n([\s\S]*?)\n---\n?/); if (m) { f.fm = jsyaml.load(m[1]) || {}; f.fmRaw = m[0]; f.body = f.text.slice(m[0].length) } else f.body = f.text }
   }
-  ui();
+  cache.__done = true; return cache;
+};
+/* walk every string in a YAML document; cb(value, set(newValue), parentArray, index) */
+const walk = (o, cb) => { if (Array.isArray(o)) o.forEach((v, i) => typeof v === 'string' ? cb(v, x => o[i] = x, o, i) : walk(v, cb)); else if (o && typeof o === 'object') for (const k of Object.keys(o)) typeof o[k] === 'string' ? cb(o[k], x => o[k] = x, null, k) : walk(o[k], cb) };
+const findText = (o) => {
+  const hits = [], t = norm(o.text), h = o.html;
+  for (const [p, f] of Object.entries(cache)) {
+    if (p === '__done') continue;
+    const docs = f.yaml ? [f.yaml] : f.fm ? [f.fm] : [];
+    docs.forEach(d => walk(d, (v, set, arr, i) => {
+      if (norm(v) === t || plain(v) === t || v === h) hits.push({ p, f, whole: true, v, set, arr, i });
+      else if (v.includes(h) && h.length > 3) hits.push({ p, f, sub: h, v, set });
+      else if (norm(v).includes(t) && v.includes(t) && t.length > 3) hits.push({ p, f, sub: t, v, set });
+    }));
+    if (f.body != null) { for (const n of [h, o.outer, t, esc(t)]) { if (n && n.length > 3 && f.body.includes(n)) { hits.push({ p, f, html: n, count: f.body.split(n).length - 1 }); break } } }
+  }
+  const pref = hits.filter(x => x.p === fileOfPage()); const pool = pref.length ? pref : hits;
+  return pool;
+};
+const applyChange = c => {
+  const o = c.o || c.anchor; const hits = findText(o);
+  const label = `"${(o.text || '').slice(0, 40)}${(o.text || '').length > 40 ? '…' : ''}"`;
+  if (!hits.length) throw new Error(`Couldn't find ${label} in the site's files. Change it in the CMS instead.`);
+  if (hits.length > 1 || hits[0].count > 1) throw new Error(`${label} appears in more than one place, so I didn't guess which to change. Change it in the CMS instead.`);
+  const x = hits[0], f = x.f; f.dirty = true;
+  const rich = s => /<[a-z]/i.test(s);
+  if (c.type === 'text') {
+    if (x.whole) x.set(rich(x.v) ? c.html : c.text);
+    else if (x.sub) x.set(x.v.replace(x.sub, x.sub === o.html ? c.html : c.text));
+    else f.body = f.body.replace(x.html, x.html === o.html ? c.html : x.html === o.outer ? o.outer.replace(o.html, c.html) : esc(c.text));
+  } else if (c.type === 'remove') {
+    if (x.whole && x.arr) x.arr.splice(x.i, 1);
+    else if (x.html === o.outer) f.body = f.body.replace(o.outer, '');
+    else if (x.v && x.v.includes(o.outer)) x.set(x.v.replace(o.outer, ''));
+    else throw new Error(`Couldn't remove ${label} safely. Remove it in the CMS instead.`);
+  } else if (c.type === 'add') {
+    const val = c.text || ''; if (!val) return;
+    const newOuter = o.outer.replace(o.html, c.html || esc(val));
+    c.__after = c.__after || 0;
+    if (x.whole && x.arr) x.arr.splice(x.i + 1 + (c.__n || 0), 0, rich(x.v) ? c.html : val);
+    else if (x.html === o.outer) f.body = f.body.replace(o.outer, o.outer + newOuter);
+    else if (x.v && x.v.includes(o.outer)) x.set(x.v.replace(o.outer, o.outer + newOuter));
+    else throw new Error(`Couldn't add text after ${label} safely. Add it in the CMS instead.`);
+  }
+};
+const applyImg = c => {
+  let n = 0;
+  for (const [p, f] of Object.entries(cache)) {
+    if (p === '__done') continue;
+    const docs = f.yaml ? [f.yaml] : f.fm ? [f.fm] : [];
+    docs.forEach(d => walk(d, (v, set) => { const vv = v.replace(/^\//, ''); if (vv === c.orig) { set(c.now); n++; f.dirty = true } else if (v.includes(c.orig) && /<img/i.test(v)) { set(v.split(c.orig).join(c.now)); n++; f.dirty = true } }));
+    if (f.body && f.body.includes(c.orig)) { f.body = f.body.split(c.orig).join(c.now); n++; f.dirty = true }
+  }
+  if (!n) throw new Error(`Couldn't find where the photo ${c.orig} is set. Replace it in the CMS instead.`);
 };
 
 /* ---------- saving ---------- */
-const yq = v => "'" + String(v).replace(/'/g, "''") + "'";
-const setFront = (text, key, val) => { const m = text.match(/^---\n([\s\S]*?)\n---/); if (!m) return text; let fm = m[1]; const re = new RegExp('^' + key + ':.*$', 'm'); const line = key + ': ' + yq(val); fm = re.test(fm) ? fm.replace(re, line) : fm + '\n' + line; return text.replace(m[0], '---\n' + fm + '\n---') };
 const dumpYaml = o => jsyaml.dump(o, { lineWidth: -1, noRefs: true });
-
-const usedImages = () => { const s = JSON.stringify(edits); return [...pending.keys()].filter(k => s.includes(k)) };
-
 const save = async () => {
   if (!dirty) return; const p = page();
-  const bar = $('.sjbar .main'); bar.disabled = true; toast('Saving…', 0);
+  const btn = $('.sjbar .main'); btn.disabled = true; toast('Saving…', 0);
   try {
-    await token();
-    const files = usedImages().map(k => ({ path: k, b64: pending.get(k).b64 }));
-    let what;
-    if (p) {
-      const path = `_data/${p.file}.yml`, data = jsyaml.load(await readFile(path));
-      let rec;
-      if (p.file === 'collections') { for (const c of data) { if (p.kind === 'c' && c.id === p.id) rec = c; const it = (c.items || []).find(x => x.id === p.id); if (p.kind === 'k' && it) rec = it } }
-      else rec = data.find(x => x.id === p.id);
-      if (!rec) throw new Error('Could not find this page in ' + path);
-      Object.assign(rec, edits); Object.assign(record() || {}, edits);
-      files.push({ path, text: dumpYaml(data) }); what = rec.title || p.id;
-    } else {
-      const path = fileOfStatic(); let t = await readFile(path);
-      for (const [k, v] of Object.entries(edits)) t = setFront(t, k, v);
-      files.push({ path, text: t }); what = path;
+    await token(); for (const k of Object.keys(cache)) delete cache[k]; await loadSources();
+    if (Object.keys(edits).length) {
+      if (p) {
+        const f = cache[`_data/${p.file}.yml`]; let rec;
+        if (p.file === 'collections') { for (const c of f.yaml) { if (p.kind === 'c' && c.id === p.id) rec = c; const it = (c.items || []).find(x => x.id === p.id); if (p.kind === 'k' && it) rec = it } }
+        else rec = f.yaml.find(x => x.id === p.id);
+        if (!rec) throw new Error('Could not find this page in the data files.');
+        Object.assign(rec, edits); f.dirty = true; Object.assign(record() || {}, edits);
+      } else { const f = cache[fileOfPage()]; if (f && f.fm) { Object.assign(f.fm, edits); f.dirty = true } }
     }
-    await commit(files, `Edit ${what} (admin mode)`);
-    dirty = false; edits = {}; ui();
+    const errs = [];
+    for (const c of changes) { try { c.type === 'img' ? applyImg(c) : applyChange(c) } catch (e) { errs.push(e.message) } }
+    const used = JSON.stringify([edits, changes.map(c => [c.now, c.html])]);
+    const files = [...pending.keys()].filter(k => used.includes(k)).map(k => ({ path: k, b64: pending.get(k).b64 }));
+    for (const [path, f] of Object.entries(cache)) {
+      if (path === '__done' || !f.dirty) continue;
+      files.push({ path, text: f.yaml ? dumpYaml(f.yaml) : f.fm ? '---\n' + dumpYaml(f.fm) + '---\n' + f.body : f.body });
+    }
+    if (files.length) await commit(files, `Edit ${(p && record()?.title) || fileOfPage()} (admin mode)`);
+    if (errs.length) { toast((files.length ? 'Saved, except: ' : 'Nothing saved: ') + errs.join(' '), 0); changes = changes.filter(c => 0); dirty = false; ui(); return }
+    dirty = false; edits = {}; changes = []; ui();
     toast('Saved. The live site updates in about a minute.', 6000);
   } catch (e) { toast(e.message || String(e), 8000) }
-  finally { bar.disabled = false }
+  finally { btn.disabled = false }
 };
 
 /* ---------- adding a page ---------- */
@@ -269,9 +384,21 @@ const addPage = async () => {
 
 /* ---------- toolbar ---------- */
 const bar = document.createElement('div'); bar.className = 'sjbar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Admin mode');
-bar.innerHTML = `<span class="st">Admin mode</span><button type="button" class="add">Add page</button><button type="button" class="main">Save</button><button type="button" class="out">Exit</button>`;
+bar.innerHTML = `<span class="st">Admin mode</span><button type="button" class="add">Add page</button><button type="button" class="del" hidden>Delete page</button><button type="button" class="main">Save</button><button type="button" class="out">Exit</button>`;
 document.body.appendChild(bar);
-const ui = () => { $('.st', bar).textContent = dirty ? 'Unsaved changes' : 'Admin mode'; $('.main', bar).disabled = !dirty };
+const ui = () => { $('.st', bar).textContent = dirty ? 'Unsaved changes' : 'Admin mode'; $('.main', bar).disabled = !dirty; const p = page(); $('.del', bar).hidden = !(p && p.kind !== 'c' && p.kind !== 's' && record()) };
+$('.del', bar).onclick = async () => {
+  const p = page(), r = record(); if (!p || !r) return;
+  const v = await dialog(`<h2>Delete this page?</h2><p><b>${esc(r.title)}</b> will be taken off the site. Its photos stay in the repository, and GitHub keeps the old version in the history if you want it back.</p><div class="row"><button value="cancel">Keep it</button><button class="main" value="ok">Delete page</button></div>`);
+  if (!v) return; toast('Deleting…', 0);
+  try {
+    const path = `_data/${p.file}.yml`, data = jsyaml.load(await readFile(path));
+    if (p.file === 'collections') data.forEach(c => { c.items = (c.items || []).filter(x => x.id !== p.id) }); else data.splice(data.findIndex(x => x.id === p.id), 1);
+    await commit([{ path, text: dumpYaml(data) }], `Delete page ${r.title} (admin mode)`);
+    dirty = false; toast('Deleted. It disappears from the live site in about a minute.', 0);
+    setTimeout(() => location.href = p.kind === 'k' && p.col ? '/collection#' + p.col : '/', 2500);
+  } catch (e) { toast(e.message || String(e), 8000) }
+};
 $('.main', bar).onclick = save;
 $('.add', bar).onclick = addPage;
 $('.out', bar).onclick = () => { if (dirty && !confirm('Leave without saving?')) return; dirty = false; sessionStorage.removeItem('sjEdit'); location.href = location.pathname + location.hash };
