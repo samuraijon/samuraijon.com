@@ -18,7 +18,11 @@
   - images/old/3d-modelling-01.jpg
   - images/old/3d-modelling-02.jpg
   - images/old/3d-modelling-03.jpg
-  body: <p>I designed this bike rack while studying at UQ, inspired by a maths course on drawing curves with partial differential equations. The curve follows Fibonacci’s spiral and ends in a UQ emblem.</p><p>I was blown away when they announced the winners and that it would become a permanent installation. The racks are still there today, at the pool, Chancellor’s Place and next to a few other buildings. It’s also where UQCC gathers for morning training, which I still join when I’m in Australia.</p>
+  body: '<p>I designed this bike rack back when I was studying at UQ. The design was inspired by one of my maths courses, probably the one where we drew curves with partial differential equations. The curve follows the Fibonacci spiral and finishes as the UQ emblem.</p>
+
+    <p>I was blown away when they announced the winners and said it would become a permanent installation around campus. The racks are still there today, most notably at the pool, Chancellor''s Place and next to a few other buildings. It''s really nice to have left something lasting at the uni. It''s also where we meet for UQCC morning training, which I still join when I''m in Australia.</p>
+
+    <p>It even made it into UQ''s Contact magazine: "UQ promotes pedal power".</p>'
 - id: hip-implant
   hero: images/banners/research.jpg
   title: Instrumented hip implant
@@ -44,7 +48,18 @@
   - images/old/research-19.jpg
   - images/old/research-20.jpg
   - images/old/research-03.jpg
-  body: <p>During my postdoc at TU Delft, I led a project developing instrumented hip implants that give surgeons real-time information on tissue stability and balancing, using optical, electromagnetic and inertial sensors driven by Arduino.</p><p>This modular version uses Hall effect and motion sensors on a custom PCB, with polymer features as the deformable material and spacers to adjust head offset. It can be autoclaved, and the work, supported by Johnson & Johnson, led to priority patent filings and funding to launch a startup. Preclinical trials ran with SINTEF in Norway and CCMIJU in Spain.</p>
+  body: '<p>During my postdoc at TU Delft, I led a project developing instrumented hip implants that measure tissue stability and balance during surgery. They used optical, electromagnetic and inertial sensors, run on Arduino, to give surgeons real-time information for objective decisions. I was involved in the design (CAD in Solid Edge), manufacturing and experiments. The work, supported by our industry partner Johnson &amp; Johnson, led to priority patent filings and government funding to start a startup.</p>
+
+    <h3>The modular implant</h3>
+
+    <p>This version has Hall effect and motion sensors on a custom PCB, and we filed it for a priority date patent. Polymer features act as the deformable material, so the Hall sensor can measure the change in displacement, and they also seal the electronics off from the fluids in the operating field. Spacers can be added to adjust the head offset. A wireless version could come later; the wired one is for prototyping and research. The whole device can go in an autoclave, and could be made disposable or reusable.</p>
+
+    <h3>Other versions</h3>
+
+    <p>We explored several sensor versions, from strain gauge Stewart platforms to compressible polymer Hall sensor designs, and looked at using acoustic resonance to predict how well an implant has seated. Preclinical trials were done with SINTEF in Norway and CCMIJU in Cáceres, Spain. Prof Jenny Dankelman and A/Prof Tim Horeman were my supervisors.</p>'
+  related:
+  - fea-stewart-platform
+  - research
 - id: nanopatch-applicator
   hero: images/banners/research.jpg
   title: Universal Nanopatch applicator
@@ -65,7 +80,19 @@
   - images/old/research-11.jpg
   - images/old/research-12.jpg
   - images/old/research-09.jpg
-  body: <p>The Nanopatch is a microneedle research device that delivers therapeutics into the upper skin layers and can extract biomarkers from the skin. I designed this applicator for my PhD, with help from Neil to make sure it could be made in the workshop.</p><p>A thread on the square inner tube lets you adjust spring compression, and so application energy, by twisting the outer barrel. It accepts different patch sizes through a replaceable receptacle, and the 3D-printed parts are sealed in epoxy so the whole device can be disassembled and sterilised in alcohol.</p>
+  body: '<p>The Nanopatch is a microneedle research medical device that delivers therapeutics into the upper layers of the skin, and can also pull biomarkers out from within the skin. I designed this applicator for my PhD, with help from Neil to make sure it could actually be made in the workshop.</p>
+
+    <h3>The clever bit</h3>
+
+    <p>The most innovative part is the thread on the square inner tube: twisting the outer barrel adjusts the spring compression, and so the application energy. The applicator also takes different patch sizes, thanks to a replaceable patch attach. The 3D printed parts are sealed in epoxy, and the whole device comes apart so it can be sterilised by submerging it in alcohol.</p>
+
+    <h3>How to use it</h3>
+
+    <ul><li>Load the patch onto the patch attach (you''d have a dozen ready for an experiment).</li><li>Set the spring compression, load the spring with the loading tool and lock it with a 90° twist of the top handle.</li><li>Attach the patch to the bottom of the applicator, like a quarter-turn lock.</li><li>Twist the top handle again to fire the patch.</li></ul>
+
+    <p>I probably spent too much time on the details of some of the more complex parts, but in the end it was worth the effort.</p>'
+  related:
+  - microneedle-research
 - id: out-front-mount
   title: 3D-printed bike parts
   featured: true
@@ -80,7 +107,9 @@
   - images/old/3d-modelling-30.jpg
   - images/old/3d-modelling-31.png
   - images/old/3d-modelling-32.png
-  body: '<p>Quick drawings for hobby projects that I draw and 3D print: a visor for my Indigo 5.01 bike headlight, an Ultegra 6770 offset bracket for the Focus Izalco (the battery hits 25 mm tyres on the chain stay), various squib backplates and an Arduino MKR Zero enclosure.</p><p>I find drawing parts therapeutic. Rounded edges spread stress and look elegant, and much of my inspiration comes from 2000s Apple product design.</p>'
+  body: '<p>Some quick drawings for various hobby projects, which show the range of things I draw and 3D print:</p>
+
+    <ul><li>a visor for my Indigo 5.01 bike headlight;</li><li>an Ultegra 6770 offset bracket for the Focus Izalco, because the battery hit the 25 mm tyres at the chainstay;</li><li>various squib backplates;</li><li>an Arduino MKR Zero enclosure.</li></ul>'
 - id: kit-index
   title: Kit Index
   featured: true
@@ -149,7 +178,15 @@
   - images/old/3d-modelling-00.jpg
   - images/old/portfolio-09.jpg
   - images/old/portfolio-10.jpg
-  body: '<p>Most of what I draw is for research-grade medical devices or my bikes. I find the drawing part therapeutic: rounding off an edge spreads the stress and looks better at the same time, and I''m a bit obsessed with concentric radii against flat faces. A lot of my taste comes from Apple''s 2000s product design, which I still think is peak product engineering. Because most of my parts carry load, I run static and dynamic FEA before anything gets made, and I add electronics, usually Arduino, when a part needs to do something clever.</p>'
+  body: '<p>Here are some of the things I''ve designed over countless hours. I find drawing these parts quite therapeutic. Rounding off certain edges spreads the stress better from an engineering point of view, but it also adds an elegant look. I pay particular attention to concentric radius corners and how they contrast with square faces. A lot of my inspiration comes from Apple products from the 2000s, which I think were the pinnacle of product engineering design.</p>
+
+    <p>Because many of the things I design and make are load-bearing, I run static and dynamic FEA simulations on the models to check they hold up under the right conditions. Most of them are research-grade medical devices and bike components, and I often add electronics, usually Arduino, to make them do something clever.</p>'
+  related:
+  - nanopatch-applicator
+  - hip-implant
+  - fea-stewart-platform
+  - uq-bike-rack
+  - out-front-mount
 - id: diy-testing
   hero: images/banners/3d-modelling-and-printing-fea-cfd-and-electronics.jpg
   title: DIY and test rigs
@@ -215,7 +252,9 @@
   - images/old/3d-modelling-24.jpg
   - images/old/3d-modelling-25.jpg
   - images/old/3d-modelling-26.jpg
-  body: <p>An FEA simulation of a reverse unibody Stewart platform for an instrumented hip implant. Strain gauges on the beams measure micro-deformations when force is applied to the artificial hip joint, giving three principal forces and moments with temperature compensation. The simulation shaped the geometry to withstand 0 to 150 N. Made in Siemens Solid Edge.</p>
+  body: '<p>An FEA simulation of a reverse unibody Stewart platform, for use in an instrumented hip implant. Strain gauges on the beams measure the tiny deformations when force is applied to the artificial hip joint. In this configuration, the device can measure three principal forces and moments, with temperature compensation for the strain gauges.</p>
+
+    <p>The simulation was key to designing a geometry that could handle forces from 0 to 150 N. I ran it in Siemens Solid Edge.</p>'
 - id: six-hits
   title: Shot six times
   featured: false
@@ -255,3 +294,77 @@
     <ul><li>One hero jacket for the scenes before the hit, three stunt jackets rigged with squibs, and one for testing.</li><li>Pre-score each hole, then test the squib strength and the amount of blood on the spare.</li><li>Build the wireless firing system into the jacket, so it''s just a quick change between takes.</li></ul>
 
     <p>Behind-the-scenes photos and video to follow.</p>'
+- id: research
+  title: Research & quality affairs
+  featured: false
+  category: Research
+  status: Ongoing
+  summary: From microneedle patches and smart hip implants to wearable data and medical device audits.
+  image: ''
+  images: []
+  related:
+  - microneedle-research
+  - hip-implant
+  - vital-signs-patch
+  - medical-device-auditing
+  body: '<p>My expertise covers the whole product development process, from designing hardware like microscale transdermal platforms and instrumented arthroplasty implants, to signal processing and data analysis. I enjoy exploring biomarker trends in both population and individual data, such as obesity rates and real-time heart and respiratory rate prediction with AI models.</p>
+
+    <p>You can find my publications on <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0003-0222-5425" target="_blank" rel="noopener">ORCID</a>.</p>'
+- id: microneedle-research
+  title: Microneedle drug delivery and biomarker sampling
+  featured: false
+  category: Research
+  status: Done
+  summary: 'My PhD: making microscale skin devices work as well in humans as they do in animal models.'
+  image: ''
+  images: []
+  related:
+  - nanopatch-applicator
+  - research
+  body: '<p>My PhD thesis looks at how microscale medical devices, which deliver treatments or measure health indicators through the skin, can be better designed and tested so they work in humans. These devices are often first researched on animals, but they don''t always perform the same way in people, because human skin is complicated. The aim was to create guidelines to improve how they perform.</p>
+
+    <h3>What I did</h3>
+
+    <p>I developed biomechanical and diffusion kinetic models that scale across species allometrically. I also used 3D multiphoton microscopy to capture vaccine diffusion and uptake by cells, tracking vaccine concentrations and skin recovery over time. This part was done with another lab at the UQ Frazer Institute.</p>
+
+    <p>The goal is to make development faster, cheaper and more accurate, needing fewer animal studies and getting these devices from the lab to the clinic more efficiently. Prof Mark Kendall (now ANU) and A/Prof Michael Crichton (now HWU) were my supervisors.</p>
+
+    <h3>Highlights</h3>
+
+    <p>Presenting my work at the European Society of Biomechanics in Lyon in 2016, the TU Graz summer school on biomechanics, and running a clinical study in Linköping, Sweden.</p>
+
+    <p>You can read my thesis here: <a href="https://doi.org/10.14264/uql.2018.594" target="_blank" rel="noopener">doi.org/10.14264/uql.2018.594</a>.</p>'
+- id: vital-signs-patch
+  title: Vital signs patch and health data modelling
+  featured: false
+  category: Research
+  status: Done
+  summary: Heart rate, HRV and breathing from a medical-grade wearable, tested on Dutch military pilots.
+  image: ''
+  images: []
+  related:
+  - research
+  body: '<p>Not many pictures to show here, as the work was mostly done on the computer! As a Health Data Scientist at TNO, I analysed personal and population-level health data, including cardiovascular biomarkers from medical-grade wearables and predictions of the impact of COVID-19.</p>
+
+    <h3>The health patch</h3>
+
+    <p>The health patch is a research-grade clinical wearable that monitors heart rate, heart rate variability and breathing rate. We tested it on Dutch military pilots doing a set of exercises, compared it with two commercially available gold-standard devices, and analysed the data statistically for accuracy and consistency.</p>
+
+    <p>I worked with the Dutch Ministries of Health and Defence, industry partners and startups, using R, Python and Matlab for signal processing and modelling. It really sharpened my coding for statistical and predictive methods. I also secured funding to build a data platform for medical device clinical studies.</p>'
+- id: medical-device-auditing
+  title: Medical device auditing and regulatory compliance
+  featured: false
+  category: Research
+  status: Done
+  summary: Auditing manufacturers against ISO 13485, EU MDR, MDD/UKCA and MDSAP at BSI.
+  image: ''
+  images: []
+  related:
+  - research
+  body: '<p>As a Medical Device Auditor and EMEA Client Manager at BSI, I assessed medical device manufacturers against quality management and regulatory requirements, including ISO 13485, EU MDR, MDD/UKCA and MDSAP.</p>
+
+    <h3>What I covered</h3>
+
+    <p>Class I to III devices: active, passive, implantable and software-based products. I reviewed quality management systems across the whole product lifecycle, including design and development, risk management, supplier management, verification and validation, clinical evaluation, post-market surveillance, complaints and corrective and preventive actions. I wrote detailed audit reports, talked clients through the findings and pointed out the gaps that needed fixing, all in support of compliance and patient safety.</p>
+
+    <p>Alongside the technical side, I managed client relationships, coordinated audit schedules and worked with internal technical teams to make sure audits and reports met the required standards.</p>'

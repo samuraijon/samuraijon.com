@@ -146,7 +146,7 @@ if(gal){
   const t=document.getElementById('dtitle'),l=document.getElementById('dlead');
   if(t)t.textContent=col.title;if(l)l.textContent=col.summary;document.title=col.title+' | Dr Jonathan Wei';
   const hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=col.hero?`<img src="${esc(col.hero)}" alt="">`:pic(col.illustration,col.image);
-  const gi=document.getElementById('gintro');const paras=t=>String(t||'').split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('');window.__gcat=()=>{if(!gi)return;const ci=(col.cat_intros||{})[cur];gi.innerHTML=paras(ci||col.intro);gi.hidden=!(ci||col.intro)};window.__gcat();
+  const gi=document.getElementById('gintro');const paras=t=>String(t||'').split(/\n\s*\n/).map(p=>{p=p.trim();return p.startsWith('### ')?`<h3>${esc(p.slice(4))}</h3>`:`<p>${esc(p)}</p>`}).join('');window.__gcat=()=>{if(!gi)return;const ci=(col.cat_intros||{})[cur];gi.innerHTML=paras(ci||col.intro);gi.hidden=!(ci||col.intro)};window.__gcat();
   const an=document.getElementById('gainote');if(an){an.textContent=col.note||'';an.hidden=!col.note}
   const gl=document.getElementById('glogos');if(gl)gl.innerHTML=(col.logos||[]).length?`<h3 class="lt">${esc(col.logos_title||'')}</h3><div class="logos">${col.logos.map(x=>`<span class="lg">${img(x,'')}</span>`).join('')}</div>`:'';
   const fs=col.filters||[];cur=col.default_filter&&fs.includes(col.default_filter)?col.default_filter:'All';
@@ -451,9 +451,23 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
 })();
 
 /* services page: one section per service with an anchor; Visit button goes to the site's own folder (site_slug) */
-(()=>{const el=document.getElementById('svclist');if(!el)return;const D=window.SITE_DATA||{},esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const list=(D.services||[]).filter(s=>s.anchor);
- el.innerHTML=list.map((s,i)=>`<section class="band${i%2?' soft':''}" id="${esc(s.anchor)}"><div class="wrap svc"><div class="photo"><img src="${esc(s.image)}" alt="" loading="lazy"></div><div><h2>${esc(s.title)}</h2><p style="margin-top:14px">${esc(s.summary||'')}</p><ul class="ticks">${(s.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul><div class="btns">${s.site_slug?`<a class="btn main" href="${esc(s.site_slug)}/" target="_blank" rel="noopener">Visit ${esc(s.site_name||'site')}</a>`:'<p class="note">Website coming soon.</p>'}</div></div></div></section>`).join('');
- const h=location.hash.slice(1);if(h){const t=document.getElementById(h);if(t)requestAnimationFrame(()=>{const y=t.getBoundingClientRect().top+scrollY-(document.querySelector('.top')?.offsetHeight||0);scrollTo(0,y)})}})();
+(()=>{const el=document.getElementById('svclist');if(!el)return;const D=window.SITE_DATA||{},esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const list=(D.services||[]).filter(s=>s.anchor),SP=D.services_page||{};
+ /* /services shows the overview; /services#consulting (and the other anchors) shows that one service as its own page */
+ const hero=(t,l,img)=>{const h=document.querySelector('.hero h1'),p=document.querySelector('.hero .lead'),sc=document.querySelector('.hero .scene');if(h)h.textContent=t;if(p)p.textContent=l;if(sc&&img){sc.innerHTML=`<img src="${esc(img)}" alt="">`;sc.classList.add('dim')}};
+ const visit=s=>s.site_slug?`<a class="btn main" href="${esc(s.site_slug)}/" target="_blank" rel="noopener">Visit ${esc(s.site_name||'site')}</a>`:(s.site_url?`<a class="btn main" href="${esc(s.site_url)}">Visit the shop</a>`:'<p class="note">Website coming soon.</p>');
+ const card=s=>`<a class="p" href="services#${esc(s.anchor)}"><div class="art"><img src="${esc(s.thumb||s.image)}" alt="" loading="lazy"></div><div class="body"><h3>${esc(s.title)}</h3><p>${esc(s.summary||'')}</p></div></a>`;
+ const render=()=>{const h=location.hash.slice(1),s=list.find(x=>x.anchor===h);
+  if(s){document.title=s.title+' | Dr Jonathan Wei';hero(s.title,s.summary||'',s.hero||s.image);window.__dimgs=(s.images||[]).filter(Boolean);
+   const imgs=window.__dimgs,fig=imgs[0]?`<figure class="dfig dlead"><button type="button" class="dzoom" data-k="0" aria-label="Enlarge photo">${'<img src="'+esc(imgs[0])+'" alt="" loading="lazy">'}</button></figure>`:'';
+   const more=imgs.slice(1).map((x,k)=>`<button type="button" class="dzoom" data-k="${k+1}" aria-label="Enlarge photo ${k+2}"><img src="${esc(x)}" alt="" loading="lazy"></button>`).join('');
+   const others=list.filter(x=>x!==s);
+   el.innerHTML=`<section class="band"><div class="wrap dart"><div class="dmain">${fig}<div class="prose">${s.body||`<ul class="ticks">${(s.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`}</div><div class="btns" style="margin-top:24px">${visit(s)}<a class="btn alt" href="contact">Get in touch</a></div></div><aside class="dside"><h3 class="dsideh">Other services</h3><div class="rcards">${others.map(x=>card(x).replace('class="p"','class="p rcard"')).join('')}</div><p style="margin-top:6px"><a href="services">All services</a></p></aside></div></section>${more?`<section class="band soft"><div class="wrap"><h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">More photos</h2><div class="dgal">${more}</div></div></section>`:''}`;
+  }else{document.title='Services | Dr Jonathan Wei';hero('Services','What can I do for you?','');
+   el.innerHTML=`<section class="band"><div class="wrap"><div class="sec-head"><h2>What can I do for you?</h2><p>${esc(SP.intro||'')}</p></div><div class="cards">${list.map(card).join('')}</div></div></section>
+   <section class="band soft"><div class="wrap"><div class="sec-head"><h2>Why choose me?</h2><p>Scientific, technical or creative, you get personal attention, specialist knowledge and fresh ideas.</p></div><div class="grid hs3">${(SP.why||[]).map(w=>`<div class="p hsbox"><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('')}</div></div></section>
+   <section class="band"><div class="wrap"><div class="sec-head"><h2>How does it work?</h2><p>Every job is a project shaped around what you need. This is the usual process.</p></div><div class="hsflowc">${(SP.how||[]).map((w,i)=>`${i?'<span class="hsarr" aria-hidden="true">→</span>':''}<div class="hsstep"><b>${esc(w.title)}</b><small>${esc(w.text)}</small></div>`).join('')}</div><p style="margin-top:18px">The full <a href="terms">terms and conditions and privacy policy</a> apply to all services.</p></div></section>`}
+  scrollTo(0,0)};
+ render();addEventListener('hashchange',render)})();
 
 /* location pills on photos: any element with data-loc gets a pin + place in its bottom corner */
 (()=>{const pin='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>';
