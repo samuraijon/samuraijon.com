@@ -22,7 +22,7 @@ if(nav){nav.innerHTML=`<a class="logo" href="./">Dr Jonathan <span>Wei</span></a
  if(reel&&page==='home'){const ids=['projects','creative','interests','services','startup'].map(i=>document.getElementById(i));const spans=[...reel.children];const slot=reel.parentElement;let last=-1;
   const set=k=>{if(k===last)return;last=k;slot.closest('a').classList.toggle('on',k>0);reel.style.transform=`translateY(${-k*100/spans.length}%)`;slot.style.width=spans[k].offsetWidth+'px'};
   const spy=()=>{const y=(nav.offsetHeight||64)+60;let k=0;const oi=matchMedia('(max-width:600px)').matches?ids.findIndex(s=>s&&s.closest('.fold')?.classList.contains('open')):-1;if(oi>-1){set(oi+1);return}ids.forEach((s,i)=>{const fo=s&&s.closest('.fold');if(fo&&!fo.classList.contains('open'))return;if(s&&s.getBoundingClientRect().top<=y&&s.getBoundingClientRect().bottom>y)k=i+1});set(k)};
-  addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>{last=-1;spy()});requestAnimationFrame(spy);}
+  window.__navspy=()=>{slot.style.transition='none';spy();void slot.offsetWidth;requestAnimationFrame(()=>slot.style.transition='')};addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>{last=-1;spy()});requestAnimationFrame(spy);}
  else if(reel){reel.parentElement.style.width=reel.children[0].offsetWidth+'px'}
 }
 const foot=document.getElementById('foot');
@@ -369,9 +369,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   // shut any other open section instantly so this one's position doesn't move while it opens
   folds.forEach(x=>{if(x!==f&&x.classList.contains('open')){x.classList.add('instant');x.classList.remove('open');void x.offsetHeight;x.classList.remove('instant')}});
   f.classList.add('open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===id));
-  history.replaceState(null,'','#'+id);sync();go(topOf(f));fix(f)};
- /* the menu can grow a line once it shows the section name; nudge so the title is never under it */
- const fix=f=>{let n=0;const t=()=>{const h=f.querySelector('h2'),nb=(document.querySelector('.top')?.getBoundingClientRect().bottom||0)+16;if(h){const d=h.getBoundingClientRect().top-nb;if(d<0||(d>40&&n>3))window.scrollBy({top:d,behavior:'auto'})}if(++n<6)setTimeout(t,250)};setTimeout(t,500)};
+  history.replaceState(null,'','#'+id);sync();window.__navspy&&window.__navspy();requestAnimationFrame(()=>go(topOf(f)-16))};
  const close=f=>{f.classList.remove('open');tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);sync();go(topOf(hub))};
  /* phones and tablets: the close button sits in the top menu, next to Contact */
  const nv=document.getElementById('nav'),hc=document.createElement('button');hc.type='button';hc.className='hclose lbx';hc.setAttribute('aria-label','Close section');hc.innerHTML=document.querySelector('.fold .fclose')?.innerHTML||'×';
