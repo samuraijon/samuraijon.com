@@ -10,6 +10,10 @@
   images: []
   body: ''
 - id: uq-bike-rack
+  links:
+  - label: 'UQ News: UQ promotes pedal power'
+    url: 'https://www.uq.edu.au/news/article/2010/12/uq-promotes-pedal-power'
+    embed: true
   updated: '2026-12-04'
   page_id: 102
   title: UQ bike rack
@@ -30,7 +34,7 @@
 
     <p>I was blown away when they announced the winners and said it would become a permanent installation around campus. The racks are still there today, most notably at the pool, Chancellor''s Place and next to a few other buildings. It''s really nice to have left something lasting at the uni. It''s also where we meet for UQCC morning training, which I still join when I''m in Australia.</p>
 
-    <p>It even made it into UQ''s Contact magazine: "UQ promotes pedal power".</p>'
+    <p>It even made it into UQ''s <a href="https://bpointelligence.com/ebrochure/uq/study-guide-2015/files/assets/basic-html/page21.html" target="_blank" rel="noopener">Contact magazine</a>: "UQ promotes pedal power".</p>'
 - id: hip-implant
   links:
   - label: 'ESB 2022 poster (PDF)'
@@ -90,7 +94,7 @@
 
     <h3>Other versions</h3>
 
-    <p>We explored several sensor versions, from strain gauge Stewart platforms to compressible polymer Hall sensor designs, and looked at using acoustic resonance to predict how well an implant has seated. Preclinical trials were done with SINTEF in Norway and CCMIJU in Cáceres, Spain. Prof Jenny Dankelman and A/Prof Tim Horeman were my supervisors.</p>'
+    <p>We explored several sensor versions, from strain gauge Stewart platforms to compressible polymer Hall sensor designs, and looked at using acoustic resonance to predict how well an implant has seated. Preclinical trials were done with SINTEF in Norway and CCMIJU in Cáceres, Spain. Prof <a href="https://www.tudelft.nl/staff/j.dankelman/" target="_blank" rel="noopener">Jenny Dankelman</a> and A/Prof <a href="https://www.tudelft.nl/staff/t.horeman/" target="_blank" rel="noopener">Tim Horeman</a> were my supervisors.</p>'
   related:
   - fea-stewart-platform
   - research
@@ -350,7 +354,7 @@
   - 'FEA of the platform under load, with the constraints and forces shown.'
   - 'The FEA stress plot of the platform.'
   - 'The FEA stress plot from another angle.'
-  body: '<p>An FEA simulation of a reverse unibody Stewart platform, for use in an instrumented hip implant. Strain gauges on the beams measure the tiny deformations when force is applied to the artificial hip joint. In this configuration, the device can measure three principal forces and moments, with temperature compensation for the strain gauges.</p>
+  body: '<p>An FEA simulation of a reverse unibody <a href="https://en.wikipedia.org/wiki/Stewart_platform" target="_blank" rel="noopener">Stewart platform</a>, for use in an instrumented hip implant. Strain gauges on the beams measure the tiny deformations when force is applied to the artificial hip joint. In this configuration, the device can measure three principal forces and moments, with temperature compensation for the strain gauges.</p>
 
     <p>The simulation was key to designing a geometry that could handle forces from 0 to 150 N. I ran it in Siemens Solid Edge.</p>'
 - id: research
@@ -406,7 +410,7 @@
 
     <p>I developed biomechanical and diffusion kinetic models that scale across species allometrically. I also used 3D multiphoton microscopy to capture vaccine diffusion and uptake by cells, tracking vaccine concentrations and skin recovery over time. This part was done with another lab at the UQ Frazer Institute.</p>
 
-    <p>The goal is to make development faster, cheaper and more accurate, needing fewer animal studies and getting these devices from the lab to the clinic more efficiently. Prof Mark Kendall (now ANU) and A/Prof Michael Crichton (now HWU) were my supervisors.</p>
+    <p>The goal is to make development faster, cheaper and more accurate, needing fewer animal studies and getting these devices from the lab to the clinic more efficiently. Prof <a href="https://en.wikipedia.org/wiki/Mark_Kendall_(engineer)" target="_blank" rel="noopener">Mark Kendall</a> (now ANU) and A/Prof <a href="https://researchportal.hw.ac.uk/en/persons/michael-crichton" target="_blank" rel="noopener">Michael Crichton</a> (now HWU) were my supervisors.</p>
 
     <h3>Highlights</h3>
 
