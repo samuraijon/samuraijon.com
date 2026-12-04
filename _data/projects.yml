@@ -396,6 +396,38 @@
     <ul><li>One hero jacket for the scenes before the hit, three stunt jackets rigged with squibs, and one for testing.</li><li>Pre-score each hole, then test the squib strength and the amount of blood on the spare.</li><li>Build the wireless firing system into the jacket, so it''s just a quick change between takes.</li></ul>
 
     <p>Behind-the-scenes photos and video to follow.</p>'
+- id: squib-test-parka
+  hero: images/banners/special-effects.jpg
+  updated: '2026-12-04'
+  page_id: 125
+  title: 'Blood squib test: a simulated injury'
+  summary: 'Behind the scenes of a practical blood squib test, through a winter parka.'
+  category: Hardware
+  status: Done
+  featured: false
+  video: https://www.youtube.com/shorts/ic58ao3TNfg
+  image: https://i.ytimg.com/vi/ic58ao3TNfg/hqdefault.jpg
+  image_caption: 'The test, as a YouTube Short.'
+  related:
+  - blood-squibs
+  - six-hits
+  body: '<p>A behind-the-scenes test of a practical blood squib effect: a simulated gunshot injury through a winter parka, filmed as a YouTube Short.</p><h3>Why test</h3><p>Every costume behaves differently. A thick, padded jacket like this one holds the fabric back, so a test shows whether the hit tears through cleanly and how much blood makes it out, before it matters on a real shoot.</p><p>How the squibs themselves are built and rigged is on the blood squibs page.</p>'
+- id: jacket-pilot-test
+  hero: images/banners/special-effects.jpg
+  updated: '2026-12-04'
+  page_id: 126
+  title: 'Four squibs through a jacket: a pilot test'
+  summary: 'An actor''s jacket rigged with four blood squibs and blown open, as a pilot test for a practical effects shoot.'
+  category: Hardware
+  status: Done
+  featured: false
+  video: https://www.youtube.com/shorts/ugDbqKxl0ts
+  image: https://i.ytimg.com/vi/ugDbqKxl0ts/hqdefault.jpg
+  image_caption: 'The pilot test, as a YouTube Short.'
+  related:
+  - blood-squibs
+  - six-hits
+  body: '<p>A pilot test for a practical effects shoot: an actor''s jacket rigged with four blood squibs and blown open, filmed outdoors as a YouTube Short.</p><h3>Why a pilot test</h3><p>Before the real shoot, a test run shows how the jacket opens up, how much blood comes through and how it all looks on camera, so there are no surprises on the day.</p><p>How the squibs themselves are built and rigged is on the blood squibs page.</p>'
 - id: research
   updated: '2026-12-04'
   page_id: 121

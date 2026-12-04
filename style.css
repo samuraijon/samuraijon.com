@@ -1425,3 +1425,10 @@ html body .pv .lbn span{display:block;font-size:17px;line-height:1.45;color:#fff
 html body .p .body h3{max-width:none}
 @media(max-width:860px){html body .drel-m .rcard .body h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .drel-m .rcard .body p{-webkit-line-clamp:2}}
 .hero .htags{margin:16px 0 0}.hero .htags+.hrec{margin-top:12px}
+/* a video in place of the lead photo: same 16:10 frame; vertical Shorts sit in the middle at full height */
+.dvbox{aspect-ratio:16/10;border:2px solid var(--frame);border-radius:var(--r);overflow:hidden;background:#0f2547;display:grid;place-items:center}
+.dvbox iframe{display:block;border:0;width:100%;height:100%}
+.dvid.vert .dvbox iframe{width:auto;height:100%;aspect-ratio:9/16}
+@media(max-width:600px){.dvid.vert .dvbox{aspect-ratio:9/14}}
+.dvbox{position:relative}
+html body .dvid.vert .dvbox iframe{position:absolute;top:0;bottom:0;left:50%;translate:-50% 0;height:100%;width:auto;aspect-ratio:9/16}
