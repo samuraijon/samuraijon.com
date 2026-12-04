@@ -56,13 +56,15 @@ photos:
   scene: ''
   big: true
 - label: Cycling kit
-  image: images/model-kit-front.jpg
+  image: images/model-kit-front.webp
   scene: ''
   big: true
+  cutout: true
 - label: Arms crossed
-  image: images/model-kit-arms.jpg
+  image: images/model-kit-arms.webp
   scene: ''
   big: true
+  cutout: true
 - label: Back view
   image: images/old/in-front-of-the-lens-02.jpg
   scene: ''
