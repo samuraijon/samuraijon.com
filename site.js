@@ -142,7 +142,7 @@ if(gal){
   if(fEl)fEl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));
  };
  const load=()=>{
-  col=cols.find(c=>c.id===location.hash.slice(1)&&!c.link)||cols.find(c=>!c.link);if(!col)return;
+  col=cols.find(c=>c.id===location.hash.slice(1)&&!c.link)||cols.find(c=>!c.link);if(!col)return;window.__page={file:'collections',kind:'c',id:col.id};
   const t=document.getElementById('dtitle'),l=document.getElementById('dlead');
   if(t)t.textContent=col.title;if(l)l.textContent=col.summary;document.title=col.title+' | Dr Jonathan Wei';
   const hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=col.hero?`<img src="${esc(col.hero)}" alt="">`:pic(col.illustration,col.image);
@@ -156,7 +156,7 @@ if(gal){
   document.getElementById('gnote').textContent=ph?'Sample entries until your photos and videos go in.':'';
   const o=document.getElementById('others');
   if(o)o.innerHTML=cols.filter(c=>c!==col).map(c=>`<a class="p" href="${esc(c.link||'collection#'+c.id)}"><div class="art">${pic(c.illustration,c.image,c.title)}</div><div class="body"><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`).join('');
-  scrollTo(0,0);
+  scrollTo(0,0);document.dispatchEvent(new Event('sj:rendered'));
  };
  fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;render();window.__gcat&&window.__gcat()}});
  const show=()=>{
@@ -190,7 +190,7 @@ if(dEl){
  const kitsOf=()=>cols.flatMap(c=>(c.items||[]).filter(x=>x.id&&x.body).map(x=>({...x,summary:x.caption,kind:'k',col:c})));
  const show=()=>{
   const all=projects.map(p=>({...p,kind:'p'})).concat(interests.map(p=>({...p,kind:'i'})),kitsOf(),svcOf());
-  const pid=window.PAGE_ID||location.hash.slice(1),p=all.find(x=>x.id===pid)||all[0];isI=p.kind==='i',isK=p.kind==='k';if(!window.PAGE_ID&&p.anchor){location.replace('services#'+p.anchor);return}
+  const pid=window.PAGE_ID||location.hash.slice(1),p=all.find(x=>x.id===pid)||all[0];isI=p.kind==='i',isK=p.kind==='k';window.__page={file:{p:'projects',i:'interests',s:'services',k:'collections'}[p.kind],kind:p.kind,id:p.id,col:p.col&&p.col.id};if(!window.PAGE_ID&&p.anchor){location.replace('services#'+p.anchor);return}
   const imgs=(p.images||[]).filter(Boolean),cover=p.image||imgs[0]||'';
   document.getElementById('dtitle').textContent=p.title;document.title=p.title+' | Dr Jonathan Wei';
   document.getElementById('dlead').textContent=p.summary||'';
@@ -208,7 +208,7 @@ if(dEl){
    const es=(p.links||[]).map(l=>[l,ev(l.url||'')]).filter(x=>x[1]);document.querySelectorAll('.dembed').forEach(x=>x.remove());
    if(es.length){const w=document.createElement('div');w.className='dembed';w.innerHTML=es.map(([l,u])=>`<h3>${esc(l.label)}</h3><div class="embox"><iframe src="${esc(u)}" loading="lazy" allowfullscreen title="${esc(l.label)}"></iframe></div>`).join('');dEl.after(w)}}
   const g=document.getElementById('dgal');if(g)g.innerHTML=gal?`<h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">Photos</h2>${gal}`:'';if(g)g.hidden=!gal;
-  scrollTo(0,0);
+  scrollTo(0,0);document.dispatchEvent(new Event('sj:rendered'));
  };
  addEventListener('hashchange',show);show();
 }
