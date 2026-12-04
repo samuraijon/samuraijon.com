@@ -51,6 +51,10 @@ photos:
   image: images/model-headshot.jpg
   scene: ''
   big: true
+- label: Smile
+  image: images/model-kit-peace.jpg
+  scene: ''
+  big: true
 - label: Cycling kit
   image: images/model-kit-front.jpg
   scene: ''
@@ -58,9 +62,7 @@ photos:
 - label: Arms crossed
   image: images/model-kit-arms.jpg
   scene: ''
-- label: Smile
-  image: images/model-kit-peace.jpg
-  scene: ''
+  big: true
 - label: Back view
   image: images/old/in-front-of-the-lens-02.jpg
   scene: ''
