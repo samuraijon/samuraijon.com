@@ -22,6 +22,10 @@
   - images/old/3d-modelling-01.jpg
   - images/old/3d-modelling-02.jpg
   - images/old/3d-modelling-03.jpg
+  captions:
+  - 'The plaque for the UQ Bike Rack Competition, naming the three winning designs, including my ''Fibonacci Spiral''.'
+  - 'Bikes parked in one of the racks.'
+  - 'The racks in use outside the UQ Aquatic Centre.'
   body: '<p>I designed this bike rack back when I was studying at UQ. The design was inspired by one of my maths courses, probably the one where we drew curves with partial differential equations. The curve follows the Fibonacci spiral and finishes as the UQ emblem.</p>
 
     <p>I was blown away when they announced the winners and said it would become a permanent installation around campus. The racks are still there today, most notably at the pool, Chancellor''s Place and next to a few other buildings. It''s really nice to have left something lasting at the uni. It''s also where we meet for UQCC morning training, which I still join when I''m in Australia.</p>
@@ -54,6 +58,23 @@
   - images/old/research-19.jpg
   - images/old/research-20.jpg
   - images/old/research-03.jpg
+  captions:
+  - 'A patent figure of the modular implant, with its parts numbered.'
+  - 'The implant''s parts laid out next to a ruler: stem, neck pieces, heads and the sensor module.'
+  - 'The modular implant with its sensor board and cable, on its test stand.'
+  - 'An assembled implant with the ball head on the stem.'
+  - 'The implant mounted on the test rig, with the ribbon cable to the electronics.'
+  - 'A CAD render of one of the polymer parts.'
+  - 'A CAD render of the neck adapter.'
+  - 'Presenting the poster at a conference.'
+  - 'An exploded view of the modular implant, with each part labelled.'
+  - 'The priority patent filing for the implant.'
+  - 'The modular implant with its Hall effect and motion sensors.'
+  - 'The team at the cadaver lab.'
+  - 'Testing the implant during a cadaver experiment.'
+  - 'An instrumented implant on its stem, with the sensor wires coming out of the neck.'
+  - 'The government funding letter for the project.'
+  - 'A skin section under the microscope.'
   body: '<p>During my postdoc at TU Delft, I led a project developing instrumented hip implants that measure tissue stability and balance during surgery. They used optical, electromagnetic and inertial sensors, run on Arduino, to give surgeons real-time information for objective decisions. I was involved in the design (CAD in Solid Edge), manufacturing and experiments. The work, supported by our industry partner Johnson &amp; Johnson, led to priority patent filings and government funding to start a startup.</p>
 
     <h3>The modular implant</h3>
@@ -88,6 +109,18 @@
   - images/old/research-11.jpg
   - images/old/research-12.jpg
   - images/old/research-09.jpg
+  captions:
+  - 'The applicator''s technical drawing, with a section view and a render.'
+  - 'An exploded assembly drawing of the applicator, with its parts list.'
+  - 'An early prototype applicator on a test stand in the lab.'
+  - 'The applicator taken apart: spring, patch attach, barrel and printed parts.'
+  - 'The finished applicator in hand.'
+  - 'The finished applicator next to a ruler.'
+  - 'Drawing of the threaded collar, with section views and renders.'
+  - 'Drawing of the replaceable patch attach, with section views.'
+  - 'A patch''s microprojections under the microscope.'
+  - 'The applicator on its test stand in the lab.'
+  - 'The experiment setup on the lab bench.'
   body: '<p>The Nanopatch is a microneedle research medical device that delivers therapeutics into the upper layers of the skin, and can also pull biomarkers out from within the skin. I designed this applicator for my PhD, with help from Neil to make sure it could actually be made in the workshop.</p>
 
     <h3>The clever bit</h3>
@@ -117,6 +150,13 @@
   - images/old/3d-modelling-30.jpg
   - images/old/3d-modelling-31.png
   - images/old/3d-modelling-32.png
+  captions:
+  - 'A visor for my Indigo 5.01 bike headlight.'
+  - 'The Ultegra 6770 offset bracket for the Focus Izalco.'
+  - 'A squib backplate.'
+  - 'Another squib backplate, with a channel for the wires.'
+  - 'A squib backplate seen from the front.'
+  - 'An enclosure for the Arduino MKR Zero.'
   body: '<p>Some quick drawings for various hobby projects, which show the range of things I draw and 3D print:</p>
 
     <ul><li>a visor for my Indigo 5.01 bike headlight;</li><li>an Ultegra 6770 offset bracket for the Focus Izalco, because the battery hit the 25 mm tyres at the chainstay;</li><li>various squib backplates;</li><li>an Arduino MKR Zero enclosure.</li></ul>'
@@ -202,6 +242,10 @@
   - images/old/3d-modelling-00.jpg
   - images/old/portfolio-09.jpg
   - images/old/portfolio-10.jpg
+  captions:
+  - 'A seaside promenade.'
+  - 'The cover of the WTOS house style guide.'
+  - 'A patent figure of the implant assembly, with its parts numbered.'
   body: '<p>Here are some of the things I''ve designed over countless hours. I find drawing these parts quite therapeutic. Rounding off certain edges spreads the stress better from an engineering point of view, but it also adds an elegant look. I pay particular attention to concentric radius corners and how they contrast with square faces. A lot of my inspiration comes from Apple products from the 2000s, which I think were the pinnacle of product engineering design.</p>
 
     <p>Because many of the things I design and make are load-bearing, I run static and dynamic FEA simulations on the models to check they hold up under the right conditions. Most of them are research-grade medical devices and bike components, and I often add electronics, usually Arduino, to make them do something clever.</p>'
@@ -247,6 +291,9 @@
   images:
   - images/old/research-07.jpg
   - images/old/research-06.jpg
+  captions:
+  - 'Fitting curves to research data on screen.'
+  - 'My desk during the PhD, covered in notes.'
   body: ''
 - id: holiday-planner
   updated: '2026-12-02'
@@ -288,6 +335,14 @@
   - images/old/3d-modelling-24.jpg
   - images/old/3d-modelling-25.jpg
   - images/old/3d-modelling-26.jpg
+  captions:
+  - 'The 3D printed Stewart platform, small enough to hold between two fingers.'
+  - 'The platform with its sensors, next to a multimeter.'
+  - 'The platform wired up to the electronics for testing.'
+  - 'A CAD render of the Stewart platform.'
+  - 'FEA of the platform under load, with the constraints and forces shown.'
+  - 'The FEA stress plot of the platform.'
+  - 'The FEA stress plot from another angle.'
   body: '<p>An FEA simulation of a reverse unibody Stewart platform, for use in an instrumented hip implant. Strain gauges on the beams measure the tiny deformations when force is applied to the artificial hip joint. In this configuration, the device can measure three principal forces and moments, with temperature compensation for the strain gauges.</p>
 
     <p>The simulation was key to designing a geometry that could handle forces from 0 to 150 N. I ran it in Siemens Solid Edge.</p>'
@@ -304,6 +359,10 @@
   - images/old/special-effects-01.jpg
   - images/old/behind-the-lens-29.jpg
   - images/old/special-effects-02.jpg
+  captions:
+  - 'Before: a clean set of scrubs, with six bullet hit squibs rigged underneath.'
+  - 'After: six bullet hits, with blood still running down the scrubs.'
+  - 'Posing for the YouTube cover; the squibs had already gone off.'
   related:
   - blood-squibs
   body: '<p>Just for fun: a clean set of scrubs rigged with six bullet hit squibs.</p>
@@ -325,6 +384,9 @@
   images:
   - images/old/in-front-of-the-lens-10.jpg
   - images/old/in-front-of-the-lens-09.jpg
+  captions:
+  - 'The down jacket before it was rigged.'
+  - 'The down jacket with the sleeves off, ready for rigging.'
   related:
   - blood-squibs
   body: '<p>One of my favourite looks: down feathers bursting out of the bullet hole, followed by a stream of fake blood.</p>

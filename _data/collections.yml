@@ -58,6 +58,27 @@
     - images/old/wtos-hvo-jersey-16.jpg
     - images/old/wtos-hvo-jersey-17.jpg
     - images/old/wtos-hvo-jersey-18.jpg
+    captions:
+    - 'A mockup of the jersey, on the beach.'
+    - 'Another beach mockup of the kit.'
+    - 'A mockup with the bike, in front of the mountains.'
+    - 'A studio mockup of the kit.'
+    - 'A mockup of the kit off-road, in the forest.'
+    - 'The front of the kit.'
+    - 'The back of the kit.'
+    - 'Inspiration: the band across Australia''s national kit.'
+    - 'Inspiration: the French national team kit.'
+    - 'Inspiration: Delft Blue pottery.'
+    - 'Inspiration: the Belgian national team kit.'
+    - 'Inspiration: the Spanish national champion''s kit.'
+    - 'The Delft Blue tower, with the bike for scale.'
+    - 'A wall of Delft Blue plates.'
+    - 'The quote printed inside: ''Mannen, ik train me suf'', from Tim Krabbé''s De Renner.'
+    - 'Picking the blues from the Pantone swatches.'
+    - 'Colour option: Pantone 279 C with 280 C.'
+    - 'Colour option: Pantone 279 C with 281 C.'
+    - 'Colour option: Pantone 279 C with 282 C.'
+    - 'The Vermarc design sheet for the jersey.'
     video: ''
     vertical: false
     scene: x,Creative,bp
@@ -97,6 +118,12 @@
     - images/old/wtos-concept-01.jpg
     - images/old/wtos-concept-02.jpg
     - images/old/wtos-concept-03.jpg
+    captions:
+    - 'A studio mockup of the concept kit.'
+    - 'A mockup of the concept kit by a canal.'
+    - 'A mockup of the concept kit in the mountains.'
+    - 'A mockup of the concept kit at the café stop.'
+    - 'A mockup of the concept kit out on the road.'
     video: ''
     vertical: false
     scene: x,Creative,bp
@@ -122,6 +149,16 @@
     - images/old/tno-05.jpg
     - images/old/tno-06.jpg
     - images/old/tno-07.jpg
+    captions:
+    - 'A mockup of the TNO kit in the office.'
+    - 'Another office mockup of the kit.'
+    - 'A studio mockup of the TNO kit.'
+    - 'The men''s and women''s cuts side by side.'
+    - 'A mockup of the kit on the indoor trainer.'
+    - 'A mockup of the kit outside the office.'
+    - 'The front of the kit.'
+    - 'The back of the kit.'
+    - 'The TNO logo on the kit''s blue-to-orange gradient.'
     video: ''
     vertical: false
     scene: x,Creative,bp
@@ -156,6 +193,17 @@
     - images/old/uqcc-kit-06.jpg
     - images/old/uqcc-kit-07.jpg
     - images/old/uqcc-kit-08.jpg
+    captions:
+    - 'A mockup of the UQCC kit under the jacarandas.'
+    - 'Another jacaranda mockup of the kit.'
+    - 'A mockup of the kit on the road, in the mountains.'
+    - 'A studio mockup of the UQCC kit.'
+    - 'A mockup of the kit on a gravel track.'
+    - 'The UQCC kit''s design sheet.'
+    - 'Technical specifications: the jersey, front.'
+    - 'Technical specifications: the jersey, back.'
+    - 'Technical specifications: the bib shorts, front.'
+    - 'Technical specifications: the bib shorts, back.'
     video: ''
     vertical: false
     scene: x,Creative,bp
@@ -205,6 +253,28 @@
     - images/old/uq-corporate-kit-17.jpg
     - images/old/uq-corporate-kit-18.jpg
     - images/old/uq-corporate-kit-19.jpg
+    captions:
+    - 'A mockup of the UQ corporate kit under the jacarandas.'
+    - 'A mockup of the kit in the park.'
+    - 'A studio mockup of the purple kit.'
+    - 'A mockup of the kit on a forest road, from behind.'
+    - 'A studio mockup of the black kit.'
+    - 'The team in the finished kit.'
+    - 'The purple jersey, front.'
+    - 'The bib shorts, side.'
+    - 'The bib shorts, other side.'
+    - 'The purple jersey, back.'
+    - 'The jersey pattern pieces, laid out for production.'
+    - 'The bib short and sleeve pattern pieces.'
+    - 'The purple camouflage pattern.'
+    - 'The black camouflage pattern.'
+    - 'The white camouflage pattern.'
+    - 'The black kit: jersey, bib shorts and skinsuit.'
+    - 'The black jersey, front.'
+    - 'The black jersey, back.'
+    - 'The black bib shorts, front and back.'
+    - 'The design brief sheet for the first candidate.'
+    - 'The alternative colour palette.'
     video: ''
     vertical: false
     scene: x,Creative,bp
@@ -245,6 +315,27 @@
     - images/old/bcc-kit-16.jpg
     - images/old/bcc-kit-17.jpg
     - images/old/bcc-kit-18.jpg
+    captions:
+    - 'A mockup of the Brisbane kit in the forest.'
+    - 'Another forest mockup of the kit.'
+    - 'A mockup of the kit on a coastal road.'
+    - 'A mockup of the kit by the sea, from behind.'
+    - 'A mockup of the kit out on the road.'
+    - 'The front of the kit.'
+    - 'The back of the kit.'
+    - 'A second version of the kit, front.'
+    - 'Inspiration: the foyer of Brisbane City Hall.'
+    - 'Inspiration: the City Hall mosaic medallion.'
+    - 'Inspiration: the meander border in the City Hall floor tiles.'
+    - 'Inspiration: the rosette border in the floor tiles.'
+    - 'Inspiration: a close-up of the meander mosaic.'
+    - 'Inspiration: City Hall''s council chamber.'
+    - 'The meander pattern, redrawn.'
+    - 'The scale pattern, redrawn.'
+    - 'The rosette border, redrawn in the city''s blue and yellow.'
+    - 'The medallion, redrawn in the city''s blue and yellow.'
+    - 'The first design, with the City Hall motifs.'
+    - 'The second design, with the ''Cycling Brisbane'' lettering.'
     video: ''
     vertical: false
     scene: x,Creative,bp
@@ -283,6 +374,10 @@
     - images/old/graphic-design-03.jpg
     - images/old/graphic-design-04.jpg
     - images/old/house-style-design-00.jpg
+    captions:
+    - 'The cover of the WTOS house style guide.'
+    - 'The logo usage page of the guide.'
+    - 'A view over the forest to the hills.'
     video: ''
     vertical: false
     scene: x,Creative,bp
@@ -305,6 +400,9 @@
     images:
     - images/old/graphic-design-05.jpg
     - images/old/custom-bike-name-stickers-00.jpg
+    captions:
+    - 'A name sticker on my top tube.'
+    - 'The flower fields in the Dutch bulb country.'
     video: ''
     vertical: false
     scene: x,Creative,bp
@@ -323,6 +421,10 @@
     - images/old/graphic-design-07.jpg
     - images/old/graphic-design-08.jpg
     - images/old/graphic-design-09.jpg
+    captions:
+    - 'A research poster on vaccine delivery through the skin.'
+    - 'A research poster on dermatological diffusion and fluorescence lifetime.'
+    - 'The research poster on soft tissue tension and balancing in hip arthroplasty.'
     video: ''
     vertical: false
     scene: x,Creative,bp
@@ -903,6 +1005,10 @@
     - images/old/cycling-01.jpg
     - images/old/in-front-of-the-lens-03.jpg
     - images/old/wanderlust-19.jpg
+    captions:
+    - 'With the bike on a balcony, mountains behind.'
+    - 'The club jersey, in a studio shot.'
+    - 'A selfie on a climb in the Dolomites.'
     video: ''
     vertical: false
     scene: day,47
