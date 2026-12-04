@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6M2XBCJ3TP"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-6M2XBCJ3TP');</script>
+<script>/* Google Analytics only loads after the visitor clicks Accept in the cookie banner */
+window.sjLoadGA=function(){if(window.sjGA)return;window.sjGA=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-6M2XBCJ3TP';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-6M2XBCJ3TP',{anonymize_ip:true})};
+try{if(localStorage.getItem('sjCookies')==='yes')sjLoadGA()}catch(e){}</script>
 
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0E1D33">
 <meta charset="utf-8">
