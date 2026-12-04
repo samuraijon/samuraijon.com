@@ -758,7 +758,7 @@
   unit: effects
   shape: portrait
   illustration: x,Effects,bp
-  image: images/old/portfolio-12.jpg
+  image: 'images/film-effects-card.jpg'
   link: ''
   intro: I've got a great passion for creating realistic and dramatic effects, from explosive blood squibs to careful costume preparation. Here I share the process behind these stunts, and how I combine my engineering knowledge with an eye for aesthetics and creativity to bring a bit of cinematic magic to life.
   layout: feature
