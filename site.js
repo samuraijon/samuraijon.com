@@ -428,3 +428,12 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
 (()=>{const fit=()=>{const c=[...document.querySelectorAll('.hsglance>.hsbox')];if(!c.length)return;c.forEach(x=>x.style.minHeight='');const m=Math.max(...c.map(x=>x.offsetHeight));c.forEach(x=>x.style.minHeight=m+'px')};addEventListener('load',fit);addEventListener('resize',fit);setTimeout(fit,800)})();
 /* tint stops at the top of the header title */
 (()=>{const set=()=>document.querySelectorAll('.hero').forEach(h=>{const t=h.querySelector('h1');if(!t)return;const r=h.getBoundingClientRect(),q=t.getBoundingClientRect();if(r.height)h.style.setProperty('--tt',Math.max(0,r.bottom-q.top)+'px')});addEventListener('load',set);addEventListener('resize',set);setTimeout(set,800);setTimeout(set,2500)})();
+/* phones: the Portfolio tile caption flows around the v button, which sits in the bottom-right corner of the text */
+(()=>{const cards=[...document.querySelectorAll('.hub6 a.p')];if(!cards.length)return;const mq=matchMedia('(max-width:600px)');
+ const lay=()=>cards.forEach(a=>{const b=a.querySelector('.body'),p=b&&b.querySelector('p'),h=a.querySelector('.harr');if(!p||!h)return;
+  let sp=p.querySelector('.hsp');
+  if(!mq.matches){if(h.parentElement!==b)b.appendChild(h);sp&&sp.remove();a.classList.remove('hwrap');return}
+  a.classList.add('hwrap');if(!sp){sp=document.createElement('span');sp.className='hsp';p.prepend(sp)}if(h.parentElement!==p)sp.after(h);
+  const tb=()=>{const r=document.createRange();let m=0;p.childNodes.forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){r.selectNodeContents(n);[...r.getClientRects()].forEach(q=>m=Math.max(m,q.bottom))}});return m-p.getBoundingClientRect().top};
+  sp.style.height='0px';h.style.display='none';let t=tb();h.style.display='';for(let i=0;i<4;i++){sp.style.height=Math.max(0,Math.round(t-h.offsetHeight))+'px';const t2=tb();if(Math.abs(t2-t)<1)break;t=t2}});
+ lay();addEventListener('resize',lay);document.fonts&&document.fonts.ready.then(lay);addEventListener('load',lay)})();
