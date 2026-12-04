@@ -776,6 +776,24 @@
 
     I''ve made a few videos, mainly for work and research, but now I want to do more on YouTube: detailed tutorials, vlogs and presentations on travel, cycling, languages, special effects and more.'
   items:
+  - title: 'Blood squib test: a simulated injury'
+    caption: 'Behind the scenes of a practical blood squib test, through a winter parka.'
+    category: Reels
+    vertical: true
+    video: https://www.youtube.com/shorts/ic58ao3TNfg
+    images:
+    - https://i.ytimg.com/vi/ic58ao3TNfg/hqdefault.jpg
+    story_url: project#squib-test-parka
+    scene: day,47
+  - title: 'Four squibs through a jacket'
+    caption: 'A pilot test: an actor''s jacket rigged with four blood squibs and blown open.'
+    category: Reels
+    vertical: true
+    video: https://www.youtube.com/shorts/ugDbqKxl0ts
+    images:
+    - https://i.ytimg.com/vi/ugDbqKxl0ts/hqdefault.jpg
+    story_url: project#jacket-pilot-test
+    scene: day,47
   - title: Cycling club reel
     caption: Short-form reels for my cycling club, with a custom sting at the end.
     category: Reels
@@ -919,6 +937,8 @@
     related:
     - six-hits
     - jacket-blowout
+    - squib-test-parka
+    - jacket-pilot-test
     image: images/old/special-effects-02.jpg
     lead_position: 50% 38%
     captions:
