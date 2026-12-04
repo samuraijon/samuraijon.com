@@ -375,6 +375,10 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  const nv=document.getElementById('nav'),hc=document.createElement('button');hc.type='button';hc.className='hclose lbx';hc.setAttribute('aria-label','Close section');hc.innerHTML=document.querySelector('.fold .fclose')?.innerHTML||'×';
  if(nv){const ul=nv.querySelector('ul'),li=document.createElement('li');li.className='hcli';li.appendChild(hc);(ul||nv).appendChild(li)}
  const sync=()=>document.body.classList.toggle('fold-open',folds.some(f=>f.classList.contains('open')));
+ /* phones: the Portfolio menu pill's v turns into × while a section is open, and tapping it closes the section */
+ const pl=document.querySelector('#nav .dd > a.nl'),phone=matchMedia('(max-width:600px)');
+ if(pl){const ch=pl.querySelector('.chev');if(ch&&!pl.querySelector('.xchev')){const x=ch.cloneNode(true);x.classList.remove('chev');x.classList.add('xchev');x.innerHTML='<path d="M3 3l6 6M9 3L3 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>';ch.after(x)}
+  pl.addEventListener('click',e=>{const f=folds.find(x=>x.classList.contains('open'));if(phone.matches&&f){e.preventDefault();e.stopImmediatePropagation();pl.parentElement.classList.remove('open');pl.setAttribute('aria-expanded','false');close(f)}},true)}
  hc.addEventListener('click',()=>{const f=folds.find(x=>x.classList.contains('open'));if(f)close(f)});
  document.addEventListener('click',e=>{const c=e.target.closest('.fclose');if(c){e.preventDefault();close(c.closest('.fold'));return}
   const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');

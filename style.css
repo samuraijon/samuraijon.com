@@ -1147,3 +1147,20 @@ body[data-page=home] .hero .scene.dim::after{display:none}
 
 /* phones: while a portfolio section is open, only its own card stays; the rest come back when it closes */
 @media (max-width:600px){body.fold-open [data-open]:not(.on){display:none}}
+/* open section, tablet and desktop: × sits on the title row, blurb lines up with the title */
+@media(min-width:601px){
+ html body .fold .wrap{position:relative}
+ html body .fold .fclose{top:0!important;right:0}
+ html body .fold .sec-head{padding-right:64px;align-items:baseline}
+ html body .fold .sec-head>p{margin-top:0}
+}
+/* phones: an open section replaces the whole Portfolio panel; the menu's v becomes × to close it */
+@media(max-width:600px){
+ html body.fold-open #hub{display:none}
+ html body.fold-open .top .hcli{display:none!important}
+ html body.fold-open .top .dd .xchev{display:inline-block}
+ html body.fold-open .top .dd .chev{display:none}
+}
+
+html body .top .dd .xchev{display:none;width:12px;height:12px;flex:none;margin-left:6px}
+@media(max-width:600px){html body.fold-open .top .dd .xchev{display:inline-block}}
