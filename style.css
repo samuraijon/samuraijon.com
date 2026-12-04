@@ -1196,3 +1196,9 @@ html body .top .dd .xchev{display:none;width:12px;height:12px;flex:none;margin-l
 }
 /* narrow window with a mouse: the Portfolio dropdown still opens on hover */
 @media(max-width:600px) and (hover:hover){html body .top .dd:hover .sub{display:flex!important;left:0!important;right:auto!important;max-width:calc(100vw - 40px)}}
+@media(max-width:600px){
+ html body .hub6 a.hwrap .body p::after{display:none!important}
+ html body .hub6 a.hwrap .body p{display:flow-root}
+ html body .hub6 a.hwrap .hsp{float:right;width:0}
+ html body .hub6 a.hwrap .body p .harr{position:static!important;float:right;clear:right;margin:4px 0 0 8px;translate:none!important}
+}
