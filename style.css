@@ -1462,3 +1462,10 @@ html body .hero .down:active{border-color:transparent;background:var(--glow) bor
 @media(max-width:700px){html body .hero .down{bottom:60px}}
 /* Projects & experiments: two cards at 1/2, then three at 1/3, then the Show all bar */
 @media(min-width:861px){html body #pfeat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}html body #pfeat>*{grid-column:span 2}html body #pfeat>:nth-child(-n+2){grid-column:span 3}}
+/* phones: the v button sits in the card's bottom-right corner at every width; the caption fills the rest of the card and wraps round it (a float pushed to the bottom by a spacer, no script) */
+@media(max-width:600px){
+ html body .hub6 a.hwrap{display:flex!important;flex-direction:column}
+ html body .hub6 a.hwrap .body{flex:1 1 auto;display:flex!important;flex-direction:column}
+ html body .hub6 a.hwrap .body p{flex:1 1 auto;display:flow-root}
+ html body .hub6 a.hwrap .hsp{float:right;width:0;height:calc(100% - 38px)!important}
+}

@@ -114,8 +114,8 @@ function fitMinis(root){root.querySelectorAll('.minis .mini').forEach(m=>{const 
 addEventListener('resize',()=>document.querySelectorAll('.more').forEach(fitMinis));
 const pf=document.getElementById('pfeat');
 if(pf){
- const feat=projects.filter(p=>p.featured).slice(0,5),rest=projects.filter(p=>!feat.includes(p));
- pf.innerHTML=feat.map(pCard).join('');
+ const pcols=cols.filter(c=>c.section==='projects'),feat=projects.filter(p=>p.featured).slice(0,5-pcols.length),rest=projects.filter(p=>!feat.includes(p));
+ pf.innerHTML=pcols.map(c=>`<a class="p" href="collection#${esc(c.id)}"><div class="art">${pic(c.illustration,c.image,c.title)}</div><div class="body"><div class="meta"><span class="k">${esc(c.category||'Film effects')}</span><span class="tag">${(c.items||[]).length} articles</span></div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`).join('')+feat.map(pCard).join('');
  more(document.getElementById('pmore'),rest,p=>`project#${esc(p.id)}`,p=>p.status,p=>pic(bpOf(p),p.image,''));
 }
 const ifeat=document.getElementById('ifeat');
@@ -125,7 +125,7 @@ if(ifeat){
  more(document.getElementById('imore'),rest,p=>p.body?`project#${esc(p.id)}`:'',()=>'',p=>pic(p.illustration,p.image,''));
 }
 const cb=document.getElementById('cbento');
-if(cb){const cf=cols.slice(0,3),cr=cols.slice(3);cb.innerHTML=cf.map((c,i)=>{const n=c.unit?(c.items||[]).length:0;return `<a class="tile${i===0?' big':''}" href="${esc(c.link||'collection#'+c.id)}"><div class="scene">${pic(c.illustration,c.image,c.title)}</div><div class="cap">${n?`<span class="count">${n} ${esc(c.unit)}</span>`:''}<h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`}).join('');more(document.getElementById('cmore'),cr,c=>c.link||'collection#'+c.id,()=>'',c=>pic(c.illustration,c.image,''));}
+if(cb){const cm=cols.filter(c=>c.section!=='projects'),cf=cm.slice(0,3),cr=cm.slice(3);cb.innerHTML=cf.map((c,i)=>{const n=c.unit?(c.items||[]).length:0;return `<a class="tile${i===0?' big':''}" href="${esc(c.link||'collection#'+c.id)}"><div class="scene">${pic(c.illustration,c.image,c.title)}</div><div class="cap">${n?`<span class="count">${n} ${esc(c.unit)}</span>`:''}<h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`}).join('');more(document.getElementById('cmore'),cr,c=>c.link||'collection#'+c.id,()=>'',c=>pic(c.illustration,c.image,''));}
 
 /* collection gallery with a viewer that opens over the page */
 const gal=document.getElementById('gal');
@@ -155,7 +155,7 @@ if(gal){
   col=cols.find(c=>c.id===location.hash.slice(1)&&!c.link)||cols.find(c=>!c.link);if(!col)return;window.__page={file:'collections',kind:'c',id:col.id};
   const t=document.getElementById('dtitle'),l=document.getElementById('dlead');
   if(t)t.textContent=col.title;if(l)l.textContent=col.summary;document.title=col.title+' | Dr Jonathan Wei';
-  setCrumb([['Portfolio','./#portfolio'],['Creative media','./#creative']],col.title);
+  setCrumb([['Portfolio','./#portfolio'],col.section==='projects'?['Projects & experiments','./#projects']:['Creative media','./#creative']],col.title);
   {const hr=document.getElementById('drec');if(hr){const fd=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};const r=[col.page_id?`Page ID ${col.page_id}`:'',`Revision ${col.revision||1}`,col.updated?`Last updated ${fd(String(col.updated))}`:''].filter(Boolean);hr.innerHTML=r.map(x=>`<span>${esc(x)}</span>`).join('');hr.hidden=false}}
   const hs=document.querySelector('.hero .scene');if(hs)hs.innerHTML=col.hero?`<img src="${esc(col.hero)}" alt="">`:pic(col.illustration,col.image);
   const gi=document.getElementById('gintro');const paras=t=>String(t||'').split(/\n\s*\n/).map(p=>{p=p.trim();return p.startsWith('### ')?`<h3>${esc(p.slice(4))}</h3>`:`<p>${esc(p)}</p>`}).join('');window.__gcat=()=>{if(!gi)return;const ci=(col.cat_intros||{})[cur];gi.innerHTML=paras(ci||col.intro);gi.hidden=!(ci||col.intro)};window.__gcat();
@@ -224,7 +224,7 @@ if(dEl){
   const gal=all2.length>1?`<div class="dgal">${all2.map((x,k)=>`<button type="button" class="dzoom" data-k="${k}" aria-label="Enlarge photo ${k+1} of ${all2.length}">${img(x)}</button>`).join('')}</div>`:'';
   const rel=(p.related||[]).map(id=>all.find(x=>x.id===id)).filter(Boolean);
   const rcard=r=>`<a class="p rcard" href="project#${esc(r.id)}"><div class="art">${pic(r.kind==='k'?'x,Creative,bp':bpOf(r),r.image||(r.images||[])[0],r.title)}</div><div class="body"><h3>${esc(r.title)}</h3><p>${esc(r.summary||r.caption||'')}</p></div></a>`;
-  const crumbs=r=>[['Portfolio','./#portfolio'],...(r.kind==='p'?[['Projects & experiments','./#projects']]:r.kind==='i'?[['Personal interests & adventures','./#interests']]:r.kind==='s'?[['Services & consulting','services']]:r.kind==='k'?[['Creative media','./#creative'],[r.col.title,'collection#'+r.col.id]]:[])];
+  const crumbs=r=>[['Portfolio','./#portfolio'],...(r.kind==='p'?[['Projects & experiments','./#projects']]:r.kind==='i'?[['Personal interests & adventures','./#interests']]:r.kind==='s'?[['Services & consulting','services']]:r.kind==='k'?[r.col.section==='projects'?['Projects & experiments','./#projects']:['Creative media','./#creative'],[r.col.title,'collection#'+r.col.id]]:[])];
   setCrumb(crumbs(p),p.title);
   const relH=rel.length?`<div class="dgrp"><h3 class="dsideh">${'Related articles'}</h3><div class="rcards">${rel.map(rcard).join('')}</div></div>`:'';
   const lg=(p.logos||[]).length?`${p.logos_title?`<h3 class="lt" style="margin:28px 0 10px">${esc(p.logos_title)}</h3>`:''}<div class="logos" style="margin-top:18px">${p.logos.map(x=>img(x,'')).join('')}</div>`:'';
@@ -504,10 +504,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   let sp=p.querySelector('.hsp');
   if(!mq.matches){if(h.parentElement!==b)b.appendChild(h);sp&&sp.remove();a.classList.remove('hwrap');return}
   a.classList.add('hwrap');if(!sp){sp=document.createElement('span');sp.className='hsp';p.prepend(sp)}if(h.parentElement!==p)sp.after(h);
-  const tb=()=>{const r=document.createRange();let m=0;p.childNodes.forEach(n=>{if(n.nodeType===3&&n.textContent.trim()){r.selectNodeContents(n);[...r.getClientRects()].forEach(q=>m=Math.max(m,q.bottom))}});return m-p.getBoundingClientRect().top};
-  sp.style.height='0px';h.style.display='none';let t=tb();h.style.display='';for(let i=0;i<4;i++){sp.style.height=Math.max(0,Math.round(t-h.offsetHeight))+'px';const t2=tb();if(Math.abs(t2-t)<1)break;t=t2}});
- /* second pass: rows share a height, so drop every button to the bottom-right corner of its card */
- if(mq.matches)cards.forEach(a=>{const p=a.querySelector('.body p'),h=a.querySelector('.harr'),sp=p&&p.querySelector('.hsp');if(!sp)return;const pb=parseFloat(getComputedStyle(a.querySelector('.body')).paddingBottom)||12,cs=parseFloat(getComputedStyle(h).marginTop)||0;const avail=a.getBoundingClientRect().bottom-1-pb-p.getBoundingClientRect().top-h.offsetHeight-cs;const was=sp.style.height,h0=a.getBoundingClientRect().height;if(avail>parseFloat(was)){sp.style.height=Math.floor(avail)+'px';if(a.getBoundingClientRect().height>h0+.5)sp.style.height=was}});/* never let the button push its card taller */
+  sp.style.height=''});
 };
  lay();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;lay()}});/* phones resize the height when the address bar shows or hides: only a width change re-lays the tiles */document.fonts&&document.fonts.ready.then(lay);addEventListener('load',lay)})();
 

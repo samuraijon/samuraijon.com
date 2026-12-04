@@ -748,6 +748,8 @@
   group_sections: true
   default_filter: Outdoors
 - id: film-effects
+  section: projects
+  category: SFX engineering
   updated: '2026-12-04'
   page_id: 504
   hero: images/banners/special-effects.jpg
