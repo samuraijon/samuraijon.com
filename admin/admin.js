@@ -376,6 +376,7 @@ const save = async () => {
     const files = [...pending.keys()].filter(k => used.includes(k)).map(k => ({ path: k, b64: pending.get(k).b64 }));
     for (const [path, f] of Object.entries(cache)) {
       if (path === '__done' || !f.dirty) continue;
+      if (f.fm && f.fm.page_id) { f.fm.revision = (+f.fm.revision || 1) + 1; f.fm.updated = new Date().toISOString().slice(0, 10) }
       files.push({ path, text: f.yaml ? dumpYaml(f.yaml) : f.fm ? '---\n' + dumpYaml(f.fm) + '---\n' + f.body : f.body });
     }
     if (files.length) await commit(files, `Edit ${(p && record()?.title) || fileOfPage()} (admin mode)`);

@@ -1,4 +1,5 @@
 - id: graphic-design
+  updated: '2026-12-04'
   page_id: 501
   hero: images/banners/graphic-and-digital-design.jpg
   title: Graphic and digital design
@@ -31,6 +32,7 @@
     The kit images are drawn in Illustrator, processed in Photoshop and then rendered with generative AI for presentation. Samples of the raw design files are on each kit''s page.'
   items:
   - id: wtos-hvo-jersey
+    updated: '2026-12-04'
     page_id: 301
     title: WTOS Delft Hans van Os Trophy leader's jersey
     caption: A modern take on the club's vintage black and yellow kits, with Delft Blue patterns. Made with Vermarc.
@@ -84,6 +86,7 @@
     - label: Initial design proposal (slides)
       url: https://docs.google.com/presentation/d/1C9rRwAhcRVLdeoy1U6NO6ZK125OfSzssH42W3sp2Gfk/present
   - id: wtos-concept
+    updated: '2026-12-04'
     page_id: 302
     title: WTOS Delft team kit concept
     caption: How the leader’s jersey design language could carry over to the full team kit in sky blue.
@@ -104,6 +107,7 @@
       <p class="note">Some images are renders, processed in Photoshop and/or with AI for presentation.</p>'
     links: []
   - id: tno-kit
+    updated: '2026-12-04'
     page_id: 303
     title: TNO cycling kit
     caption: An updated kit for the TNO cycling group, in line with the new TNO house style. Made with 36 Cycling.
@@ -136,6 +140,7 @@
     - label: Draft presentation (PDF)
       url: https://drive.google.com/file/d/1naFdZAjUlmn33CRE9FWh6x0MabJx7_8h/view
   - id: uqcc-kit
+    updated: '2026-12-04'
     page_id: 304
     title: UQ Cycling Club kit
     caption: 'A design competition entry: Queensland maroon, sky blue and navy, with a women’s kit in rose pink.'
@@ -173,6 +178,7 @@
     - label: Submitted handout and slides (PDF)
       url: https://drive.google.com/file/d/1Y9UnYPbnSouGChOjUZyqG_XNBQmrrygi/view
   - id: uq-corporate-kit
+    updated: '2026-12-04'
     page_id: 305
     title: UQ corporate team kit
     caption: Jacaranda purple and a V-shaped chevron for UQ’s team in the Mt Coot-tha Burn.
@@ -213,6 +219,7 @@
     - label: Design proposal (PDF)
       url: https://drive.google.com/file/d/1SP7oUBmmXjUn7T5gvtOUcfeVbCyrc8Du/view
   - id: bcc-kit
+    updated: '2026-12-04'
     page_id: 306
     title: Brisbane City Council Riders Wrap kit
     caption: Blue and yellow, with patterns from Brisbane City Hall. A competition entry promoting active transport.
@@ -256,6 +263,7 @@
     - label: Submitted slides (PDF)
       url: https://drive.google.com/file/d/1Bs7ADdHICOUEywOEBRUCGo4xAiGBvnGb/view
   - id: house-style
+    updated: '2026-12-03'
     title: My own house style
     caption: 'The house style behind Ronin Design and all my websites: colours, glow, type, grid, frames and buttons.'
     category: House styles
@@ -266,6 +274,7 @@
     scene: dawn,29
     link: house-style
   - id: wtos-house-style
+    updated: '2026-12-04'
     page_id: 307
     title: WTOS Delft house style guide
     caption: 'A draft house style for the club: logos, colours, typography, tone of voice and templates.'
@@ -288,6 +297,7 @@
     - label: View the draft guide
       url: https://docs.google.com/presentation/d/1FEBVZIcQesNny6DX7dSjYJkfEwsmswXHr_6tOKlTKX8/present
   - id: bike-name-stickers
+    updated: '2026-12-04'
     page_id: 308
     title: Bike name stickers
     caption: Simple graphics, clean type and durable materials, for maximum prominence on the frame.
@@ -304,6 +314,7 @@
     links: []
     link: frametag
   - id: posters
+    updated: '2026-12-04'
     page_id: 309
     title: Scientific posters
     caption: Conference posters in Illustrator and Photoshop, in each institution’s house style.
@@ -341,6 +352,7 @@
     Stickers: 'Name stickers for bikes: your name and flag, clean type and tough materials. Simple on purpose, so it''s readable at a glance and doesn''t clutter the frame.'
     Posters: Conferences are my excuse to go all out in Illustrator and Photoshop. People still remember my slides for being pretty, which I'll take. I usually work within the institution's house style and graphics, and just make them look better.
 - id: photography
+  updated: '2026-12-04'
   page_id: 502
   hero: images/banners/behind-the-lens.jpg
   title: Photography
@@ -634,6 +646,7 @@
   group_sections: true
   default_filter: Outdoors
 - id: videos
+  updated: '2026-12-04'
   page_id: 503
   hero: images/banners/content-creation.jpg
   title: Videos & reels
@@ -726,6 +739,7 @@
     vertical: false
     scene: dawn,61
 - id: film-effects
+  updated: '2026-12-04'
   page_id: 504
   hero: images/banners/special-effects.jpg
   title: Film effects & stunts
@@ -851,6 +865,7 @@
     updated: '2026-12-04'
   layout: wide
 - id: social-media
+  updated: '2026-12-02'
   page_id: 505
   hero: images/banners/content-creation.jpg
   title: Social media & community
@@ -879,6 +894,7 @@
     I''m a strong supporter of open-source content and open science, and I''ve benefited a lot from Wikipedia. To give back, I edit existing articles with small fixes, corrections and updates, upload photos, and occasionally write new articles, such as the ones on cycling kits, cycling jerseys, bullet hit squibs and dead character costumes.'
   items:
   - id: social-media
+    updated: '2026-12-02'
     page_id: 312
     title: Social media & community
     caption: Brand ambassador, subreddit moderator, Wikipedia editor and content creator.
@@ -892,6 +908,7 @@
     scene: day,47
     body: '<p>What happens to all the photos and videos: curated, edited and published, from Instagram reels to YouTube. I also give back to the communities I learn from.</p><h3>Canyon and Specialized brand ambassador</h3><p>Representing two of the bike brands I ride, on the road and online.</p><h3>Reddit moderator</h3><p>I help moderate the Canyon and Specialized subreddits and r/Delft, and answer questions on cycling, life abroad, research and pets.</p><h3>Wikipedia editor</h3><p>I wrote the articles on cycling kit, cycling jersey, bullet hit squibs and dead character costumes, and modelled and shot open-source photos for them.</p><h3>Instagram</h3><p>Holiday spam highlights, mostly bikes, travel and cats.</p><p>Find me as <a href="https://www.reddit.com/user/samuraijon">u/samuraijon</a> on Reddit and <a href="https://instagram.com/mecharoo">@mecharoo</a> on Instagram and YouTube.</p>'
 - id: comp-card
+  updated: '2026-12-04'
   page_id: 506
   hero: images/banners/in-front-of-the-lens.jpg
   title: Model comp card

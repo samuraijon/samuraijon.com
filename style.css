@@ -1340,7 +1340,7 @@ html body .gintro{max-width:calc((100% - 2 * var(--colgap)) / 3 * 2 + var(--colg
 .hero .hrec{display:flex;flex-wrap:wrap;gap:4px 20px;margin:16px 0 0;font:400 14px/1.4 "DINish",sans-serif;color:rgb(255 255 255/.85);text-shadow:0 1px 2px rgba(8,30,70,.35)}
 .hero .hrec[hidden]{display:none}
 /* home: the photo block sits under the paragraph (columns 2 and 3) */
-@media(min-width:861px){html body .hshots{width:calc((100% - 2 * var(--colgap)) / 3 * 2 + var(--colgap));margin:36px 0 0 auto}}
+@media(min-width:861px){html body .hshots{width:calc((100% - 2 * var(--colgap)) / 3 * 2 + var(--colgap));margin:36px auto 0}}
 /* article pages: main column 2/3, side column 1/3, both anchored to the grid */
 html body .dart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--colgap);row-gap:40px;align-items:start}
 html body .dart>.dmain{grid-column:1 / 3;max-width:none}

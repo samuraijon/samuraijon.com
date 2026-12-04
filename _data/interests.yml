@@ -1,4 +1,5 @@
 - id: racing
+  updated: '2026-12-04'
   page_id: 201
   hero: images/banners/cycling.jpg
   title: Racing and club riding
@@ -83,6 +84,7 @@
   - images/old/cycling-39.png
   logos_title: The bikes I ride regularly
 - id: europe
+  updated: '2026-12-04'
   page_id: 202
   hero: images/banners/wanderlust.jpg
   title: Cycling across Europe
@@ -144,6 +146,7 @@
 
     <p>Alpe d''Huez in 2016 and 2024, and the Col du Galibier in 2016, 2020 and 2024.</p>'
 - id: australia
+  updated: '2026-12-02'
   page_id: 203
   title: Riding in Australia
   featured: true
@@ -161,6 +164,7 @@
   - images/old/cycling-03.jpg
   body: <p>I started cycling in Brisbane, riding to uni before joining the University of Queensland Cycling Club and working my way up from C grade to A grade. I still join UQCC's morning training whenever I'm back in Australia, gathering at the bike racks I designed.</p>
 - id: cats
+  updated: '2026-12-04'
   page_id: 204
   hero: images/banners/other-interests.jpg
   title: Cats I've met on the road
@@ -192,6 +196,7 @@
   - images/old/other-interests-20.jpg
   body: <p>When I'm on a cycling trip, I often stumble upon cats and feel the need to stop and pet them. European cats are so friendly, and they're everywhere, especially on the islands.</p>
 - id: coffee
+  updated: '2026-12-04'
   page_id: 205
   hero: images/banners/other-interests.jpg
   title: Coffee enthusiast
@@ -229,6 +234,7 @@
   - images/old/graphic-design-06.jpg
   body: <p>A great coffee stop is a must on any ride, whether it's a piccolo in Australia, a cortado in Spain, a noisette in France, a pingo in Portugal or an espresso macchiato in Italy.</p>
 - id: languages
+  updated: '2026-12-04'
   page_id: 206
   hero: images/banners/languages.jpg
   title: Languages
@@ -265,6 +271,7 @@
   - images/old/languages-02.jpg
   - images/old/languages-03.jpg
 - id: bananas
+  updated: '2026-12-04'
   page_id: 207
   hero: images/banners/other-interests.jpg
   title: I travel for bananas
@@ -294,6 +301,7 @@
   - images/old/other-interests-38.jpg
   body: <p>I travel for bananas. I think the ones from the Canary Islands are the best I've had so far, though the boutique ladyfinger bananas in Australia come close. I also collect the stickers that come on bananas!</p>
 - id: parkrun
+  updated: '2026-12-04'
   page_id: 208
   hero: images/banners/other-interests.jpg
   title: Parkrun
@@ -319,6 +327,7 @@
   - images/old/other-interests-86.jpg
   body: <p>I just love the concept of parkrun. The formula is so simple and scalable, I love the community feel, and it's just long (or short) enough for a cyclist who hates running to show up almost every Saturday. My first one at Ashgrove happened to be its 400th, and it's a pretty course 🤓</p>
 - id: cooking-baking
+  updated: '2026-12-04'
   page_id: 209
   hero: images/banners/other-interests.jpg
   title: Cooking and baking
@@ -336,6 +345,7 @@
   - images/old/other-interests-70.jpg
   body: <p>I cook my own food almost every day, and when I have the time, I'll bake something nice.</p>
 - id: guitar-piano
+  updated: '2026-12-04'
   page_id: 210
   hero: images/banners/other-interests.jpg
   title: Guitar and piano
@@ -348,6 +358,7 @@
   - images/old/other-interests-64.jpg
   body: <p>I play the guitar and the piano. I taught myself piano from YouTube, and picked up the guitar back at uni.</p>
 - id: drone-flying
+  updated: '2026-12-03'
   page_id: 211
   hero: images/banners/other-interests.jpg
   title: Drone flying
@@ -366,6 +377,7 @@
   - images/old/behind-the-lens-05.jpg
   - images/old/behind-the-lens-06.jpg
 - id: wanderlust
+  updated: '2026-12-04'
   page_id: 212
   hero: images/banners/wanderlust.jpg
   title: Wanderlust
