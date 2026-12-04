@@ -80,7 +80,7 @@ if(pxEls.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 /* pictures: an uploaded photo, or the illustration until then */
 const pic=(sc,src,alt='')=>{if(src)return img(src,alt);const [v,sd,rd]=String(sc||'day,31').split(',');return rd==='bp'?blueprint(sd):scene(v||'day',+sd||7,rd!=='0')};
 /* breadcrumb above the page title: where this page sits in the portfolio */
-const crumbHTML=(trail,here)=>trail.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).concat(`<span aria-current="page">${esc(here)}</span>`).join('<span class="sep" aria-hidden="true">›</span>');
+const crumbHTML=(trail,here)=>trail.map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join('<span class="sep" aria-hidden="true">›</span>');
 const setCrumb=(trail,here)=>{const c=document.getElementById('dcrumb');if(c)c.innerHTML=crumbHTML(trail,here)};window.setCrumb=setCrumb;
 const statusCls=s=>/In development|Active/.test(s)?' live':s==='Planned'?' plan':'';
 const projects=D.projects||[],interests=D.interests||[],cols=D.collections||[];
@@ -207,7 +207,8 @@ if(dEl){
   const back=isI?'<a href="./#interests">Back to interests and adventures</a>':isK?`<a href="collection#${esc(p.col.id)}">Back to ${esc(p.col.title.toLowerCase())}</a>`:'<a href="./#projects">Back to projects and experiments</a>';
   const meta=isS?'':isI?((p.stats||[]).length?`<div class="stats">${p.stats.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''):'';
   const text=body?`<div class="prose" style="margin-top:14px">${body}</div>`:isI||isK?`<p style="margin-top:14px">${esc(p.summary)}</p>`:`<p style="margin-top:14px">${esc(p.summary)} The full write-up, photos and video go here.</p>`;
-  const links=(p.links||[]).length?`<ul class="ticks">${p.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>`:'';
+  const ext='<svg class="extl" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const links=(p.links||[]).length?`<ul class="dlinks">${p.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}${ext}<span class="vh"> (opens in a new tab)</span></a></li>`).join('')}</ul>`:'';
   /* article layout: lead photo, the story with photos between its sections, related pages beside it; everything opens in the photo viewer */
   const all2=[cover,...imgs.filter(x=>x!==cover)].filter(Boolean);window.__dimgs=all2;let used=cover?1:0;
   const caps0=p.captions||[],capOf=src=>{const i=(p.images||[]).indexOf(src);return i>-1?(caps0[i]||''):(src===p.image?(p.image_caption||caps0[0]||''):'')};window.__dcaps=all2.map(capOf);
@@ -225,8 +226,9 @@ if(dEl){
   const lead=cover?`<figure class="dfig dlead" style="--lp:${esc(p.lead_position||'50% 30%')}"><button type="button" class="dzoom" data-k="0" aria-label="Enlarge photo 1 of ${all2.length}">${pic(sc,cover,p.title)}</button>${capOf(cover)?`<figcaption>${esc(capOf(cover))}</figcaption>`:''}</figure>`:`<figure class="dfig dlead">${pic(sc,'',p.title)}</figure>`;
   /* a small document record: page ID, revision and last update, like a controlled document */
   const fmt=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
-  const rec=[p.page_id?`Page ID ${p.page_id}`:'',`Revision ${p.revision||1}`,p.updated?`Last updated ${fmt(String(p.updated))}`:'',(p.kind==='p'||p.kind==='k')&&p.category?`Category: ${p.category}`:'',p.kind==='p'&&p.status?`Status: ${p.status}`:''].filter(Boolean);
-  {const hr=document.getElementById('drec');if(hr){hr.innerHTML=rec.map(x=>`<span>${esc(x)}</span>`).join('');hr.hidden=false}}
+  const rec=[p.page_id?`Page ID ${p.page_id}`:'',`Revision ${p.revision||1}`,p.updated?`Last updated ${fmt(String(p.updated))}`:''].filter(Boolean);
+  const tags=[(p.kind==='p'||p.kind==='k')&&p.category?['Category',p.category,'']:null,p.kind==='p'&&p.status?['Status',p.status,statusCls(p.status)]:null].filter(Boolean);
+  {const hr=document.getElementById('drec');if(hr){hr.innerHTML=rec.map(x=>`<span>${esc(x)}</span>`).join('');hr.hidden=false;let tg=document.getElementById('dtags');if(!tg){tg=document.createElement('p');tg.id='dtags';tg.className='htags';hr.before(tg)}tg.innerHTML=tags.map(([k,v,c])=>`<span class="htag${c}"><small>${k}</small>${esc(v)}</span>`).join('');tg.hidden=!tags.length}}
   const side=(relH?`<div class="dside-rel">${relH}</div>`:'')+(links?`<div class="dgrp"><h3 class="dsideh">Links</h3>${links}</div>`:'');
   dEl.className='wrap dart'+(side?'':' solo');
   dEl.innerHTML=`<div class="dmain">${meta}${lead}${relH?`<div class="drel-m">${relH}</div>`:''}${story}${lg}${extra}</div>${side?`<aside class="dside">${side}</aside>`:''}`;
@@ -243,7 +245,7 @@ const tgr=(el,data)=>{if(el)el.innerHTML=(data||[]).map(g=>`<div class="tg"><h3>
 tgr(tg,D.tools);tgr(document.getElementById('interestgrid'),D.interests_icons);
 /* simple photo viewer for any page gallery */
 (()=>{const d=document.createElement('dialog');d.className='lb pv';d.innerHTML='<div class="lbin"><button class="lbx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="lbnav prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lbstage"><div class="lbm" style="--ar:3/2"></div></div><button class="lbnav next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lbcap"><span class="lbn"></span></div></div>';document.body.appendChild(d);
- let L=[],k=0;const m=d.querySelector('.lbm'),n=d.querySelector('.lbn');let CAP=null;const show=()=>{m.innerHTML=img(L[k]);n.textContent=(k+1)+' / '+L.length+(CAP&&CAP[k]?'   '+CAP[k]:'')};
+ let L=[],k=0;const m=d.querySelector('.lbm'),n=d.querySelector('.lbn');let CAP=null;const show=()=>{m.innerHTML=img(L[k]);const c=CAP&&CAP[k];n.innerHTML=`<b>Photo ${k+1} of ${L.length}</b>${c?`<span>${esc(c)}</span>`:''}`};
  const open=(list,i)=>{L=list;k=i;show();d.showModal()};window.__pv=open;
  d.querySelector('.lbx').onclick=()=>d.close();d.querySelector('.prev').onclick=()=>{k=(k-1+L.length)%L.length;show()};d.querySelector('.next').onclick=()=>{k=(k+1)%L.length;show()};
  d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')d.querySelector('.prev').click();if(e.key==='ArrowRight')d.querySelector('.next').click()});
@@ -526,7 +528,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  document.addEventListener('sj:rendered',()=>setTimeout(run,0));run()})();
 
 /* pages without their own trail: Home > page */
-(()=>{const c=document.getElementById('dcrumb');if(!c)return;const h=()=>{if(c.innerHTML.trim())return;const t=(document.querySelector('.hero h1')||{}).textContent||document.title;c.innerHTML=`<a href="./">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">${String(t).replace(/[<&>]/g,'')}</span>`};document.addEventListener('sj:rendered',h);setTimeout(h,0)})();
+(()=>{const c=document.getElementById('dcrumb');if(!c)return;const h=()=>{if(c.innerHTML.trim())return;const t=(document.querySelector('.hero h1')||{}).textContent||document.title;c.innerHTML=`<a href="./">Home</a>`};document.addEventListener('sj:rendered',h);setTimeout(h,0)})();
 
 /* page record for pages without their own data: Page ID, revision, last updated from the page's front matter */
 (()=>{const hr=document.getElementById('drec');if(!hr||!hr.hidden||!hr.dataset.pid)return;const d=hr.dataset.upd;let u='';try{u=d?new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):''}catch(e){u=d}

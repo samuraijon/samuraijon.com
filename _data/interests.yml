@@ -77,6 +77,43 @@
   - images/old/portfolio-02.jpg
   - images/old/portfolio-03.jpg
   - images/old/cycling-08.jpg
+  captions:
+  - 'A club ride, lined up by the sea.'
+  - 'With the bike, mountains and a lake behind.'
+  - 'Riding a gravel track with friends.'
+  - 'In the bunch on a club ride.'
+  - 'Out of the saddle on a gravel climb.'
+  - 'Descending a hairpin on a mountain road.'
+  - 'Racing through a corner in the bunch.'
+  - 'Climbing a mountain road.'
+  - 'A café stop.'
+  - 'A quick stop in a mountain village.'
+  - 'At the top of a pass.'
+  - 'A bike wrapped in polka dots at the office.'
+  - 'The bike by the windmills in the Dutch polder.'
+  - 'In the Grand Tour photo frame, high in the Alps.'
+  - 'Climbing up a volcano road.'
+  - 'With friends at the Cormet de Roselend signpost.'
+  - 'On the podium after a race.'
+  - 'The bike under the jacaranda trees by the lake.'
+  - 'The bike in an office atrium.'
+  - 'At a viewpoint over the valley.'
+  - 'A selfie next to a bike sculpture.'
+  - 'Racing in the bunch.'
+  - 'A quick fix by the roadside.'
+  - 'The bike at a viewpoint over a green valley.'
+  - 'The bike at the top, with the road snaking down the valley.'
+  - 'Two of the bikes at home.'
+  - 'Out on a ride in town.'
+  - 'In the club kit.'
+  - 'A group ride along the coast.'
+  - 'The team at the top of the climb.'
+  - 'A rest on the grass.'
+  - 'On the front of the group.'
+  - 'A sunset ride through the polder.'
+  - 'On the Grand-Place in Brussels.'
+  - 'Racing in a breakaway, with the race motorbike behind.'
+  - 'The bikes on their wall rack at home.'
   logos:
   - images/old/cycling-36.png
   - images/old/cycling-37.png
@@ -132,6 +169,42 @@
   - images/old/graphic-design-00.jpg
   - images/old/other-interests-00.jpg
   - images/old/in-front-of-the-lens-17.jpg
+  captions:
+  - 'The great cols, one sign after another.'
+  - 'The bike at the top of three different passes.'
+  - 'Watching the race go by, in the crowd.'
+  - 'At the roadside, waiting for the race.'
+  - 'The bunch racing past on the cobbles.'
+  - 'With the bike at the Eiffel Tower.'
+  - 'Alpe d''Huez, eight years apart.'
+  - 'The same spot, years apart.'
+  - 'A quick stop in a mountain village.'
+  - 'At the top of a pass.'
+  - 'A bike wrapped in polka dots at the office.'
+  - 'The bike by the windmills in the Dutch polder.'
+  - 'In the Grand Tour photo frame, high in the Alps.'
+  - 'Climbing up a volcano road.'
+  - 'With friends at the Cormet de Roselend signpost.'
+  - 'At a tripoint, with the German, Dutch and Belgian flags.'
+  - 'A border stone in the fields.'
+  - 'Another Grand Tour photo frame, by the lake.'
+  - 'Flags at a border crossing.'
+  - 'A group ride, stopped at a monument.'
+  - 'Crossing into the Netherlands.'
+  - 'Crossing into Luxembourg, with signs to Wiltz, Clervaux and Bastogne.'
+  - 'Crossing into France at Clavière.'
+  - 'Crossing into Italy.'
+  - 'Crossing into Germany.'
+  - 'Crossing into Belgium.'
+  - 'Crossing into Slovakia.'
+  - 'Crossing into Hungary.'
+  - 'Crossing into Austria.'
+  - 'Crossing into Slovenia.'
+  - 'The Calpe sign, with the Peñón de Ifach behind.'
+  - 'With my poster at a conference.'
+  - 'A mountain panorama.'
+  - 'A coast road between the mountains and the sea.'
+  - 'A still from a guitar video.'
   body: '<p>I believe the Schengen Area is one of Europe''s greatest achievements. One of my favourite things to do is ride to EU land border crossings. It still amazes me that you can just roll across the border into another country. Standing where three countries meet, for example, is where different cultures and histories come together, and I think that''s really cool. I love taking photos at them too; they remind me how big and diverse the world is, and how much is left to explore.</p>
 
     <h3>Border crossings I''ve ridden to</h3>
@@ -162,6 +235,12 @@
   - images/old/kit-design-00.jpg
   - images/old/3d-modelling-02.jpg
   - images/old/cycling-03.jpg
+  captions:
+  - 'Racing through a corner in the bunch.'
+  - 'The bike under the jacaranda trees by the lake.'
+  - 'The bike on a beachfront path lined with palms.'
+  - 'Bikes parked in one of the racks.'
+  - 'In the bunch on a club ride.'
   body: <p>I started cycling in Brisbane, riding to uni before joining the University of Queensland Cycling Club and working my way up from C grade to A grade. I still join UQCC's morning training whenever I'm back in Australia, gathering at the bike racks I designed.</p>
 - id: cats
   updated: '2026-12-04'
@@ -194,6 +273,27 @@
   - images/old/other-interests-18.jpg
   - images/old/other-interests-19.jpg
   - images/old/other-interests-20.jpg
+  captions:
+  - 'A ginger cat on the path, saying hello.'
+  - 'A grey cat stopping me mid-ride.'
+  - 'A black cat getting a pat.'
+  - 'A cat curled up on the couch.'
+  - 'A cat crossing the bike path.'
+  - 'A black cat on the wall above the bike.'
+  - 'A black and white cat on a bench.'
+  - 'A black cat resting next to the bike.'
+  - 'A ginger cat checking out the wheel.'
+  - 'A black and white cat by the bike.'
+  - 'A tortoiseshell cat on the cycle path.'
+  - 'A cat on the windowsill above the bike.'
+  - 'A tabby rubbing against my leg.'
+  - 'A black cat asleep in the courtyard, next to the bike.'
+  - 'A tuxedo cat on the red cycle path.'
+  - 'A tuxedo cat waiting by the door.'
+  - 'A fluffy tabby enjoying a scratch.'
+  - 'A tabby greeting me at the bike.'
+  - 'A black cat on the road.'
+  - 'A tabby on the cycle path.'
   body: <p>When I'm on a cycling trip, I often stumble upon cats and feel the need to stop and pet them. European cats are so friendly, and they're everywhere, especially on the islands.</p>
 - id: coffee
   updated: '2026-12-04'
@@ -232,6 +332,33 @@
   - images/old/other-interests-62.jpg
   - images/old/other-interests-63.jpg
   - images/old/graphic-design-06.jpg
+  captions:
+  - 'A coffee and an almond croissant, with the helmet on the table.'
+  - 'A cappuccino in the sun, with the club at the next table.'
+  - 'Coffee and milk on a sunny terrace.'
+  - 'A flat white, a banana and a croissant: the classic ride fuel.'
+  - 'An almond croissant with the coffee.'
+  - 'A cortado and a pastry with the club.'
+  - 'A coffee stop with the whole bunch.'
+  - 'Coffee and Black Forest cake.'
+  - 'A flat white and chocolate cake.'
+  - 'Coffee and a croissant, with the bike right there.'
+  - 'A latte with a frangipani flower.'
+  - 'A cappuccino and an iced coffee.'
+  - 'A Christmas ride coffee, with a Santa hat on the helmet.'
+  - 'A cortado and a pastry, with the bike and helmet.'
+  - 'Latte art in a big cup.'
+  - 'A small coffee and a pastry.'
+  - 'Coffee and croissants for the group.'
+  - 'An almond croissant and a pot of tea.'
+  - 'Two flat whites.'
+  - 'Two coffees and muffins.'
+  - 'A coffee next to the café''s chalkboard sign.'
+  - 'Latte art in an orange cup.'
+  - 'A coffee stop in town.'
+  - 'Two flat whites and brownies.'
+  - 'A cortado and a banana.'
+  - 'An espresso with a view over the lake and the mountains.'
   body: <p>A great coffee stop is a must on any ride, whether it's a piccolo in Australia, a cortado in Spain, a noisette in France, a pingo in Portugal or an espresso macchiato in Italy.</p>
 - id: languages
   updated: '2026-12-04'
@@ -270,6 +397,10 @@
   - images/old/languages-01.jpg
   - images/old/languages-02.jpg
   - images/old/languages-03.jpg
+  captions:
+  - 'A temple in Taiwan.'
+  - 'The bike by the flower fields in the Dutch bulb country.'
+  - 'With the bike at the Eiffel Tower.'
 - id: bananas
   updated: '2026-12-04'
   page_id: 207
@@ -299,6 +430,25 @@
   - images/old/other-interests-36.jpg
   - images/old/other-interests-37.jpg
   - images/old/other-interests-38.jpg
+  captions:
+  - 'A roadside banana stall, with the bike parked in front.'
+  - 'Bananas growing on the plant.'
+  - 'Bananas at the market.'
+  - 'A bunch of small bananas on the café table.'
+  - 'A market stall piled high with bananas.'
+  - 'A banana plantation.'
+  - 'A travel banana, ready for the flight.'
+  - 'Lady finger bananas at the shop.'
+  - 'Bananas and other tropical fruit on display.'
+  - 'A banana break by the water.'
+  - 'Today''s haul of bananas.'
+  - 'A banana flower.'
+  - 'A banana tree in the supermarket: a stand of hanging bunches.'
+  - 'Small green bananas on display.'
+  - 'An extra-long banana.'
+  - 'Bananas at the supermarket.'
+  - 'Bananas, ripe and green.'
+  - 'A stack of bananas at the market.'
   body: <p>I travel for bananas. I think the ones from the Canary Islands are the best I've had so far, though the boutique ladyfinger bananas in Australia come close. I also collect the stickers that come on bananas!</p>
 - id: parkrun
   updated: '2026-12-04'
@@ -325,6 +475,21 @@
   - images/old/other-interests-84.jpg
   - images/old/other-interests-85.jpg
   - images/old/other-interests-86.jpg
+  captions:
+  - 'A parkrun with the city skyline behind.'
+  - 'A parkrun along the water.'
+  - 'An early morning parkrun path.'
+  - 'Runners gathering at the start.'
+  - 'Running the path under the bridge.'
+  - 'Post-run smiles with friends.'
+  - 'The briefing before the start.'
+  - 'Runners gathering in the park.'
+  - 'The start, with the volunteers in their high-vis vests.'
+  - 'Waiting for the start under the trees.'
+  - 'Running along the river, with the city behind.'
+  - 'A treat after the run.'
+  - 'A table of post-run snacks.'
+  - 'Runners lining up in the park.'
   body: <p>I just love the concept of parkrun. The formula is so simple and scalable, I love the community feel, and it's just long (or short) enough for a cyclist who hates running to show up almost every Saturday. My first one at Ashgrove happened to be its 400th, and it's a pretty course 🤓</p>
 - id: cooking-baking
   updated: '2026-12-04'
@@ -343,6 +508,13 @@
   - images/old/other-interests-68.jpg
   - images/old/other-interests-69.jpg
   - images/old/other-interests-70.jpg
+  captions:
+  - 'Biscuits in the oven.'
+  - 'A box of fresh biscuits.'
+  - 'Biscuits cooling on the tray.'
+  - 'Biscuits stacked up, with the next batch ready to go in.'
+  - 'Biscuits boxed up to share.'
+  - 'More boxes of biscuits.'
   body: <p>I cook my own food almost every day, and when I have the time, I'll bake something nice.</p>
 - id: guitar-piano
   updated: '2026-12-04'
@@ -356,6 +528,8 @@
   image: images/old/other-interests-64.jpg
   images:
   - images/old/other-interests-64.jpg
+  captions:
+  - 'A still from a guitar video.'
   body: <p>I play the guitar and the piano. I taught myself piano from YouTube, and picked up the guitar back at uni.</p>
 - id: drone-flying
   updated: '2026-12-03'
@@ -376,6 +550,12 @@
   - images/old/behind-the-lens-04.jpg
   - images/old/behind-the-lens-05.jpg
   - images/old/behind-the-lens-06.jpg
+  captions:
+  - 'A panorama over snowy peaks.'
+  - 'A panorama down the valley.'
+  - 'A panorama over the green alpine pastures.'
+  - 'A panorama of the mountains and the road below.'
+  - 'The bikes at the top, with the view behind.'
 - id: wanderlust
   updated: '2026-12-04'
   page_id: 212
@@ -404,3 +584,12 @@
   - images/old/wanderlust-01.jpg
   - images/old/about-00.jpg
   - images/old/portfolio-04.jpg
+  captions:
+  - 'Standing on the border line, marked in the street.'
+  - 'Climbing under the cliffs.'
+  - 'A selfie in the Dolomites.'
+  - 'A selfie above the vineyards.'
+  - 'The departures board, planning the next trip.'
+  - 'The map of everywhere I''ve ridden.'
+  - 'A road through the alpine meadows.'
+  - 'A frozen waterfall in winter.'

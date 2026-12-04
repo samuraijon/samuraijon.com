@@ -1398,3 +1398,30 @@ html body .hero.short .txt{padding-top:calc(var(--navh,80px) + 32px)}
 html body .wrap.two.t21>:first-child p{max-width:none}
 html body .pv .lbn{white-space:normal;display:block;line-height:1.45}
 @media(max-width:700px){html body .lb .lbcap{padding:14px 16px 70px!important;min-height:0}}
+/* card captions run the full width of the card (phones still wrap round the v button) */
+html body .p .body p{max-width:none}
+/* fold section heads: caption starts on the second third like every other section; the close button sits outside the grid */
+html body .fold .sec-head{padding-right:0}html body .fold .sec-head>p{padding-right:64px}
+/* breadcrumb and side-column links: the underline is the glow */
+.hero .hcrumb a,.crumbs a{background:var(--glow) 0 100%/0 2px no-repeat}
+.hero .hcrumb a:hover,.hero .hcrumb a:focus-visible,.crumbs a:hover,.crumbs a:focus-visible{background-size:100% 2px}
+/* category and status: glass pills on their own row under the record line */
+.hero .htags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.hero .htags[hidden]{display:none}
+.hero .htag{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:rgb(255 255 255/.16);border:1.5px solid rgb(255 255 255/.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:600 14px/1 "DINish",sans-serif}
+.hero .htag small{font:400 12px/1 "DINish",sans-serif;opacity:.8}
+.hero .htag.live{border-color:#9be7b4}.hero .htag.plan{border-color:#ffd38a}
+/* external links in the side column */
+.dlinks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dlinks a{display:inline-flex;align-items:center;gap:6px;font-size:17px;color:var(--ink);text-decoration:none;background:linear-gradient(var(--frame),var(--frame)) 0 100%/100% 2px no-repeat,var(--glow) 0 100%/0 2px no-repeat;padding-bottom:2px}
+.dlinks a:hover,.dlinks a:focus-visible{background-size:100% 2px,100% 2px;outline:none}
+.dlinks .extl{flex:none;opacity:.7}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* viewer: photo number, then its caption */
+html body .pv .lbn b{display:block;font:600 14px/1.3 "DINish",sans-serif;color:#9fb3d1;margin-bottom:4px}
+html body .pv .lbn span{display:block;font-size:17px;line-height:1.45;color:#fff}
+/* related cards on phones: picture is the left half of the card, 16:10 */
+@media(max-width:860px){html body .drel-m .rcard{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start}html body .drel-m .rcard .art{aspect-ratio:16/10!important;height:auto!important;min-height:0!important}html body .drel-m .rcard .art img,html body .drel-m .rcard .art svg{width:100%;height:100%;object-fit:cover;aspect-ratio:16/10}html body .drel-m .rcard .body p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+html body .p .body h3{max-width:none}
+@media(max-width:860px){html body .drel-m .rcard .body h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body .drel-m .rcard .body p{-webkit-line-clamp:2}}
+.hero .htags{margin:16px 0 0}.hero .htags+.hrec{margin-top:12px}
