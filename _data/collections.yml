@@ -975,53 +975,33 @@
     - 'An arrow hit on a down vest: the arrow stays in, and the vest dents where it lands.'
     revision: 3
     updated: '2026-12-04'
+  status: Ongoing
 - id: videos
   updated: '2026-12-04'
   page_id: 503
   hero: images/banners/content-creation.jpg
   title: Videos & reels
-  summary: 'Where all the photos and videos end up: edited and published as reels and YouTube videos.'
+  summary: 'My editing work: reels, YouTube videos and the stings and graphics that go with them.'
   unit: videos
   shape: video
   illustration: dawn,44,0
   image: images/old/portfolio-11.jpg
   link: ''
-  filters:
-  - Reels
-  - Talks
-  - On camera
-  intro: 'What do I do with all the photos and videos I take? I curate a small portion and publish them on various platforms, from short Instagram reels to longer YouTube videos. I also build personal websites, like this one.
+  filters: []
+  intro: 'I shoot, edit and publish my own videos, from short Instagram reels to longer YouTube videos, editing in Premiere Pro and After Effects, with photos in Lightroom and Photoshop. I also build websites, like this one.
 
 
     ### Short-form videos
 
 
-    So far I''ve mostly posted scenic travel shots, focused on outdoor adventures and cycling. I''ve also made a few reels for my cycling club and have been experimenting with the format. The sting at the end of the reels took quite some time to make, but I think it looks great, and once it''s made it works on every reel.
+    So far I''ve mostly edited scenic travel shots, focused on outdoor adventures and cycling, plus a few reels for my cycling club. The sting at the end of the reels took quite some time to make, but I think it looks great, and once it''s made it works on every reel.
 
 
     ### Long-form videos
 
 
-    I''ve made a few videos, mainly for work and research, but now I want to do more on YouTube: detailed tutorials, vlogs and presentations on travel, cycling, languages, special effects and more.'
+    I''ve made a few videos, mainly for work and research, and now I want to do more on YouTube: tutorials, vlogs and behind-the-scenes series on travel, cycling, languages and special effects.'
   items:
-  - title: 'Blood squib test: a simulated injury'
-    caption: 'Behind the scenes of a practical blood squib test, through a winter parka.'
-    category: Reels
-    vertical: true
-    video: https://www.youtube.com/shorts/ic58ao3TNfg
-    images:
-    - https://i.ytimg.com/vi/ic58ao3TNfg/hqdefault.jpg
-    story_url: project#squib-test-parka
-    scene: day,47
-  - title: 'Four squibs through a jacket'
-    caption: 'A pilot test: an actor''s jacket rigged with four blood squibs and blown open.'
-    category: Reels
-    vertical: true
-    video: https://www.youtube.com/shorts/ugDbqKxl0ts
-    images:
-    - https://i.ytimg.com/vi/ugDbqKxl0ts/hqdefault.jpg
-    story_url: project#jacket-pilot-test
-    scene: day,47
   - title: Cycling club reel
     caption: Short-form reels for my cycling club, with a custom sting at the end.
     category: Reels
@@ -1054,38 +1034,6 @@
     video: https://www.youtube.com/watch?v=dXLKyJVrb4c
     vertical: false
     scene: day,47
-  - title: ISMIT 2021 conference talk
-    caption: An online conference presentation from the pandemic years.
-    category: Talks
-    images:
-    - https://i.ytimg.com/vi/_Jjj2pIRZag/hqdefault.jpg
-    video: https://www.youtube.com/watch?v=_Jjj2pIRZag
-    vertical: false
-    scene: night,5,0
-  - title: Explain your research
-    caption: 'A research explainer competition entry: fifth at university level.'
-    category: Talks
-    images:
-    - https://i.ytimg.com/vi/I5Qm_UX6knI/hqdefault.jpg
-    video: https://www.youtube.com/watch?v=I5Qm_UX6knI
-    vertical: false
-    scene: night,5,0
-  - title: Explain your research, global round
-    caption: Tenth worldwide. The ultimate cringe fest to win a prize.
-    category: Talks
-    images:
-    - https://i.ytimg.com/vi/f26rVGMsohc/hqdefault.jpg
-    video: https://www.youtube.com/watch?v=f26rVGMsohc
-    vertical: false
-    scene: night,5,0
-  - title: Dutch language course video
-    caption: Acting in TU Delft’s free Dutch language course.
-    category: On camera
-    images:
-    - https://i.ytimg.com/vi/SL3fI-hKjj0/hqdefault.jpg
-    video: https://www.youtube.com/watch?v=SL3fI-hKjj0
-    vertical: false
-    scene: dawn,61
 - id: social-media
   updated: '2026-12-02'
   page_id: 505
@@ -1137,14 +1085,17 @@
   updated: '2026-12-04'
   page_id: 506
   hero: images/banners/in-front-of-the-lens.jpg
-  title: Model comp card
-  summary: 'Presenting to the camera: conferences, acting, and modelling as a cyclist.'
+  title: In front of the lens
+  summary: Modelling, acting and stunts, and presenting to the camera.
   unit: ''
-  shape: portrait
+  shape: landscape
   illustration: dawn,23,0
   image: images/old/portfolio-05.jpg
-  link: modelling
-  filters: []
+  link: ''
+  filters:
+  - Modelling
+  - Acting & stunts
+  - Presenting
   intro: 'I used to be very shy about public speaking. During my PhD, though, my supervisor''s "exposure therapy" had everyone get up and talk about their research to the group every week. That eventually got me speaking in public quite confidently. Now I love presenting my work, and I feel great afterwards, especially when everyone''s engaged.
 
 
@@ -1173,4 +1124,61 @@
 
 
     The ultimate cringe fest, to win a prize. There was an iPad up for grabs in one and prize money in the other. I won neither, but came fifth (university level) and tenth (global).'
-  items: []
+  items:
+  - title: Model comp card
+    caption: 'Sports and cycling modelling: measurements, specialities and bookings.'
+    category: Modelling
+    images:
+    - images/old/portfolio-05.jpg
+    link: modelling
+  - title: 'Blood squib test: a simulated injury'
+    caption: Behind the scenes of a practical blood squib test, through a winter parka.
+    category: Acting & stunts
+    vertical: true
+    video: https://www.youtube.com/shorts/ic58ao3TNfg
+    images:
+    - https://i.ytimg.com/vi/ic58ao3TNfg/hqdefault.jpg
+    story_url: project#squib-test-parka
+    scene: day,47
+  - title: Four squibs through a jacket
+    caption: 'A pilot test: an actor''s jacket rigged with four blood squibs and blown open.'
+    category: Acting & stunts
+    vertical: true
+    video: https://www.youtube.com/shorts/ugDbqKxl0ts
+    images:
+    - https://i.ytimg.com/vi/ugDbqKxl0ts/hqdefault.jpg
+    story_url: project#jacket-pilot-test
+    scene: day,47
+  - title: Dutch language course video
+    caption: Acting in TU Delft’s free Dutch language course.
+    category: Acting & stunts
+    images:
+    - https://i.ytimg.com/vi/SL3fI-hKjj0/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=SL3fI-hKjj0
+    vertical: false
+    scene: dawn,61
+  - title: ISMIT 2021 conference talk
+    caption: An online conference presentation from the pandemic years.
+    category: Presenting
+    images:
+    - https://i.ytimg.com/vi/_Jjj2pIRZag/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=_Jjj2pIRZag
+    vertical: false
+    scene: night,5,0
+  - title: Explain your research
+    caption: 'A research explainer competition entry: fifth at university level.'
+    category: Presenting
+    images:
+    - https://i.ytimg.com/vi/I5Qm_UX6knI/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=I5Qm_UX6knI
+    vertical: false
+    scene: night,5,0
+  - title: Explain your research, global round
+    caption: Tenth worldwide. The ultimate cringe fest to win a prize.
+    category: Presenting
+    images:
+    - https://i.ytimg.com/vi/f26rVGMsohc/hqdefault.jpg
+    video: https://www.youtube.com/watch?v=f26rVGMsohc
+    vertical: false
+    scene: night,5,0
+  group_sections: true

@@ -115,7 +115,7 @@ addEventListener('resize',()=>document.querySelectorAll('.more').forEach(fitMini
 const pf=document.getElementById('pfeat');
 if(pf){
  const pcols=cols.filter(c=>c.section==='projects'),feat=projects.filter(p=>p.featured).slice(0,5-pcols.length),rest=projects.filter(p=>!feat.includes(p));
- pf.innerHTML=pcols.map(c=>`<a class="p" href="collection#${esc(c.id)}"><div class="art">${pic(c.illustration,c.image,c.title)}</div><div class="body"><div class="meta"><span class="k">${esc(c.category||'Film effects')}</span><span class="tag">${(c.items||[]).length} articles</span></div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`).join('')+feat.map(pCard).join('');
+ pf.innerHTML=pcols.map(c=>`<a class="p" href="collection#${esc(c.id)}"><div class="art">${pic(c.illustration,c.image,c.title)}</div><div class="body"><div class="meta"><span class="k">${esc(c.category||'Film effects')}</span><span class="tag${statusCls(c.status)}">${esc(c.status||'Ongoing')}</span></div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`).join('')+feat.map(pCard).join('');
  more(document.getElementById('pmore'),rest,p=>`project#${esc(p.id)}`,p=>p.status,p=>pic(bpOf(p),p.image,''));
 }
 const ifeat=document.getElementById('ifeat');
@@ -530,7 +530,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  document.addEventListener('sj:rendered',()=>setTimeout(run,0));run()})();
 
 /* pages without their own trail: Home > page */
-(()=>{const c=document.getElementById('dcrumb');if(!c)return;const h=()=>{if(c.innerHTML.trim())return;const t=(document.querySelector('.hero h1')||{}).textContent||document.title;c.innerHTML=`<a href="./">Home</a>`};document.addEventListener('sj:rendered',h);setTimeout(h,0)})();
+(()=>{const c=document.getElementById('dcrumb');if(!c)return;const T={modelling:[['Portfolio','./#portfolio'],['Creative media','./#creative'],['In front of the lens','collection#comp-card']],frametag:[['Portfolio','./#portfolio'],['Startups','./#startup']],[redacted]:[['Portfolio','./#portfolio'],['Startups','./#startup']]};const key=location.pathname.split('/').pop().replace(/\.html$/,'');const h=()=>{if(c.innerHTML.trim())return;if(T[key]){c.innerHTML=T[key].map(([t,u])=>`<a href="${u}">${t}</a>`).join('<span class="sep" aria-hidden="true">›</span>');return}const t=(document.querySelector('.hero h1')||{}).textContent||document.title;c.innerHTML=`<a href="./">Home</a>`};document.addEventListener('sj:rendered',h);setTimeout(h,0)})();
 
 /* page record for pages without their own data: Page ID, revision, last updated from the page's front matter */
 (()=>{const hr=document.getElementById('drec');if(!hr||!hr.hidden||!hr.dataset.pid)return;const d=hr.dataset.upd;let u='';try{u=d?new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):''}catch(e){u=d}
