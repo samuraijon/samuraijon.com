@@ -366,7 +366,7 @@ const save = async () => {
         if (p.file === 'collections') { for (const c of f.yaml) { if (p.kind === 'c' && c.id === p.id) rec = c; const it = (c.items || []).find(x => x.id === p.id); if (p.kind === 'k' && it) rec = it } }
         else rec = f.yaml.find(x => x.id === p.id);
         if (!rec) throw new Error('Could not find this page in the data files.');
-        Object.assign(rec, edits); if (!rec.page_id) { const ids = f.yaml.flatMap(x => [x, ...(x.items || [])]).map(x => +x.page_id || 0); rec.page_id = Math.max(0, ...ids) + 1 } rec.revision = (+rec.revision || 1) + 1; rec.updated = new Date().toISOString().slice(0, 10); f.dirty = true; Object.assign(record() || {}, edits);
+        Object.assign(rec, edits); if (!rec.page_id) { const ids = f.yaml.flatMap(x => [x, ...(x.items || [])]).map(x => +x.page_id || 0); rec.page_id = Math.max(0, ...ids) + 1 } rec.revision = Math.floor(parseFloat(rec.revision) || 1) + 1; rec.updated = new Date().toISOString().slice(0, 10); f.dirty = true; Object.assign(record() || {}, edits);
       } else { const f = cache[fileOfPage()]; if (f && f.fm) { Object.assign(f.fm, edits); f.dirty = true } }
     }
     if (itemEdits.size) { const f = cache['_data/collections.yml']; f.yaml.forEach(c => (c.items || []).forEach(x => { const v = itemEdits.get(x.id || x.title); if (v) { x.images = v.images; x.title = v.title; if (v.caption || x.caption != null) x.caption = v.caption; f.dirty = true } })) }
@@ -376,7 +376,7 @@ const save = async () => {
     const files = [...pending.keys()].filter(k => used.includes(k)).map(k => ({ path: k, b64: pending.get(k).b64 }));
     for (const [path, f] of Object.entries(cache)) {
       if (path === '__done' || !f.dirty) continue;
-      if (f.fm && f.fm.page_id) { f.fm.revision = (+f.fm.revision || 1) + 1; f.fm.updated = new Date().toISOString().slice(0, 10) }
+      if (f.fm && f.fm.page_id) { f.fm.revision = Math.floor(parseFloat(f.fm.revision) || 1) + 1; f.fm.updated = new Date().toISOString().slice(0, 10) }
       files.push({ path, text: f.yaml ? dumpYaml(f.yaml) : f.fm ? '---\n' + dumpYaml(f.fm) + '---\n' + f.body : f.body });
     }
     if (files.length) await commit(files, `Edit ${(p && record()?.title) || fileOfPage()} (admin mode)`);
