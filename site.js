@@ -381,7 +381,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   if(isPhone()){document.documentElement.classList.add('fold-lock');pin();f.scrollTop=0;return}
   /* room below for the page to glide while the section is still growing; removed once it has grown */
   document.body.style.paddingBottom=innerHeight+'px';glide(()=>topOf(f),600);setTimeout(()=>{document.body.style.paddingBottom='';window.scrollTo({top:topOf(f),behavior:'instant'})},640)};
- const close=f=>{if(isPhone()&&f.classList.contains('open')){tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);f.classList.add('closing');setTimeout(()=>{f.classList.remove('open','closing');document.documentElement.classList.remove('fold-lock');sync();window.__navspy&&window.__navspy()},rm?0:340);return}
+ const close=f=>{if(isPhone()&&f.classList.contains('open')){tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);f.classList.add('closing');setTimeout(()=>{f.classList.remove('open','closing');document.documentElement.classList.remove('fold-lock');sync();window.__navspy&&window.__navspy()},rm?0:450);return}
   const y0=f.getBoundingClientRect().top;tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);
   /* reverse of opening: bring the Portfolio panel back without moving what you see, then fold the section shut while gliding up to it */
   document.body.classList.remove('fold-open');const dy=f.getBoundingClientRect().top-y0;if(dy)window.scrollTo({top:scrollY+dy,behavior:'instant'});
