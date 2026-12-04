@@ -1266,3 +1266,4 @@ html{scrollbar-gutter:stable}
 .slot .reel{width:100%}.reel>span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 /* phones: only the Portfolio pill in the top menu; About and Contact stay in the footer */
 @media(max-width:600px){html body #nav li:not(.dd):has(> a.nl[href^="about"]),html body #nav li:not(.dd):has(> a.nl[href^="contact"]){display:none!important}}
+@media(max-width:600px){html body .fold.open.closing{animation:foldOut .45s cubic-bezier(.8,0,.8,.2) forwards}}
