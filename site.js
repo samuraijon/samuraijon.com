@@ -444,7 +444,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  /* second pass: rows share a height, so drop every button to the bottom-right corner of its card */
  if(mq.matches)cards.forEach(a=>{const p=a.querySelector('.body p'),h=a.querySelector('.harr'),sp=p&&p.querySelector('.hsp');if(!sp)return;const pb=parseFloat(getComputedStyle(a.querySelector('.body')).paddingBottom)||12,cs=parseFloat(getComputedStyle(h).marginTop)||0;const avail=a.getBoundingClientRect().bottom-1-pb-p.getBoundingClientRect().top-h.offsetHeight-cs;if(avail>parseFloat(sp.style.height))sp.style.height=Math.floor(avail)+'px'});
 };
- lay();addEventListener('resize',lay);document.fonts&&document.fonts.ready.then(lay);addEventListener('load',lay)})();
+ lay();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;lay()}});/* phones resize the height when the address bar shows or hides: only a width change re-lays the tiles */document.fonts&&document.fonts.ready.then(lay);addEventListener('load',lay)})();
 
 /* every plain panel gets its own climb as a faint topo map: sections, Get in touch, footer and the frosted menu bar. Each page starts at a different climb so neighbouring pages differ */
 (()=>{const maps=['stelvio','soulor','galibier','teide','ventoux','oiz','tourmalet','coottha','alpedhuez','gavia','sacalobra','mortirolo','andermatt','zoncolan','dolomites'];
