@@ -21,7 +21,7 @@ if(nav){nav.innerHTML=`<a class="logo" href="./">Dr Jonathan <span>Wei</span></a
  const reel=nav.querySelector('.reel');
  if(reel&&page==='home'){const ids=['projects','creative','interests','services','startup'].map(i=>document.getElementById(i));const spans=[...reel.children];const slot=reel.parentElement;let last=-1;
   const set=k=>{if(k===last)return;last=k;slot.closest('a').classList.toggle('on',k>0);reel.style.transform=`translateY(${-k*100/spans.length}%)`;slot.style.width=spans[k].offsetWidth+'px'};
-  const spy=()=>{const y=(nav.offsetHeight||64)+60;let k=0;ids.forEach((s,i)=>{const fo=s&&s.closest('.fold');if(fo&&!fo.classList.contains('open'))return;if(s&&s.getBoundingClientRect().top<=y&&s.getBoundingClientRect().bottom>y)k=i+1});set(k)};
+  const spy=()=>{const y=(nav.offsetHeight||64)+60;let k=0;const oi=ids.findIndex(s=>s&&s.closest('.fold')?.classList.contains('open'));if(oi>-1){set(oi+1);return}ids.forEach((s,i)=>{const fo=s&&s.closest('.fold');if(fo&&!fo.classList.contains('open'))return;if(s&&s.getBoundingClientRect().top<=y&&s.getBoundingClientRect().bottom>y)k=i+1});set(k)};
   addEventListener('scroll',spy,{passive:true});addEventListener('resize',()=>{last=-1;spy()});requestAnimationFrame(spy);}
  else if(reel){reel.parentElement.style.width=reel.children[0].offsetWidth+'px'}
 }
