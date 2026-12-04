@@ -1437,3 +1437,21 @@ html body .dvid.vert .dvbox iframe{position:absolute;top:0;bottom:0;left:50%;tra
 .gfeat .ggh{font-size:clamp(26px,3vw,34px);margin:0 0 18px}
 .gfeat .bento.fb1 .tile.big{grid-column:1 / 3;grid-row:auto;aspect-ratio:16/10}
 .gfeat .bento.fb2 .tile.big{grid-row:auto}
+/* side-column cards: picture always 16:10 */
+html body .rcard .art{aspect-ratio:16/10!important;height:auto!important;min-height:0!important;max-height:none!important}
+html body .rcard .art img,html body .rcard .art svg{width:100%;height:100%;object-fit:cover}
+/* Film effects groups: the same cards as the homepage hub (picture on top, text below, inside the frame) */
+.gfeat .fcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.gfeat .fcards .p{display:flex;flex-direction:column}
+.gfeat .fcards .p .art{aspect-ratio:16/10}
+.gfeat .fcards .p.big{grid-column:1 / 3;grid-row:1 / 3}
+.gfeat .fcards .p.big .art{flex:1;aspect-ratio:auto;min-height:0}
+.gfeat .fcards .p.big h3{font-size:clamp(24px,2.6vw,32px)}
+.gfeat .fcards .p.big p{font-size:17px}
+.gfeat .fcards.fb1 .p.big{grid-row:auto}.gfeat .fcards.fb1 .p.big .art{flex:none;aspect-ratio:16/10}
+@media(max-width:860px){.gfeat .fcards{grid-template-columns:repeat(2,minmax(0,1fr))}.gfeat .fcards .p.big{grid-column:1 / 3;grid-row:auto}.gfeat .fcards .p.big .art{flex:none;aspect-ratio:16/10}}
+@media(max-width:560px){.gfeat .fcards{grid-template-columns:minmax(0,1fr)}.gfeat .fcards .p.big{grid-column:auto}}
+html body .gfeat .fcards .p{display:grid!important;grid-template-rows:auto auto;grid-template-columns:minmax(0,1fr)!important}
+html body .gfeat .fcards .p .art{aspect-ratio:16/10!important;height:auto!important;min-height:0!important;max-height:none!important}
+html body .gfeat .fcards .p .art img,html body .gfeat .fcards .p .art svg{width:100%;height:100%;object-fit:cover}
+@media(min-width:861px){html body .gfeat .fcards:not(.fb1) .p.big{grid-template-rows:minmax(0,1fr) auto}html body .gfeat .fcards:not(.fb1) .p.big .art{aspect-ratio:auto!important;height:100%!important}}
