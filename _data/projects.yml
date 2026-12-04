@@ -172,7 +172,7 @@
   featured: false
   category: Hardware
   status: Ongoing
-  summary: Solid Edge models, FEA and CFD checks, and prototypes built to test an idea fast.
+  summary: 'Everything I like about 3D CAD design and analysis, modelling and 3D printing: research-grade medical devices and bike components, often with Arduino electronics.'
   image: images/old/3d-modelling-00.jpg
   images:
   - images/old/3d-modelling-00.jpg
@@ -299,7 +299,7 @@
   featured: false
   category: Research
   status: Ongoing
-  summary: From microneedle patches and smart hip implants to wearable data and medical device audits.
+  summary: My biomedical engineering interests in wearables, implantables, biomechanics, signal processing and data analysis, with selected publications, presentations, grants and patent filings.
   image: ''
   images: []
   related:

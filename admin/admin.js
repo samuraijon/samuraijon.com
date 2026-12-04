@@ -153,13 +153,14 @@ const richToolbar = (el) => {
   el.before(t);
 };
 
-let imgs = null;
+let imgs = null, caps = [];
 const photoManager = () => {
   const g = $('#dgal'); if (!g) return;
   const draw = () => {
     g.hidden = false;
-    g.innerHTML = `<h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">Photos</h2><div class="dgal">${imgs.map((x, k) => `<div class="sjimg" style="position:relative"><img src="${esc(src(x))}" alt="" loading="lazy" style="width:100%;display:block"><button type="button" class="sjdel" data-k="${k}" aria-label="Remove photo ${k + 1}">×</button></div>`).join('')}</div><button type="button" class="btn alt sjadd">Add photos</button>`;
-    $$('.sjdel', g).forEach(b => b.onclick = () => { imgs.splice(+b.dataset.k, 1); edits.images = [...imgs]; mark(); draw() });
+    g.innerHTML = `<h2 style="font-size:clamp(28px,3.4vw,38px);margin-bottom:20px">Photos</h2><div class="dgal">${imgs.map((x, k) => `<div class="sjimg" style="position:relative"><img src="${esc(src(x))}" alt="" loading="lazy" style="width:100%;display:block"><button type="button" class="sjdel" data-k="${k}" aria-label="Remove photo ${k + 1}">×</button><input class="sjcap" data-k="${k}" value="${esc(caps[k] || '')}" placeholder="Caption" aria-label="Caption for photo ${k + 1}" style="width:100%;box-sizing:border-box;margin-top:6px;padding:8px 10px;border-radius:10px;border:2px solid #D3E2F3;font:inherit;font-size:14px"></div>`).join('')}</div><button type="button" class="btn alt sjadd">Add photos</button>`;
+    $$('.sjcap', g).forEach(i => i.oninput = () => { caps[+i.dataset.k] = i.value; edits.captions = [...caps]; mark() });
+    $$('.sjdel', g).forEach(b => b.onclick = () => { imgs.splice(+b.dataset.k, 1); caps.splice(+b.dataset.k, 1); edits.images = [...imgs]; edits.captions = [...caps]; mark(); draw() });
     $('.sjadd', g).onclick = async () => { const fs = await pickFiles(true); for (const f of fs) imgs.push(await prepImage(f, page()?.id || 'photo')); edits.images = [...imgs]; mark(); draw() };
   };
   draw();
@@ -264,7 +265,7 @@ const setup = () => {
       let pr = $('#detail .prose');
       if (!pr) { const tx = $('#detail h2 + p'); if (tx) { pr = document.createElement('div'); pr.className = 'prose'; pr.style.marginTop = '14px'; tx.replaceWith(pr); pr.innerHTML = r.body || '' } }
       if (pr) { if (edits.body != null) pr.innerHTML = edits.body; editable(pr, 'body', { rich: true, ph: 'Write the story here' }); richToolbar(pr) }
-      imgs = [...(edits.images || r.images || [])].filter(Boolean); photoManager();
+      imgs = [...(edits.images || r.images || [])].filter(Boolean); caps = [...(edits.captions || r.captions || [])]; photoManager();
     }
   } else if (document.body.dataset.page !== 'home' && $('.hero')) heroPicker('hero_image');
   freeAll(); watch(); ui();
@@ -365,7 +366,7 @@ const save = async () => {
         if (p.file === 'collections') { for (const c of f.yaml) { if (p.kind === 'c' && c.id === p.id) rec = c; const it = (c.items || []).find(x => x.id === p.id); if (p.kind === 'k' && it) rec = it } }
         else rec = f.yaml.find(x => x.id === p.id);
         if (!rec) throw new Error('Could not find this page in the data files.');
-        Object.assign(rec, edits); f.dirty = true; Object.assign(record() || {}, edits);
+        Object.assign(rec, edits); rec.revision = (+rec.revision || 1) + 1; rec.updated = new Date().toISOString().slice(0, 10); f.dirty = true; Object.assign(record() || {}, edits);
       } else { const f = cache[fileOfPage()]; if (f && f.fm) { Object.assign(f.fm, edits); f.dirty = true } }
     }
     if (itemEdits.size) { const f = cache['_data/collections.yml']; f.yaml.forEach(c => (c.items || []).forEach(x => { const v = itemEdits.get(x.id || x.title); if (v) { x.images = v.images; x.title = v.title; if (v.caption || x.caption != null) x.caption = v.caption; f.dirty = true } })) }

@@ -1302,3 +1302,26 @@ main .photo img,main figure img,.hello img,.trip img{cursor:zoom-in}
 }
 .gintro{max-width:72ch!important}.gintro h3{font-size:22px;font-weight:700;margin:26px 0 6px}.gintro p{margin:0 0 12px}
 #svclist .cards{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:1100px){#svclist .cards{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){#svclist .cards{grid-template-columns:minmax(0,1fr)}}
+/* collections with few items (Film effects): big landscape cards, two side by side */
+html body #gal.gallery.gwide{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px}
+#gal.gwide .gimg img,#gal.gwide .gimg svg{width:100%;height:100%;object-fit:cover}
+#gal.gwide .gt{font-size:22px}#gal.gwide .gc{font-size:15px}
+@media(max-width:600px){html body #gal.gallery.gwide{grid-template-columns:minmax(0,1fr)!important}}
+
+/* article photos: lead photo is a landscape crop as wide as the column; portraits float beside their text, landscapes span the column; every photo can carry a caption */
+html body .dfig.dlead .dzoom{display:block;width:100%}
+html body .dfig.dlead img,html body .dfig.dlead svg{width:100%;max-height:none;aspect-ratio:16/10;object-fit:cover;object-position:var(--lp,50% 30%)}
+.dfig figcaption{font-size:14px;line-height:1.45;color:var(--mute,#5b6b82);margin-top:8px;text-align:left}
+.prose .dinl{margin:6px 0 18px}
+.prose .dinl.land .dzoom{display:block;width:100%}.prose .dinl.land img{width:100%;max-height:none}
+.prose .dinl.port{float:right;width:min(42%,300px);margin:6px 0 16px 28px}.prose .dinl.port .dzoom{display:block;width:100%}.prose .dinl.port img{width:100%;max-height:none}
+.prose h3{clear:both}.prose::after{content:"";display:block;clear:both}
+@media(max-width:600px){.prose .dinl.port{float:none;width:100%;margin:6px 0 18px}}
+.drec{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute,#5b6b82);margin:-12px 0 24px}
+html body #gal.gwide{display:grid!important;columns:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important}
+html body #gal.gwide .gi{position:static!important;width:100%!important;transform:none!important;margin:0!important}
+html body #gal.gwide .gimg{aspect-ratio:16/10!important;height:auto!important}
+@media(max-width:600px){html body #gal.gwide{grid-template-columns:minmax(0,1fr)!important}}
+/* an inline photo takes the column width until it has loaded and been sorted into portrait or landscape */
+.prose .dinl .dzoom{display:block;width:100%}.prose .dinl img{width:100%;max-height:none}
+.dmain .prose{max-width:none}
