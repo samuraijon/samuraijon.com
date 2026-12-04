@@ -1146,7 +1146,6 @@ summary::after{transition:rotate .45s cubic-bezier(.2,.8,.2,1),background-color 
 body[data-page=home] .hero .scene.dim::after{display:none}
 
 /* phones: while a portfolio section is open, only its own card stays; the rest come back when it closes */
-@media (max-width:600px){body.fold-open [data-open]:not(.on){display:none}}
 /* open section, tablet and desktop: × sits on the title row, blurb lines up with the title */
 @media(min-width:601px){
  html body .fold .wrap{position:relative}
@@ -1156,7 +1155,6 @@ body[data-page=home] .hero .scene.dim::after{display:none}
 }
 /* phones: an open section replaces the whole Portfolio panel; the menu's v becomes × to close it */
 @media(max-width:600px){
- html body.fold-open #hub{display:none}
  html body.fold-open .top .hcli{display:none!important}
  html body.fold-open .top .dd .xchev{display:inline-block}
  html body.fold-open .top .dd .chev{display:none}
@@ -1238,3 +1236,18 @@ html body .fold>.fin>section{scroll-margin-top:calc(var(--navh,80px) - 80px)!imp
  html body .fold .p h3,html body .fold .cards.cardz>.p:first-child h3{font-size:23px!important}
  html body .fold .p .body p,html body .fold .cards.cardz>.p:first-child p{font-size:16px!important}
 }
+
+/* phones: an open section is its own scrolling panel under the menu; the page behind stays put and does not scroll */
+@media(max-width:600px){
+ html.fold-lock,html.fold-lock body{overflow:hidden}
+ html body .fold.open{position:fixed;left:0;right:0;top:var(--navh,118px);bottom:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:block;animation:foldIn .45s cubic-bezier(.2,.8,.2,1)}
+ html body .fold.open>.fin{overflow:visible}
+ html body .fold.open.closing{animation:foldOut .35s cubic-bezier(.4,0,1,1) forwards}
+ .fbx{display:flex;justify-content:center;padding:28px 0 8px}
+ .fbx button{width:56px;height:56px;border-radius:50%;border:2px solid var(--frame,#D3E2F3);background:rgb(14 29 51/.6);color:#fff;display:grid;place-items:center;cursor:pointer}
+ .fbx button svg{width:20px;height:20px}
+}
+@media(min-width:601px){.fbx{display:none}}
+@keyframes foldIn{from{transform:translateY(100%)}to{transform:none}}
+@keyframes foldOut{from{transform:none}to{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){html body .fold.open,html body .fold.open.closing{animation:none}}

@@ -363,18 +363,26 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
  const tiles=[...document.querySelectorAll('[data-open]')],hub=document.getElementById('hub');
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let backY=null;const go=y=>window.scrollTo({top:y,behavior:rm?'auto':'smooth'});
+ const isPhone=()=>matchMedia('(max-width:600px)').matches;
+ /* glide in step with the section sliding open or shut: the target is re-measured every frame, so the page never stops short while it grows */
+ const glide=(target,ms=600)=>{if(rm){window.scrollTo({top:target(),behavior:'instant'});return}const y0=scrollY,t0=performance.now(),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const step=now=>{const t=Math.min(1,(now-t0)/ms);window.scrollTo({top:y0+(target()-y0)*ease(t),behavior:'instant'});if(t<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
  const topOf=el=>el.getBoundingClientRect().top+scrollY-(document.querySelector('.top')?.offsetHeight||0);
+ folds.forEach(f=>{const fin=f.querySelector('.fin');if(fin&&!fin.querySelector('.fbx')){const d=document.createElement('div');d.className='fbx';d.innerHTML='<button type="button" aria-label="Close this section"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3L3 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>';d.querySelector('button').onclick=()=>close(f);const secs=fin.querySelectorAll(':scope>section'),last=secs[secs.length-1];(last?.querySelector('.wrap')||last||fin).appendChild(d)}});
  const open=id=>{const f=folds.find(x=>x.dataset.fold===id);if(!f)return;
   if(f.classList.contains('open')){close(f);return}
   if(!folds.some(x=>x.classList.contains('open')))backY=scrollY;
   // shut any other open section instantly so this one's position doesn't move while it opens
   folds.forEach(x=>{if(x!==f&&x.classList.contains('open')){x.classList.add('instant');x.classList.remove('open');void x.offsetHeight;x.classList.remove('instant')}});
   f.classList.add('open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===id));
-  history.replaceState(null,'','#'+id);sync();window.__navspy&&window.__navspy();requestAnimationFrame(()=>go(topOf(f)))};
- const close=f=>{const y0=f.getBoundingClientRect().top;tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);
+  history.replaceState(null,'','#'+id);sync();window.__navspy&&window.__navspy();
+  if(isPhone()){document.documentElement.style.setProperty('--navh',(document.querySelector('.top')?.offsetHeight||118)+'px');document.documentElement.classList.add('fold-lock');f.scrollTop=0;return}
+  /* room below for the page to glide while the section is still growing; removed once it has grown */
+  document.body.style.paddingBottom=innerHeight+'px';glide(()=>topOf(f),600);setTimeout(()=>{document.body.style.paddingBottom='';window.scrollTo({top:topOf(f),behavior:'instant'})},640)};
+ const close=f=>{if(isPhone()&&f.classList.contains('open')){tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);f.classList.add('closing');setTimeout(()=>{f.classList.remove('open','closing');document.documentElement.classList.remove('fold-lock');sync();window.__navspy&&window.__navspy()},rm?0:340);return}
+  const y0=f.getBoundingClientRect().top;tiles.forEach(t=>t.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search);
   /* reverse of opening: bring the Portfolio panel back without moving what you see, then fold the section shut while gliding up to it */
   document.body.classList.remove('fold-open');const dy=f.getBoundingClientRect().top-y0;if(dy)window.scrollTo({top:scrollY+dy,behavior:'instant'});
-  window.__navspy&&window.__navspy();requestAnimationFrame(()=>{f.classList.remove('open');sync();window.__navspy&&window.__navspy();const ht=topOf(hub),y=backY!=null&&backY>=ht-80&&backY<=ht+hub.offsetHeight?backY:ht;backY=null;go(y)})};
+  window.__navspy&&window.__navspy();requestAnimationFrame(()=>{f.classList.remove('open');sync();window.__navspy&&window.__navspy();const ht=topOf(hub),y=backY!=null&&backY>=ht-80&&backY<=ht+hub.offsetHeight?backY:ht;backY=null;glide(()=>y)})};
  /* phones and tablets: the close button sits in the top menu, next to Contact */
  const nv=document.getElementById('nav'),hc=document.createElement('button');hc.type='button';hc.className='hclose lbx';hc.setAttribute('aria-label','Close section');hc.innerHTML=document.querySelector('.fold .fclose')?.innerHTML||'×';
  if(nv){const ul=nv.querySelector('ul'),li=document.createElement('li');li.className='hcli';li.appendChild(hc);(ul||nv).appendChild(li)}
@@ -393,8 +401,9 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
   /* arriving from another page: take the #section off for a moment so the browser does not jump on its own, open the section, settle the menu, then land once */
   history.replaceState(null,'',location.pathname+location.search);
   f.classList.add('instant','open');tiles.forEach(t=>t.classList.toggle('on',t.dataset.open===h));sync();document.querySelector('.top')?.classList.add('scrolled');window.__navspy&&window.__navspy();document.documentElement.style.setProperty('--navh',(document.querySelector('.top')?.offsetHeight||80)+'px');
+  if(isPhone()){document.documentElement.style.setProperty('--navh',(document.querySelector('.top')?.offsetHeight||118)+'px');document.documentElement.classList.add('fold-lock');f.classList.remove('instant');window.scrollTo({top:topOf(hub),behavior:'instant'});history.replaceState(null,'','#'+h)}else{
   const land=()=>{const y=topOf(f);if(Math.abs(y-scrollY)>2)window.scrollTo({top:y,behavior:'instant'})};land();
-  history.replaceState(null,'','#'+h);requestAnimationFrame(()=>{f.classList.remove('instant');land()});addEventListener('load',land,{once:true})}
+  history.replaceState(null,'','#'+h);requestAnimationFrame(()=>{f.classList.remove('instant');land()});addEventListener('load',land,{once:true})}}
 })();
 
 /* gallery tiles take the shape of their photo: 16:10 landscape or square, 10:16 portrait */
