@@ -1489,3 +1489,5 @@ html body #cbento.b5>:nth-child(-n+2){grid-column:span 3!important}}
 html body #cbento.b5>* .art,html body #cbento.b5>* .scene{aspect-ratio:16/10!important;height:auto!important;flex:none!important}
 @media(max-width:860px){html body #cbento.b5{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #cbento.b5>*{grid-column:auto!important;grid-row:auto!important}html body #cbento.b5>:first-child{grid-column:1 / -1!important}}
 html body #cbento.b5>:nth-child(-n+2) h3{font-size:clamp(22px,2.2vw,28px)!important}html body #cbento.b5>:nth-child(n+3) h3{font-size:22px!important}
+/* comp card cut-outs: the photo is a transparent layer; the studio spotlight behind it is CSS, so it can change without touching the photo */
+html body .cshots .cshot.cut img{background:linear-gradient(to bottom,transparent 55%,rgb(0 0 0/.42) 100%),radial-gradient(ellipse 75% 75% at 50% 38%,#f2f2f6 0%,#d9d9dd 45%,#a4a4a9 100%);background-color:#a4a4a9}
