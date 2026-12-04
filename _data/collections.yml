@@ -12,10 +12,22 @@
   - House styles
   - Stickers
   - Posters
-  intro: 'I love blue. Baby blue, to be exact. And big, clean sans-serif type with plenty of room around it. If nobody gave me a brief, everything I design would look a lot like this website.
+  intro: 'I love blue. More specifically, baby blue. I also love large, sweeping, welcoming sans-serif typefaces that give a minimalist, clean look. Without any design constraints, this website is how I''d approach a project. I''ve always paid attention to the specific requirements and the aesthetic details that make a design coherent and beautiful, whether it''s for print, digital or motion graphics.
 
 
-    These days I use it at work and for fun: scientific posters, slides, YouTube thumbnails, kits for the clubs I ride with. The goal is always the same, get the message across and make it look good. With clients, their house style and rules come first, and I''m fussy about the details: PMS colours for kit, CMYK for print and RGB for screens.'
+    Today I use graphic design in both my work and my hobbies, from scientific posters to YouTube thumbnails. My goal is to get the message across clearly while keeping it visually appealing. When designing for clients, I always respect their house style, guidelines and constraints, and I pay attention to brand identity and colour coordination, using the PMS colour system, CMYK for print and RGB for digital.
+
+
+    ### Cycling team kits
+
+
+    Team kit design is truly one of my favourite hobbies. Over the years I''ve designed kits for UQCC and the University of Queensland corporate team, took the initiative to update TNO''s kit when their new house style came out, and most recently designed the leader''s jersey for the WTOS Delft Hans van Os Trophy, which was special to me because of my affection for the club.
+
+
+    I keep up with trends in pro cycling so the designs are modern but last. My approach balances heritage and innovation through simple graphics, carefully chosen colour palettes and well-proportioned elements. I''ve worked closely with clients and manufacturers from the first brief to final production: brainstorming concepts, refining through several iterations, and preparing production documents such as colour specs, dimensions and placement guides, so every detail is made right. The aim is kits that perform well, look distinctive and timeless, and that people are proud to wear.
+
+
+    The kit images are drawn in Illustrator, processed in Photoshop and then rendered with generative AI for presentation. Samples of the raw design files are on each kit''s page.'
   items:
   - id: wtos-hvo-jersey
     title: WTOS Delft Hans van Os Trophy leader's jersey
@@ -45,13 +57,25 @@
     video: ''
     vertical: false
     scene: x,Creative,bp
-    body: '<p>Designing the WTOS Delft kit was an exciting project where I worked with the club''s board and Vermarc to create a unique and beautiful cycling jersey. The goal was a design that met the brief, resonated with the club''s history and looked towards the future.</p>
+    body: '<p>Designing the WTOS Delft kit was an exciting project, working with the club''s board and Vermarc to create a unique and beautiful jersey. The goal was a design that met the brief, connected with the club''s history and also looked towards the future.</p>
 
-      <p>Drawing on WTOS'' vintage kits, we embraced a classic black and yellow colour scheme with a clean, straightforward look. To give it a modern twist and connect it to the club''s roots, we subtly integrated Delft Blue floral patterns, a design element unique to WTOS Delft.</p>
+      <h3>Brief and inspiration</h3>
 
-      <p>The yellow bands across the chest came from the current design but were made symmetrical, and they''re placed and sized using the Golden Ratio for visual harmony and visibility. Yellow highlights on the cuffs tie it together, with specific PMS codes for consistency. The TU Delft and WTOS logos sit centred above the band, the fox logo is on the shoulders, mirrored to face forward, and the back carries Tim Krabbé''s quote "Mannen, ik train me suf".</p>
+      <p>The brief asked for a modern take on the club''s classic vintage kits: the traditional black and yellow, and the simplicity and clean lines of the earlier designs. It had to appeal to current and future members while celebrating the club''s past.</p>
 
-      <p>The design was developed not just for one leader but for all WTOS members, and I hope it might one day become the main kit. To ensure accuracy, the colours were sampled with Pantone swatches and the proportions calculated with the Golden Ratio. Some images are renders, processed in Photoshop and/or with AI for presentation.</p><p class="note">The kit designs are entirely my own work, drawn in Photoshop and Illustrator. Some images are AI-assisted mock-ups, used only to visualise the designs on riders and in real settings.</p>'
+      <p>The design draws on two sources. The main one is the classic national champion''s jersey, with its bold band across the chest. The other is Delft Blue, the city''s famous pottery: I worked subtle Delft Blue-inspired floral patterns into the kit as a nod to the city where the club is based. That''s a design element unique to one cycling club in the Netherlands: WTOS Delft. All the typefaces and patterns are open source.</p>
+
+      <h3>Design details</h3>
+
+      <p>The prominent yellow bands across the chest come from the current kit, but made symmetrical, and they''re placed and sized with the Golden Ratio for balance and high visibility. The cuffs get yellow highlights to tie it together. The palette is mainly blue and yellow, with specific PMS codes for consistency.</p>
+
+      <p>Logos and text are positioned for clarity and impact. The front has the TU Delft and WTOS logos centred above the yellow band, with a simplified "WTOS" in a modern sans-serif. The fox club logo sits on the shoulders, mirrored on the left so it faces forward. On the back, the yellow band continues, with the Tim Krabbé quote "Mannen, ik train me suf", keeping a link to the current kit. Everything is placed symmetrically and sized proportionally, with exact dimensions for production.</p>
+
+      <h3>From screen to fabric</h3>
+
+      <p>The colours were sampled against physical Pantone swatches, and the proportions calculated with the Golden Ratio, so the real jersey looks the way it should. It took several iterations to meet the production requirements and refine the details.</p>
+
+      <p>The jersey isn''t just for one leader but for all WTOS members. I hope everyone likes the mix of tradition and modern, and maybe one day it becomes the main kit.</p>'
     links:
     - label: Initial design proposal (slides)
       url: https://docs.google.com/presentation/d/1C9rRwAhcRVLdeoy1U6NO6ZK125OfSzssH42W3sp2Gfk/present
@@ -68,9 +92,9 @@
     video: ''
     vertical: false
     scene: x,Creative,bp
-    body: '<p>Following the Hans van Os Trophy leader''s jersey, I developed a concept for a full team kit to unify the club''s visual identity. It combines the sky blue of the current kit with the horizontal stripes and Delft Blue details introduced in the leader''s jersey.</p>
+    body: '<p>My design work for WTOS Delft started with the Hans van Os Trophy leader''s jersey. The aim there was a distinctive look that connected with the club''s heritage but with a modern update: colours and elements from past kits turned into a cleaner, contemporary style, with the horizontal stripes and Delft Blue motifs kept as recognisable features, placed with balance and proportion in mind.</p>
 
-      <p>Created as an independent design study, it imagines one possible evolution of the team''s look while respecting the club''s established colours and character. Some images are renders, processed in Photoshop and/or with AI for presentation.</p><p class="note">The kit designs are entirely my own work, drawn in Photoshop and Illustrator. Some images are AI-assisted mock-ups, used only to visualise the designs on riders and in real settings.</p>'
+      <p>After the leader''s jersey, I developed this concept for a full team kit to unify the club''s look. It takes the sky blue from the current kit and combines it with the horizontal stripes and Delft Blue details from the leader''s jersey. The result is one consistent kit that reflects the club''s tradition while looking clean and modern. It''s an independent design study: one possible evolution of the club''s identity that respects its established colours and character.</p>'
     links: []
   - id: tno-kit
     title: TNO cycling kit
@@ -89,9 +113,15 @@
     video: ''
     vertical: false
     scene: x,Creative,bp
-    body: '<p>After TNO''s brand was updated, I proactively reached out to the TNO cycling group''s organisers to propose a new kit, and I was given the opportunity to lead the project. It was a collaboration between the cycling group, the marketing team and the kit manufacturer, 36 Cycling.</p>
+    body: '<p>TNO is the Netherlands Organisation for Applied Scientific Research, where I had the privilege of working. One of its liveliest communities is the TNO cycling group, full of colleagues who share a passion for the sport.</p>
 
-      <p>The final design follows the new brand guidelines: TNO reflex blue and orange, with black and white, and a subtle dot pattern from the official branding. I proposed using the TNO logo without the payoff, a variant usually reserved for building signage, for a more balanced, symmetrical look. We chose a clean, simple design over more intricate patterns so it would be both stylish and on brand.</p><p class="note">The kit designs are entirely my own work, drawn in Photoshop and Illustrator. Some images are AI-assisted mock-ups, used only to visualise the designs on riders and in real settings.</p>'
+      <p>After TNO''s brand was updated, I reached out to the cycling group''s organisers to propose a new kit, and I was delighted to be given the chance to lead the project. It was a real team effort with the cycling group, the marketing team, the kit manufacturer (36 Cycling) and others.</p>
+
+      <h3>The design</h3>
+
+      <p>Together we developed a design that follows the new brand guidelines and house style. I also proposed using the TNO logo without the payoff, a variant normally reserved for building signage, which gave a more balanced, symmetrical look. The final design uses TNO''s main colours, reflex blue and orange, with black and white, plus the subtle dot pattern from the official branding.</p>
+
+      <p>In the end we went for a clean, simple look over more intricate patterns, so it''s both stylish and on brand. It was a great experience working with so many stakeholders and getting to a polished, professional result.</p>'
     links:
     - label: Draft presentation (PDF)
       url: https://drive.google.com/file/d/1naFdZAjUlmn33CRE9FWh6x0MabJx7_8h/view
@@ -113,11 +143,19 @@
     video: ''
     vertical: false
     scene: x,Creative,bp
-    body: '<p>I''ve been a member of the University of Queensland Cycling Club since I started cycling as a student, and I''ve met many friends through it. This kit was my entry for the club''s design competition.</p>
+    body: '<p>The University of Queensland Cycling Club is based in Brisbane. The club has so many talented riders, and it''s always great to see such a diverse bunch representing it: not just uni students, but also alumni who graduated many moons ago. I''ve been a member since I started cycling back when I was studying, and through UQCC I''ve met so many friends I''m grateful for.</p>
 
-      <p>I aimed for an evolution rather than something entirely new, for continuity and acceptance: traditional Queensland maroon as the main colour, with baby blue and navy, consistent with other UQ Sport clubs. For inclusivity there''s also a women''s kit, with rose pink from the brief and the colour scheme reversed.</p>
+      <h3>Evolution, not revolution</h3>
 
-      <p>The chevrons are proportioned using the Fibonacci sequence, and the design includes traditional Seigaiha waves and cubic motifs, a bold club crest and a modified UQ emblem.</p><p class="note">The kit designs are entirely my own work, drawn in Photoshop and Illustrator. Some images are AI-assisted mock-ups, used only to visualise the designs on riders and in real settings.</p>'
+      <p>I made this kit a while ago for the club''s design competition. I aimed for a design that evolves the old one rather than replacing it, for continuity and so people would actually like it. Queensland maroon is the main colour, with baby blue (my favourite) and navy as the minor palette, consistent with the other UQ Sport clubs. I think these colours work really well together.</p>
+
+      <h3>Men''s and women''s kits</h3>
+
+      <p>To make it inclusive, there''s also a women''s kit, with rose pink as the highlight colour from the brief. I reversed the colour scheme for the women''s kit, which complements the men''s design nicely. The modified UQ emblem and the new club logo came with the brief.</p>
+
+      <h3>Proportions and patterns</h3>
+
+      <p>The proportions between the chevrons follow the Fibonacci sequence, the Golden Ratio, for a clean, pleasing look. Traditional Seigaiha waves and cubic motifs add movement, and the bold club crest finishes it off. Tailored for both men and women, the kit gives the club more visibility on the road.</p>'
     links:
     - label: Submitted handout and slides (PDF)
       url: https://drive.google.com/file/d/1Y9UnYPbnSouGChOjUZyqG_XNBQmrrygi/view
@@ -150,9 +188,11 @@
     video: ''
     vertical: false
     scene: x,Creative,bp
-    body: '<p>This kit was designed for the University of Queensland corporate team racing the Brisbane Mt Coot-tha Burn, after I was invited to join the team and design it.</p>
+    body: '<p>This kit was for the UQ corporate team racing the Brisbane Mt Coot-tha Burn. It came about after I was invited to join the team and was given the chance to design the kit.</p>
 
-      <p>It follows UQ''s brand refresh, with a vibrant purple inspired by the jacaranda blossoms on campus each spring, and supporting colours from the university''s house style. The V-shaped chevron on the chest adds a modern, dynamic look and a flattering fit, and randomly generated triangular patterns add a subtle touch. There was also a ''stealth'' version, but the client chose the purple for the final kit.</p><p class="note">The kit designs are entirely my own work, drawn in Photoshop and Illustrator. Some images are AI-assisted mock-ups, used only to visualise the designs on riders and in real settings.</p>'
+      <p>The design follows UQ''s brand refresh. The main colour is a vibrant purple, inspired by the jacaranda blossoms that bloom across campus every spring, and the other colours come from the university''s official house style, chosen to complement the purple. The V-shaped chevron on the chest adds a modern, dynamic look and a flattering fit. Randomly generated triangular patterns give it a subtle touch. To finish it for production, I filled in the manufacturer''s template in Photoshop, so it was clear and attractive for the internal stakeholders.</p>
+
+      <p>There was also a "stealth" version that never made it. The client picked the purple, being the main house style colour, for the final kit.</p>'
     links:
     - label: Design proposal (PDF)
       url: https://drive.google.com/file/d/1SP7oUBmmXjUn7T5gvtOUcfeVbCyrc8Du/view
@@ -184,9 +224,15 @@
     video: ''
     vertical: false
     scene: x,Creative,bp
-    body: '<p>My entry for Brisbane City Council''s Riders Wrap competition, a campaign to promote cycling and active transport. It''s a good example of modular design: the overall look was adapted from my UQCC kit, which saved a lot of time.</p>
+    body: '<p>This kit is a great example of modular design: its overall look was adapted from my UQCC kit, which saved a lot of time in the design process.</p>
 
-      <p>The kit draws on Brisbane City Hall: the city''s blue and yellow, Seigaiha waves across the shoulders and lower jersey and shorts, Greek key patterns on the collar, cuffs and hem, and mosaic tiles inspired by City Hall''s floors. I traced the patterns in Illustrator and finished them in Photoshop. The city crest sits proudly on the chest.</p><p class="note">The kit designs are entirely my own work, drawn in Photoshop and Illustrator. Some images are AI-assisted mock-ups, used only to visualise the designs on riders and in real settings.</p>'
+      <p>It was my entry for Brisbane City Council''s Riders Wrap competition, a campaign to promote cycling and active transport. It''s a vibrant, striking kit that draws heavily on the architecture and culture of Brisbane City Hall, in a balanced mix of the city''s official blue and yellow.</p>
+
+      <h3>Patterns from City Hall</h3>
+
+      <ul><li>Traditional Japanese Seigaiha waves across the shoulders and the lower jersey and shorts, for resilience and flow.</li><li>Greek key (fret) patterns on the collar, cuffs and hem, for a touch of elegance and continuity.</li><li>Subtle mosaic tiles inspired by City Hall''s floor tiles, for depth and texture.</li></ul>
+
+      <p>I traced the patterns from City Hall in Illustrator, then brought them into Photoshop. The city crest on the chest is the proud centrepiece, linking it all to Brisbane. The idea was a kit that celebrates the city and gets more people riding.</p>'
     links:
     - label: Submitted slides (PDF)
       url: https://drive.google.com/file/d/1Bs7ADdHICOUEywOEBRUCGo4xAiGBvnGb/view
@@ -211,9 +257,13 @@
     video: ''
     vertical: false
     scene: x,Creative,bp
-    body: '<p>As a member of the WTOS Delft promotions committee, I saw the need for consistent branding and worked with the board on a house style guide that makes club communications uniform, professional and easy for every member.</p>
+    body: '<p>I create house style guides that balance creativity with structure, turning a brand identity into clear rules people can actually use. My focus is consistency, accessibility and practicality: logos, colours, typography, tone of voice and templates, so anyone in an organisation can apply the brand with confidence.</p>
 
-      <p>It sets out logo usage (the Tailmark logo versus the Fox icon), the colour palette, open-source typography and a friendly, dynamic tone of voice, with downloadable logos and templates. It''s a draft that I update as feedback comes in.</p>'
+      <h3>The WTOS Delft guide</h3>
+
+      <p>As a member of the promotions committee, I saw the club needed consistent branding, and the board wanted communications to be uniform, professional and accessible for all members. So I drafted a style guide with clear, practical rules. It covers when to use the primary Tailmark logo versus the secondary Fox Icon, the club''s colour palette and open-source typography, and a friendly, dynamic tone of voice. It also includes downloadable logos and templates, so any member can apply it correctly.</p>
+
+      <p>I worked with club members on feedback to shape it. It''s still a draft and gets updated regularly as feedback comes in. This one was especially rewarding, because I could use my skills to support a club I really value, and make it look professional while keeping its dynamic, friendly spirit.</p>'
     links:
     - label: View the draft guide
       url: https://docs.google.com/presentation/d/1FEBVZIcQesNny6DX7dSjYJkfEwsmswXHr_6tOKlTKX8/present
@@ -227,7 +277,9 @@
     video: ''
     vertical: false
     scene: x,Creative,bp
-    body: ''
+    body: '<p>I design and make custom bike name stickers: simple graphics, clean type and durable materials. The focus is on clarity and longevity, a straightforward design that stands out on the frame without cluttering it.</p>
+
+      <p>You can order them in my sticker shop.</p>'
     links: []
     link: frametag
   - id: posters
@@ -241,7 +293,9 @@
     video: ''
     vertical: false
     scene: x,Creative,bp
-    body: <p>I love presenting at conferences, partly because it's an excuse to make proper slides and posters in Illustrator and Photoshop. A good-looking poster gets people to stop and read, and I still remember people telling me how pretty my slides were.</p><p>Most of the time I work within the house style and graphics of the institution I'm at, from UQ to TU Delft, and just push them as far as they'll go.</p>
+    body: '<p>I love going to conferences to present my work, and it''s the perfect excuse to put my Illustrator and Photoshop skills to use. Good-looking slides and posters grab attention and make the whole presentation better. I still remember people complimenting how pretty my slides were.</p>
+
+      <p>Most of the time I use the house style and graphic resources of the institution I''m working at, then take a bit of artistic liberty with the design elements. That keeps it cohesive and professional, but still with my own style, so each presentation is distinctive and memorable.</p>'
     links:
     - label: ESB 2022 poster
       url: https://drive.google.com/file/d/1QEnSHkIlggRnFlPd2LJ76PMuI1oVtdjv/view
@@ -276,7 +330,31 @@
   filters:
   - Outdoors
   - Photo shoots
-  intro: Back in school my mate Andre and I started the photography club, and I've been taking photos ever since. Still life is my favourite because the subject doesn't move and I can fuss over the composition. These days it's mostly my phone, which does 90% of the job, plus a Sony ZV-E10, a pile of studio lights for shoots and a drone (I'm A1/A3 licensed) for the mountain roads.
+  intro: 'I love photography. Back in school, Andre and I founded the Photography Club, and I''ve been passionate about capturing moments ever since. Whether it''s happy snaps or professional photoshoots, I enjoy the process of taking pictures. Still life is particularly enjoyable because the subject doesn''t move, which allows for meticulous composition.
+
+
+    Nowadays my focus has shifted to more casual photography: travel, spontaneous snaps and sometimes more technical photos for work. Whatever the subject, composition, lighting and colour remain the key ingredients of a good photo.
+
+
+    As an extension of that, I also make videos for fun. Digital cameras in the 2000s opened up new possibilities, and I''ve punched out a few short films whenever the opportunity came up. I even won the in-house videography competition back in school. Social media has since changed video formats completely, and I''ve been exploring the newer, shorter, vertical formats too.
+
+
+    ### Kit
+
+
+    I mainly shoot on my phone now, which I find more or less sufficient for 90% of photography. For indoor and outdoor photoshoots, I use my Sony ZV-E10 mirrorless camera and a heap of wired and wireless studio lights, light boxes and wireless triggers. I''m also a licensed EU A1/A3 drone operator, so I can capture outdoor scenery from above.
+
+
+    ### Travel
+
+
+    Most of these are landscapes and cityscapes from the places my bike takes me: Passo Giau, Stelvio and Valparola, the Madeleine, Soulor, Galibier and Loze, Roque de los Muchachos and Pico de las Nieves, Lanzarote, El Torcal, Coll de Rates, Athens, Santorini, Thingvellir and Porto.
+
+
+    ### Athlete, product and apparel shoots
+
+
+    I''ve also produced a series of open-source images for Wikipedia. I love setting up the camera for a shoot, carefully adjusting the focal length, exposure, composition and lighting, then refining the RAW files in Lightroom. Sometimes speed is key, and it depends on how much tweaking you want to put in. Whether it''s a quick setup because of time or budget, or a more elaborate session, I always try to balance speed, quality and budget.'
   items:
   - title: Passo Giau, Italy
     caption: ''
@@ -545,7 +623,19 @@
   - Reels
   - Talks
   - On camera
-  intro: 'I used to be really shy about public speaking. Then my PhD supervisor''s ''exposure therapy'' had all of us presenting to the group every week, and now I''ll jump at the chance to be on camera: conference talks, a Dutch language course video (cringe, but fun) and short reels for the club. Shot and edited in Premiere Pro and After Effects.'
+  intro: 'What do I do with all the photos and videos I take? I curate a small portion and publish them on various platforms, from short Instagram reels to longer YouTube videos. I also build personal websites, like this one.
+
+
+    ### Short-form videos
+
+
+    So far I''ve mostly posted scenic travel shots, focused on outdoor adventures and cycling. I''ve also made a few reels for my cycling club and have been experimenting with the format. The sting at the end of the reels took quite some time to make, but I think it looks great, and once it''s made it works on every reel.
+
+
+    ### Long-form videos
+
+
+    I''ve made a few videos, mainly for work and research, but now I want to do more on YouTube: detailed tutorials, vlogs and presentations on travel, cycling, languages, special effects and more.'
   items:
   - title: Cycling club reel
     caption: Short-form reels for my cycling club, with a custom sting at the end.
@@ -709,7 +799,22 @@
   image: images/old/cycling-01.jpg
   link: project#social-media
   filters: []
-  intro: 'What happens to all those photos and videos? I pick a few and post them: reels and travel shots on Instagram, longer videos on YouTube. I learn a lot from Wikipedia and Reddit, so I try to give back too, by writing articles, shooting open-source photos and answering questions on cycling, life abroad, research and pets.'
+  intro: '### Instagram
+
+
+    Just some of the holiday spam highlights I post on Instagram, mostly about bikes, travel and cats.
+
+
+    ### Reddit
+
+
+    I follow a wide range of subreddits and enjoy reading the comments. Whenever I can, I answer questions on cycling, life abroad, academic research and pets. Just as I''ve benefited from the wealth of knowledge on Wikipedia, I like to give back to the Reddit community by sharing my own experiences.
+
+
+    ### Wikipedia
+
+
+    I''m a strong supporter of open-source content and open science, and I''ve benefited a lot from Wikipedia. To give back, I edit existing articles with small fixes, corrections and updates, upload photos, and occasionally write new articles, such as the ones on cycling kits, cycling jerseys, bullet hit squibs and dead character costumes.'
   items:
   - id: social-media
     title: Social media & community
@@ -733,5 +838,32 @@
   image: images/old/portfolio-05.jpg
   link: modelling
   filters: []
-  intro: ''
+  intro: 'I used to be very shy about public speaking. During my PhD, though, my supervisor''s "exposure therapy" had everyone get up and talk about their research to the group every week. That eventually got me speaking in public quite confidently. Now I love presenting my work, and I feel great afterwards, especially when everyone''s engaged.
+
+
+    These days I jump at any chance to be in front of the camera. I''ve been in my university''s introductory language videos, contributed "stock" images requested on Wikipedia (cycling-related, of course), and I don''t mind making some silly videos either, especially if there''s prize money involved.
+
+
+    ### Modelling for Wikipedia
+
+
+    Besides data and 3D modelling, I also, apparently, model for Wikipedia. I love Wikipedia and I''m a regular editor. A while back there were requests for new photos for some cycling and clothing articles, so I volunteered to model for them, contributing to open-source knowledge 😊 I also "acted" in the photos for the bullet hit squib and dead character costume articles, and I''m making a behind-the-scenes YouTube series on that topic, with a bit of acting involved.
+
+
+    ### Scientific presentations
+
+
+    During the pandemic everything went online, including conferences. One example is my presentation for ISMIT in 2021.
+
+
+    ### Dutch language course
+
+
+    Our Dutch teacher asked if I wanted to be in one of their free online course videos, and I said, "why not?" The whole thing was cringe, as always, but good fun to make. It made me realise how those hilarious-looking people in foreign language textbooks came about.
+
+
+    ### Explain your research competitions
+
+
+    The ultimate cringe fest, to win a prize. There was an iPad up for grabs in one and prize money in the other. I won neither, but came fifth (university level) and tenth (global).'
   items: []
