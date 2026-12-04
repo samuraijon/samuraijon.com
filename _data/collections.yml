@@ -1,4 +1,5 @@
 - id: graphic-design
+  page_id: 501
   hero: images/banners/graphic-and-digital-design.jpg
   title: Graphic and digital design
   summary: Some of my Photoshop and Illustrator projects I've enjoyed, from beautiful cycling kits and house styles to scientific posters.
@@ -30,6 +31,7 @@
     The kit images are drawn in Illustrator, processed in Photoshop and then rendered with generative AI for presentation. Samples of the raw design files are on each kit''s page.'
   items:
   - id: wtos-hvo-jersey
+    page_id: 301
     title: WTOS Delft Hans van Os Trophy leader's jersey
     caption: A modern take on the club's vintage black and yellow kits, with Delft Blue patterns. Made with Vermarc.
     category: Cycling kits
@@ -82,6 +84,7 @@
     - label: Initial design proposal (slides)
       url: https://docs.google.com/presentation/d/1C9rRwAhcRVLdeoy1U6NO6ZK125OfSzssH42W3sp2Gfk/present
   - id: wtos-concept
+    page_id: 302
     title: WTOS Delft team kit concept
     caption: How the leader’s jersey design language could carry over to the full team kit in sky blue.
     category: Cycling kits
@@ -101,6 +104,7 @@
       <p class="note">Some images are renders, processed in Photoshop and/or with AI for presentation.</p>'
     links: []
   - id: tno-kit
+    page_id: 303
     title: TNO cycling kit
     caption: An updated kit for the TNO cycling group, in line with the new TNO house style. Made with 36 Cycling.
     category: Cycling kits
@@ -132,6 +136,7 @@
     - label: Draft presentation (PDF)
       url: https://drive.google.com/file/d/1naFdZAjUlmn33CRE9FWh6x0MabJx7_8h/view
   - id: uqcc-kit
+    page_id: 304
     title: UQ Cycling Club kit
     caption: 'A design competition entry: Queensland maroon, sky blue and navy, with a women’s kit in rose pink.'
     category: Cycling kits
@@ -168,6 +173,7 @@
     - label: Submitted handout and slides (PDF)
       url: https://drive.google.com/file/d/1Y9UnYPbnSouGChOjUZyqG_XNBQmrrygi/view
   - id: uq-corporate-kit
+    page_id: 305
     title: UQ corporate team kit
     caption: Jacaranda purple and a V-shaped chevron for UQ’s team in the Mt Coot-tha Burn.
     category: Cycling kits
@@ -207,6 +213,7 @@
     - label: Design proposal (PDF)
       url: https://drive.google.com/file/d/1SP7oUBmmXjUn7T5gvtOUcfeVbCyrc8Du/view
   - id: bcc-kit
+    page_id: 306
     title: Brisbane City Council Riders Wrap kit
     caption: Blue and yellow, with patterns from Brisbane City Hall. A competition entry promoting active transport.
     category: Cycling kits
@@ -259,6 +266,7 @@
     scene: dawn,29
     link: house-style
   - id: wtos-house-style
+    page_id: 307
     title: WTOS Delft house style guide
     caption: 'A draft house style for the club: logos, colours, typography, tone of voice and templates.'
     category: House styles
@@ -280,6 +288,7 @@
     - label: View the draft guide
       url: https://docs.google.com/presentation/d/1FEBVZIcQesNny6DX7dSjYJkfEwsmswXHr_6tOKlTKX8/present
   - id: bike-name-stickers
+    page_id: 308
     title: Bike name stickers
     caption: Simple graphics, clean type and durable materials, for maximum prominence on the frame.
     category: Stickers
@@ -295,6 +304,7 @@
     links: []
     link: frametag
   - id: posters
+    page_id: 309
     title: Scientific posters
     caption: Conference posters in Illustrator and Photoshop, in each institution’s house style.
     category: Posters
@@ -331,6 +341,7 @@
     Stickers: 'Name stickers for bikes: your name and flag, clean type and tough materials. Simple on purpose, so it''s readable at a glance and doesn''t clutter the frame.'
     Posters: Conferences are my excuse to go all out in Illustrator and Photoshop. People still remember my slides for being pretty, which I'll take. I usually work within the institution's house style and graphics, and just make them look better.
 - id: photography
+  page_id: 502
   hero: images/banners/behind-the-lens.jpg
   title: Photography
   summary: From happy snaps and still life to photoshoots, I like capturing the magical moments I come across. I'm a certified A1/A3 drone operator, and I edit in Lightroom, Photoshop, Premiere Pro and After Effects.
@@ -623,6 +634,7 @@
   group_sections: true
   default_filter: Outdoors
 - id: videos
+  page_id: 503
   hero: images/banners/content-creation.jpg
   title: Videos & reels
   summary: 'What do I do with all the photos and videos? They''re processed, edited and published: web design, Insta reels and YouTube videos.'
@@ -714,6 +726,7 @@
     vertical: false
     scene: dawn,61
 - id: film-effects
+  page_id: 504
   hero: images/banners/special-effects.jpg
   title: Film effects & stunts
   summary: Good old-fashioned practical movie special effects, with a focus on blood squibs (a device that simulates a realistic burst of blood from a gunshot wound) and arrow hits.
@@ -726,7 +739,8 @@
   intro: I've got a great passion for creating realistic and dramatic effects, from explosive blood squibs to careful costume preparation. Here I share the process behind these stunts, and how I combine my engineering knowledge with an eye for aesthetics and creativity to bring a bit of cinematic magic to life.
   items:
   - id: blood-squibs
-    title: Blood squibs
+    page_id: 310
+    title: 'Blood squibs: practical bullet hits for film'
     caption: How bullet hit squibs work, how I build and rig them, and what I've learnt.
     category: Effects
     images:
@@ -749,7 +763,7 @@
 
       <h3>Materials and methods</h3>
 
-      <p><b>Training first.</b> Squibs are actual explosives, surprisingly. So before I could create this effect, I first had to get trained and certified to handle these devices safely. I''m a member of the Association of Stage Pyrotechnicians in the UK and completed the theatrical and stage pyrotechnics safety awareness course. Safety isn''t a step in the process, it''s the frame around all of it: the charge never sits on bare skin, there''s always a plate and padding between it and the body, and nothing gets fired until everyone knows exactly what''s about to happen.</p>
+      <p><b>Training first.</b> Squibs are actual explosives, surprisingly. So before I could create this effect, I first had to get trained and certified to handle these devices safely. Please don''t try this at home: if you want this effect, contact a qualified professional who can do it safely for you. Safety isn''t a step in the process, it''s the frame around all of it: the charge never sits on bare skin, there''s always a plate and padding between it and the body, and nothing gets fired until everyone knows exactly what''s about to happen.</p>
 
       <p><b>The device.</b> Each hit is a squib taped to a protective baseplate, with a blood packet on top, sized for the look I''m after. The strength of the charge and the amount of blood are the two main dials. Too little and it''s a sad little puff; too much and it looks like a cartoon. I build my squibs so that after the initial burst, a stream of blood keeps flowing out of the ripped and frayed hole, which makes the effect last longer.</p>
 
@@ -799,10 +813,11 @@
     links:
     - label: 'Wikipedia: Bullet hit squib'
       url: https://en.wikipedia.org/wiki/Bullet_hit_squib
-    revision: 3
+    revision: 4
     updated: '2026-12-04'
   - id: arrow-hits
-    title: Arrow hits
+    page_id: 311
+    title: 'Arrow hits: a practical arrow strike for film'
     caption: How an arrow 'flies' into an actor and sticks, safely, in one take.
     category: Effects
     images:
@@ -832,10 +847,11 @@
     image: images/old/special-effects-04.jpg
     captions:
     - 'An arrow hit on a down vest: the arrow stays in, and the vest dents where it lands.'
-    revision: 2
+    revision: 3
     updated: '2026-12-04'
   layout: wide
 - id: social-media
+  page_id: 505
   hero: images/banners/content-creation.jpg
   title: Social media & community
   summary: Brand ambassador, subreddit moderator, Wikipedia editor and content creator.
@@ -863,6 +879,7 @@
     I''m a strong supporter of open-source content and open science, and I''ve benefited a lot from Wikipedia. To give back, I edit existing articles with small fixes, corrections and updates, upload photos, and occasionally write new articles, such as the ones on cycling kits, cycling jerseys, bullet hit squibs and dead character costumes.'
   items:
   - id: social-media
+    page_id: 312
     title: Social media & community
     caption: Brand ambassador, subreddit moderator, Wikipedia editor and content creator.
     category: ''
@@ -875,6 +892,7 @@
     scene: day,47
     body: '<p>What happens to all the photos and videos: curated, edited and published, from Instagram reels to YouTube. I also give back to the communities I learn from.</p><h3>Canyon and Specialized brand ambassador</h3><p>Representing two of the bike brands I ride, on the road and online.</p><h3>Reddit moderator</h3><p>I help moderate the Canyon and Specialized subreddits and r/Delft, and answer questions on cycling, life abroad, research and pets.</p><h3>Wikipedia editor</h3><p>I wrote the articles on cycling kit, cycling jersey, bullet hit squibs and dead character costumes, and modelled and shot open-source photos for them.</p><h3>Instagram</h3><p>Holiday spam highlights, mostly bikes, travel and cats.</p><p>Find me as <a href="https://www.reddit.com/user/samuraijon">u/samuraijon</a> on Reddit and <a href="https://instagram.com/mecharoo">@mecharoo</a> on Instagram and YouTube.</p>'
 - id: comp-card
+  page_id: 506
   hero: images/banners/in-front-of-the-lens.jpg
   title: Model comp card
   summary: 'Presenting to the camera: online conferences, acting in a Dutch language course, modelling as a cyclist. Sometimes for fun, sometimes for professional jobs.'

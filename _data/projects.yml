@@ -1,4 +1,5 @@
 - id: cycling-game
+  page_id: 101
   title: Open-world cycling game
   featured: true
   category: Software & AI
@@ -8,6 +9,7 @@
   images: []
   body: ''
 - id: uq-bike-rack
+  page_id: 102
   title: UQ bike rack
   featured: true
   category: Hardware
@@ -24,6 +26,7 @@
 
     <p>It even made it into UQ''s Contact magazine: "UQ promotes pedal power".</p>'
 - id: hip-implant
+  page_id: 103
   hero: images/banners/research.jpg
   title: Instrumented hip implant
   featured: true
@@ -61,6 +64,7 @@
   - fea-stewart-platform
   - research
 - id: nanopatch-applicator
+  page_id: 104
   hero: images/banners/research.jpg
   title: Universal Nanopatch applicator
   featured: true
@@ -94,6 +98,7 @@
   related:
   - microneedle-research
 - id: out-front-mount
+  page_id: 105
   title: 3D-printed bike parts
   featured: true
   category: Hardware
@@ -111,6 +116,7 @@
 
     <ul><li>a visor for my Indigo 5.01 bike headlight;</li><li>an Ultegra 6770 offset bracket for the Focus Izalco, because the battery hit the 25 mm tyres at the chainstay;</li><li>various squib backplates;</li><li>an Arduino MKR Zero enclosure.</li></ul>'
 - id: kit-index
+  page_id: 106
   title: Kit Index
   featured: true
   category: Software & AI
@@ -120,6 +126,7 @@
   images: []
   body: ''
 - id: power-logger
+  page_id: 107
   title: Ride data logger
   featured: false
   category: Hardware
@@ -129,6 +136,7 @@
   images: []
   body: ''
 - id: ai-web-dev
+  page_id: 108
   title: AI-assisted web development
   featured: false
   category: Software & AI
@@ -138,6 +146,7 @@
   images: []
   body: ''
 - id: performance-dashboard
+  page_id: 109
   title: Cycling performance dashboard
   featured: false
   category: Software & AI
@@ -147,6 +156,7 @@
   images: []
   body: ''
 - id: 3d-printing
+  page_id: 110
   hero: images/banners/3d-modelling-and-printing-fea-cfd-and-electronics.jpg
   title: 3D printing experiments
   featured: false
@@ -157,6 +167,7 @@
   images: []
   body: ''
 - id: arduino-iot
+  page_id: 111
   hero: images/banners/3d-modelling-and-printing-fea-cfd-and-electronics.jpg
   title: Arduino and IoT builds
   featured: false
@@ -167,6 +178,7 @@
   images: []
   body: ''
 - id: cad-prototypes
+  page_id: 112
   hero: images/banners/3d-modelling-and-printing-fea-cfd-and-electronics.jpg
   title: CAD and mechanical prototypes
   featured: false
@@ -188,6 +200,7 @@
   - uq-bike-rack
   - out-front-mount
 - id: diy-testing
+  page_id: 113
   hero: images/banners/3d-modelling-and-printing-fea-cfd-and-electronics.jpg
   title: DIY and test rigs
   featured: false
@@ -198,6 +211,7 @@
   images: []
   body: ''
 - id: kit-configurator
+  page_id: 114
   title: Cycling kit configurator
   featured: false
   category: Software & AI
@@ -207,6 +221,7 @@
   images: []
   body: ''
 - id: research-analytics
+  page_id: 115
   hero: images/banners/research.jpg
   title: Research analytics platform
   featured: false
@@ -219,6 +234,7 @@
   - images/old/research-06.jpg
   body: ''
 - id: holiday-planner
+  page_id: 116
   title: Cycling holiday planner
   featured: false
   category: Software & AI
@@ -228,6 +244,7 @@
   images: []
   body: ''
 - id: data-viz
+  page_id: 117
   title: Dashboards, APIs and data visualisation
   featured: false
   category: Software & AI
@@ -237,6 +254,7 @@
   images: []
   body: ''
 - id: fea-stewart-platform
+  page_id: 118
   hero: images/banners/3d-modelling-and-printing-fea-cfd-and-electronics.jpg
   title: FEA of a Stewart platform
   featured: false
@@ -256,6 +274,7 @@
 
     <p>The simulation was key to designing a geometry that could handle forces from 0 to 150 N. I ran it in Siemens Solid Edge.</p>'
 - id: six-hits
+  page_id: 119
   title: Shot six times
   featured: false
   category: Hardware
@@ -276,6 +295,7 @@
 
     <p>The photos show the before and the aftermath. The posing one is for the YouTube cover; the squibs were already fired 😉</p>'
 - id: jacket-blowout
+  page_id: 120
   title: Blowing up a down jacket
   featured: false
   category: Hardware
@@ -295,6 +315,7 @@
 
     <p>Behind-the-scenes photos and video to follow.</p>'
 - id: research
+  page_id: 121
   title: Research & quality affairs
   featured: false
   category: Research
@@ -311,6 +332,7 @@
 
     <p>You can find my publications on <a href="https://scholar.google.com/" target="_blank" rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0003-0222-5425" target="_blank" rel="noopener">ORCID</a>.</p>'
 - id: microneedle-research
+  page_id: 122
   title: Microneedle drug delivery and biomarker sampling
   featured: false
   category: Research
@@ -335,6 +357,7 @@
 
     <p>You can read my thesis here: <a href="https://doi.org/10.14264/uql.2018.594" target="_blank" rel="noopener">doi.org/10.14264/uql.2018.594</a>.</p>'
 - id: vital-signs-patch
+  page_id: 123
   title: Vital signs patch and health data modelling
   featured: false
   category: Research
@@ -352,6 +375,7 @@
 
     <p>I worked with the Dutch Ministries of Health and Defence, industry partners and startups, using R, Python and Matlab for signal processing and modelling. It really sharpened my coding for statistical and predictive methods. I also secured funding to build a data platform for medical device clinical studies.</p>'
 - id: medical-device-auditing
+  page_id: 124
   title: Medical device auditing and regulatory compliance
   featured: false
   category: Research
