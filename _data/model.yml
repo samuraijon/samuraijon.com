@@ -52,9 +52,15 @@ photos:
   scene: ''
   big: true
 - label: Cycling kit
-  image: images/old/in-front-of-the-lens-01.jpg
+  image: images/model-kit-front.jpg
   scene: ''
   big: true
+- label: Arms crossed
+  image: images/model-kit-arms.jpg
+  scene: ''
+- label: Smile
+  image: images/model-kit-peace.jpg
+  scene: ''
 - label: Back view
   image: images/old/in-front-of-the-lens-02.jpg
   scene: ''
