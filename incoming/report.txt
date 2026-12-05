@@ -1,0 +1,6 @@
+images/old/bcc-kit-02.jpg  566x900 -> 886x1407  from /mnt/user-data/uploads/Downloads/kit render ai/Gemini_Generated_Image_44ohx244ohx244oh copy.png  (crop)
+images/old/uq-corporate-kit-03.jpg  566x900 -> 886x1408  from /mnt/user-data/uploads/Downloads/kit render ai/Gemini_Generated_Image_xwvbj2xwvbj2xwvb.png  (crop)
+images/old/bcc-kit-03.jpg  565x900 -> 710x1128  from /mnt/user-data/uploads/Downloads/kit render ai/Gemini_Generated_Image_7qgl6r7qgl6r7qgl copy.png  (crop)
+images/old/bcc-kit-01.jpg  565x900 -> 864x1373  from /mnt/user-data/uploads/Downloads/kit render ai/Gemini_Generated_Image_yy7doryy7doryy7d copy.png  (crop)
+
+4 replaced from 123 candidates
