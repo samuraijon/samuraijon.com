@@ -1,0 +1,23 @@
+name: Replace low-res photos
+# Drop photos into incoming/ and push: low-res site photos get swapped for the matching sharp ones, then incoming/ is emptied
+on:
+  push:
+    branches: [main]
+    paths: ['incoming/**', '!incoming/report.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow opencv-python-headless numpy
+      - run: python .github/scripts/replace_lowres.py
+      - run: python .github/scripts/make_sizes.py
+      - name: Commit
+        run: |
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git add -A images incoming
+          git diff --cached --quiet || (git commit -m "Sharper photos from incoming/" && git push)
