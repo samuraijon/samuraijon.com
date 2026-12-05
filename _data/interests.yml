@@ -531,6 +531,13 @@
   captions:
   - 'A still from a guitar video.'
   body: <p>I play the guitar and the piano. I taught myself piano from YouTube, and picked up the guitar back at uni.</p>
+  links:
+  - label: 'Instagram post'
+    url: 'https://www.instagram.com/p/COqAHjRBvH2/'
+  - label: 'Instagram post'
+    url: 'https://www.instagram.com/p/CDeiTbcFWWK/'
+  - label: 'Instagram post'
+    url: 'https://www.instagram.com/p/B8Hqe7xliln/'
 - id: drone-flying
   updated: '2026-12-03'
   page_id: 211
