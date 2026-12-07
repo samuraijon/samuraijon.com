@@ -114,8 +114,12 @@ function fitMinis(root){root.querySelectorAll('.minis .mini').forEach(m=>{const 
 addEventListener('resize',()=>document.querySelectorAll('.more').forEach(fitMinis));
 const pf=document.getElementById('pfeat');
 if(pf){
- const pcols=cols.filter(c=>c.section==='projects'),feat=projects.filter(p=>p.featured).slice(0,5-pcols.length),rest=projects.filter(p=>!feat.includes(p));
- pf.innerHTML=pcols.map(c=>`<a class="p" href="collection#${esc(c.id)}"><div class="art">${pic(c.illustration,c.image,c.title)}</div><div class="body"><div class="meta"><span class="k">${esc(c.category||'Film effects')}</span><span class="tag${statusCls(c.status)}">${esc(c.status||'Ongoing')}</span></div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`).join('')+feat.map(pCard).join('');
+ const pcols=cols.filter(c=>c.section==='projects');
+ /* homepage cards: collections + featured projects, ordered by feature_order (1 = first) */
+ const feat=[...pcols,...projects.filter(p=>p.featured)].sort((a,b)=>(a.feature_order||99)-(b.feature_order||99)).slice(0,5);
+ const rest=projects.filter(p=>!feat.includes(p));
+ const colCard=c=>`<a class="p" href="collection#${esc(c.id)}"><div class="art">${pic(c.illustration,c.image,c.title)}</div><div class="body"><div class="meta"><span class="k">${esc(c.category||'Film effects')}</span><span class="tag${statusCls(c.status)}">${esc(c.status||'Ongoing')}</span></div><h3>${esc(c.title)}</h3><p>${esc(c.summary)}</p></div></a>`;
+ pf.innerHTML=feat.map(i=>i.section?colCard(i):pCard(i)).join('');
  more(document.getElementById('pmore'),rest,p=>`project#${esc(p.id)}`,p=>p.status,p=>pic(bpOf(p),p.image,''));
 }
 const ifeat=document.getElementById('ifeat');

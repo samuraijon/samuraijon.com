@@ -73,6 +73,7 @@ content:
       - { name: title, label: Title, type: string, required: true }
       - { name: id, label: "Web address name (lowercase, dashes, unique)", type: string, required: true }
       - { name: featured, label: "Highlight (one of the six cards on the homepage)", type: boolean }
+      - { name: feature_order, label: "Card position on the homepage (1 = first)", type: number }
       - { name: category, label: Category, type: select, options: { values: [Hardware, "Software & AI"] } }
       - { name: status, label: Status, type: select, options: { values: [Planned, Experiment, Ongoing, In development, Active, Done] } }
       - { name: summary, label: One-line summary, type: text }
@@ -128,6 +129,7 @@ content:
       - { name: hero, label: "Header photo (wide panorama works best)", type: image }
       - { name: title, label: Title, type: string, required: true }
       - { name: id, label: "Web address name (lowercase, dashes, unique)", type: string, required: true }
+      - { name: feature_order, label: "Card position on the homepage if it appears under Projects (1 = first)", type: number }
       - { name: summary, label: One-line summary, type: text }
       - { name: intro, label: Intro on the gallery page, type: text }
       - { name: image, label: Cover photo, type: image }

@@ -18,6 +18,7 @@
   page_id: 102
   title: UQ bike rack
   featured: true
+  feature_order: 3
   category: Hardware
   status: Done
   summary: My winning design for a UQ competition, now permanent bike racks across campus.
@@ -48,6 +49,7 @@
   hero: images/banners/research.jpg
   title: Instrumented hip implant
   featured: true
+  feature_order: 2
   category: Hardware
   status: Done
   summary: A modular implant with Hall effect and motion sensors, filed for a priority date at TU Delft.
@@ -104,6 +106,7 @@
   hero: images/banners/research.jpg
   title: Universal Nanopatch applicator
   featured: true
+  feature_order: 1
   category: Hardware
   status: Done
   summary: An adjustable, sterilisable applicator for microneedle patches, designed for my PhD.
@@ -150,6 +153,7 @@
   page_id: 105
   title: 3D-printed bike parts
   featured: true
+  feature_order: 5
   category: Hardware
   status: Ongoing
   summary: A visor for my bike light, an Ultegra offset bracket, squib backplates and an Arduino enclosure.
