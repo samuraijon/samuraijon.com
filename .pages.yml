@@ -49,12 +49,6 @@ content:
     path: services.html
     format: yaml-frontmatter
     fields: *page_fields
-  - name: startup
-    label: "Page: Startup"
-    type: file
-    path: startup.html
-    format: yaml-frontmatter
-    fields: *page_fields
   - name: contact
     label: "Page: Contact"
     type: file
