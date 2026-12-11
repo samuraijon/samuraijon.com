@@ -220,7 +220,7 @@ if(dEl){
   const links=(p.links||[]).length?`<ul class="dlinks">${p.links.map(l=>`<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}${ext}<span class="vh"> (opens in a new tab)</span></a></li>`).join('')}</ul>`:'';
   /* article layout: lead photo, the story with photos between its sections, related pages beside it; everything opens in the photo viewer */
   const vidId=(String(p.video||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];const all2=(vidId?[...new Set(imgs)]:[cover,...imgs.filter(x=>x!==cover)]).filter(Boolean);window.__dimgs=all2;let used=(cover&&!vidId)?1:0;
-  const caps0=p.captions||[],capOf=src=>{const i=(p.images||[]).indexOf(src);return i>-1?(caps0[i]||''):(src===p.image?(p.image_caption||caps0[0]||''):'')};window.__dcaps=all2.map(capOf);
+  const caps0=p.captions||[],capOf=src=>{const i=(p.images||[]).indexOf(src);return i>-1?(caps0[i]||(i===0&&(p.images||[]).length===1?(p.caption||p.title||''):'')):(src===p.image?(p.image_caption||caps0[0]||''):'')};window.__dcaps=all2.map(capOf);
   const pos0=p.positions||[],posOf=src=>{const i=(p.images||[]).indexOf(src);return (i>-1&&pos0[i])||'50% 35%'};
   const fig=k=>`<figure class="dfig dinl" style="--fp:${esc(posOf(all2[k]))}"><button type="button" class="dzoom" data-k="${k}" aria-label="Enlarge photo ${k+1} of ${all2.length}">${img(all2[k])}</button>${capOf(all2[k])?`<figcaption>${esc(capOf(all2[k]))}</figcaption>`:''}</figure>`;
   let story=text;if(!isS&&body){const parts=body.split(/(?=<h3)/);story='<div class="prose" style="margin-top:0">'+parts.map((s,i)=>{if(i%2===1&&used<all2.length&&s.startsWith('<h3')){const e=s.indexOf('</h3>')+5;return s.slice(0,e)+fig(used++)+s.slice(e)}return s}).join('')+'</div>'}

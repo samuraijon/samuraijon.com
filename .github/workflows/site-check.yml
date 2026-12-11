@@ -1,0 +1,15 @@
+name: Site quality check
+# Runs .github/scripts/site_check.py on every push: privacy (no phone numbers, personal emails, GPS in photos),
+# security (no secrets, no admin/QMS pages), site rules (one-way links, beta noindex, clean addresses),
+# content (files exist, captions, page records) and images. A FATAL finding fails the run and GitHub emails the owner.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow pyyaml
+      - run: python .github/scripts/site_check.py -v

@@ -17,6 +17,17 @@ jobs:
           if [ -z "$ID" ]; then echo "No public CV doc ID set yet; skipping"; exit 0; fi
           curl -fsSL "https://docs.google.com/document/d/$ID/export?format=md" -o cv/cv.new.md
           grep -q "PROFESSIONAL EXPERIENCE" cv/cv.new.md && mv cv/cv.new.md cv/cv.md || (echo "Download did not look like the CV; keeping the old copy" && rm -f cv/cv.new.md)
+      - name: Strip contact details and referees (safety net, even if the wrong Doc is set)
+        run: |
+          python3 - <<'PY'
+          import re
+          p='cv/cv.md';s=open(p).read()
+          s=re.split(r'\*\*\d+\\?\.\s*REFEREES', s, flags=re.I)[0].rstrip()+'\n'
+          s=re.sub(r'[\w.+-]+@[\w-]+\.[\w.]+','',s)
+          s=re.sub(r'(?<![\w/.-])(?:\+\d{2}|\b0[46])(?:[ -]?\d){8,10}(?![\w/.])','',s)
+          s=re.sub(r'(Email|Phone|Mobile):\s*(\[\]\([^)]*\))?\s*(\\?\|)?','',s)
+          open(p,'w').write(s)
+          PY
       - name: Commit if changed
         run: |
           git config user.name "CV sync"; git config user.email "actions@users.noreply.github.com"

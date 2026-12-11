@@ -1,5 +1,5 @@
 **Dr Jonathan CJ Wei**  
-Email: [kanzume@gmail.com](mailto:kanzume@gmail.com) \| Phone: \+31 6 84 94 46 86 \| Portfolio: [samuraijon.com](http://www.samuraijon.com) \| Location: Delft, The Netherlands  
+Portfolio: [samuraijon.com](http://www.samuraijon.com) \| Location: Delft, The Netherlands  
 Linkedin: [@j-wei](https://www.linkedin.com/in/j-wei/) \| ORCID: [0000-0003-0222-5425](https://orcid.org/0000-0003-0222-5425) \| Google Scholar: [X6t1rS8AAAAJ](https://scholar.google.com/citations?user=X6t1rS8AAAAJ)
 
 **1\. PROFESSIONAL SUMMARY & CORE COMPETENCIES**
@@ -195,10 +195,3 @@ Biomedical engineer with a PhD and international experience across academia, app
 ### **8\. PROFESSIONAL MEMBERSHIPS**
 
 * Former European Society of Biomechanics (ESB), International Society of Medical Innovation and Technology (SMIT) and the ARC Centre of Excellence in Convergent Bio-Nano Science and Technology, Controlled Release Society (CRS) Australian Chapter
-
-**9\. REFEREES**
-
-* **Associate Professor Tim Horeman,** TU Delft: t.horeman@tudelft.nl  
-* **Associate Professor Michael Crichton,** Heriot-Watt University (formerly UQ): m.crichton@hw.ac.uk  
-* **Senior Scientist Dr Willem van den Brink,** TNO: willem.vandenbrink@tno.nl  
-* **Senior Scientist Dr Jildau Bouwman,** TNO: j.bouwman@tno.nl

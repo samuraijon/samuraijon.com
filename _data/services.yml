@@ -8,6 +8,8 @@
   thumb: images/old/graphic-design-05.jpg
   images:
   - images/old/graphic-design-05.jpg
+  captions:
+  - 'My name sticker on the top tube of my Canyon.'
   bullets:
   - Your name and flag, the way the pros have them on their frames and helmets
   - Simple graphics and clean type, so it reads at a glance and doesn't clutter the bike
@@ -36,6 +38,11 @@
   - images/old/research-24.jpg
   - images/old/research-04.jpg
   - images/old/research-05.jpg
+  captions:
+  - 'In the lab.'
+  - 'The medical device development lifecycle, from concept to post-market surveillance.'
+  - 'A research lab at UQ.'
+  - 'Parts of a prototype applicator, laid out before assembly.'
   thumb: images/services/consulting.jpg
   body: '<p>I help with research, data and medical devices, from the first idea to the final report. My background is biomedical engineering, data science and medical device regulation, including time as a notified body auditor.</p><ul><li><b>Research and development:</b> consumer and medical-grade devices, prototypes and testing.</li><li><b>Data and statistics:</b> analysis, modelling and clear reporting, from healthcare to sports metrics.</li><li><b>Regulatory and quality:</b> MDR, ISO 13485 and getting your technical documentation audit-ready.</li></ul>'
 - id: studio
@@ -60,6 +67,11 @@
   - images/old/custom-cycling-kit-design-00.jpg
   - images/old/custom-cycling-kit-design-02.jpg
   - images/old/graphic-design-02.jpg
+  captions:
+  - 'WTOS Delft kit concept, on the beach.'
+  - 'UQCC kit render, front.'
+  - 'The TNO kit I designed, on the road.'
+  - 'UQCC kit concept, under the jacarandas.'
   thumb: images/services/studio.jpg
   body: '<p>Design, photo and video for cycling teams, clubs and small businesses. I like clean, simple designs that put clarity first.</p><ul><li><b>Cycling kits:</b> from the brief to the manufacturer''s templates, with suppliers to suit you.</li><li><b>House styles and graphics:</b> logos, colours, posters and social media.</li><li><b>Photo and video:</b> shoots, edits and reels.</li></ul>'
 - id: film
@@ -82,6 +94,11 @@
   - images/old/behind-the-lens-27.jpg
   - images/old/in-front-of-the-lens-14.jpg
   - images/old/in-front-of-the-lens-15.jpg
+  captions:
+  - 'Blood squib aftermath on medical scrubs.'
+  - 'Scrubs before the squibs fire.'
+  - 'Checking the hidden squib wiring under the scrubs.'
+  - 'Scrubs after four squibs.'
   thumb: images/services/film.jpg
   body: '<p>Practical special effects for realistic, immersive scenes, planned and rigged safely.</p><ul><li><b>Practical effects:</b> bullet hits and arrow impacts, without CGI.</li><li><b>Digital touch-ups:</b> cleaning up and enhancing practical effects in post.</li><li><b>Planning:</b> costs, options and what will work on camera.</li></ul>'
 - id: experiences
@@ -103,8 +120,11 @@
   - images/old/consulting-04.jpg
   - images/old/consulting-00.jpg
   - images/old/consulting-01.jpg
-  - images/old/consulting-08.jpg
-  - images/old/consulting-10.jpg
   - images/old/home-07.jpg
+  captions:
+  - 'Fans'' messages for Thibaut Pinot and David Gaudu, painted on a French mountain road.'
+  - 'A valley road in the mountains.'
+  - 'Lac de Roselend, French Alps.'
+  - 'Lac de Roselend from the Cormet de Roselend road.'
   thumb: images/services/experiences.jpg
   body: '<p>I love planning trips, especially on the bike, and I can plan yours.</p><ul><li><b>Trip planning:</b> tailored itineraries and the best deals on flights and trains.</li><li><b>Cycling trips:</b> routes, places to stay and bike rental.</li><li><b>Local tips:</b> where to go, what to skip and when to visit.</li></ul>'
