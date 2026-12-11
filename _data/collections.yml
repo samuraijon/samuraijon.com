@@ -401,9 +401,11 @@
     images:
     - images/old/graphic-design-05.jpg
     - images/old/custom-bike-name-stickers-00.jpg
+    - images/old/bike-name-stickers-helmet.jpg
     captions:
     - 'A name sticker on my top tube.'
     - 'The flower fields in the Dutch bulb country.'
+    - 'A name sticker on my helmet, next to a coffee stop in the French Alps.'
     video: ''
     vertical: false
     scene: x,Creative,bp
