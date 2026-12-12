@@ -75,7 +75,7 @@
   thumb: images/services/studio.jpg
   body: '<p>Design, photo and video for cycling teams, clubs and small businesses. I like clean, simple designs that put clarity first.</p><ul><li><b>Cycling kits:</b> from the brief to the manufacturer''s templates, with suppliers to suit you.</li><li><b>House styles and graphics:</b> logos, colours, posters and social media.</li><li><b>Photo and video:</b> shoots, edits and reels.</li></ul>'
 - id: film
-  updated: '2026-12-04'
+  updated: '2026-12-12'
   page_id: 404
   hero: images/banners/special-effects.jpg
   title: Special effects engineering
@@ -88,7 +88,7 @@
   - Digital, CGI and AI enhancement
   anchor: sfx
   site_name: Samurai ESFX
-  site_url: https://samurai-esfx-qebvr1.freebuff.site/
+  site_url: https://samuraijon.github.io/squib-handbook/
   images:
   - images/old/special-effects-02.jpg
   - images/old/behind-the-lens-27.jpg
@@ -113,6 +113,7 @@
   - Accommodation and logistics
   - Guided riding for small groups
   - Europe and Australia
+  anchors: []
   anchor: experiences
   site_name: Échappée
   site_slug: echappee
