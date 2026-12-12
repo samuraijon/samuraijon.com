@@ -1,7 +1,7 @@
 ---
 layout: default
 page_id: 604
-revision: 6
+revision: 7
 updated: '2026-12-12'
 description: "Services by Dr Jonathan Wei: scientific and engineering consulting, cycling kit design and team identities, film special effects engineering and boutique cycling trips."
 title: Services | Dr Jonathan Wei
@@ -15,9 +15,11 @@ dynamic_heading: false
 placeholder_note: false
 ---
 <div id="svclist"></div>
-<script>/* A service whose website lives outside samuraijon.com gets "Visit the site" instead of the shop wording the shared script uses. */
+<script>/* A service whose website lives outside samuraijon.com gets "Visit the site" instead of the shop wording the shared script uses. The text is only written when it differs, so the observer stops after one pass. */
 (function(){
   var box=document.getElementById('svclist');if(!box)return;
-  function fix(){[].forEach.call(box.querySelectorAll('a.btn.main'),function(a){if(/^https?:/.test(a.href))a.textContent='Visit the site'})}
-  new MutationObserver(fix).observe(box,{childList:true,subtree:true});fix();
+  function fix(){[].forEach.call(box.querySelectorAll('a.btn.main'),function(a){
+    if(/^https?:/.test(a.href)&&a.textContent.trim()!=='Visit the site')a.textContent='Visit the site';
+  })}
+  new MutationObserver(fix).observe(box,{childList:true,subtree:true,characterData:true});fix();
 })();</script>
