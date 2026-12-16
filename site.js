@@ -370,7 +370,7 @@ document.addEventListener('cv:ready',()=>{const ol=document.getElementById('publ
      let k=j;while(k<ls.length&&!/^\*\*.+\*\*\s*$/.test(ls[k].trim()))k++;
      const orgShort=org?strip(ls[i+1]).split('|')[0].split(' – ')[0].trim():'';
      const key=Object.keys(photos).find(p=>(title+orgShort).includes(p));
-     const lg=[['Earlier roles',['uq-purple','org-vaxxas','org-shihlin']],['BSI','org-bsi'],['TNO','org-tno'],['Delft','org-tud'],['Queensland','uq-purple']].find(([k])=>(title+' '+orgShort).includes(k));
+     const lg=[['MedTech Startup','org-kinematisch'],['Earlier roles',['uq-purple','org-vaxxas','org-shihlin']],['BSI','org-bsi'],['TNO','org-tno'],['Delft','org-tud'],['Queensland','uq-purple']].find(([k])=>(title+' '+orgShort).includes(k));
      html+=acc(`${lg?`<span class="orglogos">${[].concat(lg[1]).map(f=>`<img class="orglogo" src="images/logos/${f}.png" alt="">`).join('')}</span>`:'<span class="orglogo none"></span>'}<span class="orgtxt"><b>${E(title)}</b></span>`,(org?`<p class="mute cvorg">${(()=>{let t=org.replace(/<\/?b>/g,'').trim();if(orgShort&&t.startsWith(orgShort))t=t.slice(orgShort.length).replace(/^\s*[–-]\s*/,'').replace(/^\s*,\s*/,'');if(fte){const k=t.indexOf(' | ');t=k>-1?t.slice(0,k)+' | '+fte+t.slice(k):t+' | '+fte}return (orgShort&&t?E(orgShort)+' | '+t:E(orgShort||t))})()}</p>`:'')+(key?photos[key]:'')+block(ls.slice(j,k)));i=k}else i++}}
   /* Freelance consulting shows the consulting business's own logo, read from wherever that site lives now (site_slug), so a rename carries over */
   const cons=((window.SITE_DATA||{}).services||[]).find(s=>s.id==='consulting'),consLogo=cons&&cons.site_slug?`${cons.site_slug}/favicon.svg`:'';
