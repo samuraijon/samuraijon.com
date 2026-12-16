@@ -13,7 +13,7 @@ Biomedical engineer with a PhD and international experience across academia, app
 
 **2\. PROFESSIONAL EXPERIENCE**
 
-**Founder/MedTech Concept Developer (0.2 FTE)**  
+**Co-founder/MedTech Concept Developer (0.2 FTE)**  
 **Independent MedTech Startup – Delft, The Netherlands \| 01/08/2026 – present**
 
 * Lead early-stage concept development and feasibility assessment for a proposed wearable medical device, covering system architecture, intended use, market research, technical requirements, and cost analysis.  
